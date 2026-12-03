@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "Nov 27 2026",
+ "updated": "Dec 3 2026",
  "since": "2026-10-24",
  "media_placeholder": false,
  "about": "Backtest results shown in the Results section. Edit with site_update.py; build with build_site.py.",
@@ -8573,6 +8573,66 @@
     "costs": "$6 RT per MNQ ($2/pt).",
     "baseline": "All days' next-session open→close (drift +2.0 IS, +2.8 OOS pts).",
     "notes": "Tests only the daily bias claim. His intraday entries (pullback to low value area / delta peak after acceptance) overlap earlier FAIL tests: Cimi VA acceptance + pullback, Kammerer POC migration, and OF6 (his own setup)."
+   }
+  },
+  {
+   "id": "HS1",
+   "name": "Swing trend + volume profile: pullback to the last leg's POC (NQ/ES 2016–26)",
+   "area": "r26",
+   "verdict": "FAIL",
+   "verdict_note": "The video gives no timeframe, swing definition, 'reaction', stop or target, so 144 readings were tested; none has an edge before costs.",
+   "stats": {
+    "tr_yr": "~24",
+    "win": "45% NQ / 50% ES",
+    "avg": "−0.05R (−$5.6) per MNQ / +0.15R per MES",
+    "cagr": "OOS −$135/yr per MNQ (ES +$222/yr per MES)",
+    "max_dd": "−$2,487 per MNQ"
+   },
+   "result": "In-sample pick (2016–20: 15-min swings, 5-bar pivots, 15-min rejection candle at the POC, stop beyond the swing, 2R target): IS +$197/yr per MNQ (t 0.8) → OOS 2021–26 −$135/yr (t −0.4), no better than random entries at the same times (p 0.48). Same rule on ES +$222/yr per MES (t 1.0) but it lost in-sample. 0 of 144 variants pass multiple testing; 49 lose significantly (small 5-min legs: costs ≈ 0.3R a trade). Gross edge ≈ 0. Same outcome as the earlier impulse-leg volume-profile test (−$153/yr). Buy-and-hold +$4,177/yr per MNQ.",
+   "data": "Real NQ/ES futures 1-min (Databento), 2016–2026-10",
+   "script": "fut_swing_poc.py",
+   "source": "Harlan Sterling",
+   "video": [
+    "xu_RKAaqfCk"
+   ],
+   "date": "2026-12-03",
+   "diagram": null,
+   "clip": null,
+   "gallery": [
+    {
+     "kind": "win",
+     "src": "media/tests/HS1/win.webp",
+     "thumb": "media/tests/HS1/win_t.webp",
+     "label": "Winning day · Tue 19 Dec 2023 · +$60 per MNQ"
+    },
+    {
+     "kind": "loss",
+     "src": "media/tests/HS1/loss.webp",
+     "thumb": "media/tests/HS1/loss_t.webp",
+     "label": "Losing day · Fri 30 Dec 2022 · −$206 per MNQ"
+    },
+    {
+     "kind": "clip",
+     "src": "media/tests/HS1/win.mp4",
+     "poster": "media/tests/HS1/win.webp",
+     "label": "Clip · winning day, Tue 19 Dec 2023"
+    },
+    {
+     "kind": "schematic",
+     "src": "media/tests/HS1/schematic.webp",
+     "thumb": "media/tests/HS1/schematic_t.webp",
+     "label": "Rules card"
+    }
+   ],
+   "method": {
+    "universe": "NQ futures (per micro), ES as a check.",
+    "period": "Picked on 2016–2020 (72 variants per market); OOS 2021–2026-10.",
+    "entry": "Trend = higher high + higher low (or lower low + lower high) from 3/5-bar pivots on 5/15-min bars. Volume profile of the last swing leg (1-min bars); wait for price to come back to its POC (09:35–15:30 ET); enter on a limit at the POC or a 1-min or swing-bar close back through it.",
+    "exit": "Target the swing high (low), 1R or 2R; else flat at 15:59 ET.",
+    "stop": "1 tick beyond the swing low (high), or 1 × ATR14 beyond the POC.",
+    "sizing": "One micro, one trade at a time.",
+    "costs": "1 tick + $2.50 per side per micro (stress 2 ticks).",
+    "baseline": "Same trades at random days, same minute, same stop/target (100 runs); buy-and-hold one micro."
    }
   },
   {
