@@ -8917,6 +8917,67 @@
    }
   },
   {
+   "id": "NPB1",
+   "name": "Patrick Nill P/B ranges: range fade, confirmed breakout, failed-break reclaim (NQ/ES 2016–26)",
+   "area": "r26",
+   "verdict": "FAIL",
+   "verdict_note": "His range-drawing rule is private, so 8 objective range definitions × 3 trades × exits and filters were tested (1,628 variants): none has an edge, and the favourite failed-break trade is the worst.",
+   "stats": {
+    "tr_yr": "~64 (combined)",
+    "win": "17%",
+    "avg": "−0.25R (−$13.7) per MNQ",
+    "cagr": "OOS −$873/yr per MNQ (fade +$155, breakout −$33, failed break −$248)",
+    "max_dd": "−$5,610 per MNQ"
+   },
+   "result": "In-sample pick (2016–20: impulse ≥ 3 ATR, range ≥ 12 h, weekly value-area confluence; all three trades in one book): IS +$158/yr per MNQ (t 0.6) → OOS 2021–26 −$873/yr (t −2.1, stress −$937), worse than random entries with the same brackets (p 0.79). Per trade, OOS: range fade +$155/yr (t 0.5), confirmed breakout −$33/yr (t −0.1), failed break (his favourite) −$248/yr (t −1.9; long side only −$134). Thirds vs one exit and a 3- vs 4-loss day stop change almost nothing. ES: combined −$838/yr per MES (t −3.1). 0 of 1,628 variants pass multiple testing; 299 lose significantly, 212 of them failed-break variants whose tight stops make the $6 round trip cost 0.3–0.8R. Buy-and-hold +$4,177/yr per MNQ.",
+   "data": "Real NQ/ES futures 1-min (Databento), 2016–2026-10",
+   "script": "nill_pb.py",
+   "source": "Trading Notes",
+   "video": [
+    "kJyooWDFXyk"
+   ],
+   "date": "2026-12-04",
+   "diagram": null,
+   "clip": null,
+   "gallery": [
+    {
+     "kind": "win",
+     "src": "media/tests/NPB1/win.webp",
+     "thumb": "media/tests/NPB1/win_t.webp",
+     "label": "Winning day · Fri 3 Dec 2021 · +$434 per MNQ"
+    },
+    {
+     "kind": "loss",
+     "src": "media/tests/NPB1/loss.webp",
+     "thumb": "media/tests/NPB1/loss_t.webp",
+     "label": "Losing day · Mon 9 Oct 2023 · −$49 per MNQ"
+    },
+    {
+     "kind": "clip",
+     "src": "media/tests/NPB1/win.mp4",
+     "poster": "media/tests/NPB1/win.webp",
+     "label": "Clip · winning day, Fri 3 Dec 2021"
+    },
+    {
+     "kind": "schematic",
+     "src": "media/tests/NPB1/schematic.webp",
+     "thumb": "media/tests/NPB1/schematic_t.webp",
+     "label": "Rules card"
+    }
+   ],
+   "method": {
+    "universe": "NQ futures (per micro), ES as a check.",
+    "period": "Picked on 2016–2020 (8 range definitions × trade variants × 4 filters); OOS 2021–2026-10.",
+    "entry": "15-min bars. P = 2-hour push of ≥ 2 or 3 ATR14 then a range under its high (height ≤ 0.5 or 0.8 × the push), valid after 3 edge touches (both edges) and ≥ 6 or 12 h; B = mirror. Trades 03:00–15:45 ET: limit fade at either edge (not if the range completes after 14:00 ET); confirmed breakout (close outside, retest of the edge, next close beyond the breakout candle; enter at that close or a limit at the edge); failed break (close outside then back inside, or a wick through; limit at the edge).",
+    "exit": "Next fair-value area (earlier range box) or a 1:1 impulse projection; fade targets the other edge. One exit or thirds (break-even after the first), stop trailed under each new P; RR ≥ 3 rule on/off; flat 16:55 ET; no new trades after 3 (or 4) losers in a day.",
+    "stop": "Fade: 1/3 of the range height or 1 ATR beyond the edge. Breakout: 1 tick beyond the retest bar. Failed break: 1 tick beyond the fake-break extreme.",
+    "sizing": "One micro per leg (thirds = 3 micros, shown per micro), one trade at a time.",
+    "costs": "1 tick + $2.50 per side per micro (stress 2 ticks).",
+    "baseline": "Same trades on random days at the same minute with the same stop/target (100 runs); buy-and-hold one micro.",
+    "notes": "Optional filters: prior-week volume-profile VAH/VAL inside the range; 4-hour close vs its 20-bar average sets the side. Presenter's competition claims not verified."
+   }
+  },
+  {
    "id": "EC1",
    "name": "Crash-bottom confirmation entries: buy at crash close, staged thirds, staged + breadth gate, DCA after the crash (240 variants)",
    "area": "r27",
