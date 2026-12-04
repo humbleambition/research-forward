@@ -9039,6 +9039,67 @@
    }
   },
   {
+   "id": "ARM1",
+   "name": "Arman's 5-min Nasdaq \"2:55 candle\" breakout: midpoint ± 30 points, OCO stops after 3:15 London, 1:1 (NQ/ES 2016–26)",
+   "area": "r26",
+   "verdict": "FAIL",
+   "verdict_note": "The claimed low-60% win rate at 1:1 does not show up: about 49% of trades reach the target, so costs make it lose in every one of 96 variants, in-sample and out-of-sample.",
+   "stats": {
+    "tr_yr": "~214",
+    "win": "49% hit target",
+    "avg": "−0.06R (−$6.7) per MNQ",
+    "cagr": "OOS −$1,438/yr per MNQ (his literal rule −$1,906)",
+    "max_dd": "−$8,747 per MNQ"
+   },
+   "result": "In-sample pick (2016–20: ±30 points, 09:55 ET clock, flip rule off, skip days the 3:00 London candle runs a full zone width away): IS −$147/yr per MNQ (t −0.2) → OOS 2021–26 −$1,438/yr (t −2.0, 2-tick stress −$1,652), every OOS year negative, same as random entries with the same 60-point bracket (p 0.54). His literal rule (London clock, ±30, flip on, no news skip): OOS 216 trades/yr, 48% hit the target, −$1,906/yr (t −2.6), DD −$11,837; the one-sided 'flip' days are worse (−$16.9/trade vs −$7.5). Skipping FOMC/NFP days, ±10/±15-point zones, the 09:55 ET clock and the big-candle skip change nothing: 0 of 48 NQ variants make money in either period, 0 pass multiple testing. ES with the zone scaled to the same %: −$1,239/yr per MES. Buy-and-hold +$4,177/yr per MNQ.",
+   "data": "Real NQ/ES futures 1-min (Databento), 2016–2026-10",
+   "script": "arman_255.py",
+   "source": "PropFirmTrader",
+   "video": [
+    "-pBW_lO3j84"
+   ],
+   "date": "2026-12-04",
+   "diagram": null,
+   "clip": null,
+   "gallery": [
+    {
+     "kind": "win",
+     "src": "media/tests/ARM1/win.webp",
+     "thumb": "media/tests/ARM1/win_t.webp",
+     "label": "Winning day · Mon 21 Aug 2023 · +$114 per MNQ"
+    },
+    {
+     "kind": "loss",
+     "src": "media/tests/ARM1/loss.webp",
+     "thumb": "media/tests/ARM1/loss_t.webp",
+     "label": "Losing day · Wed 4 Oct 2023 · −$127 per MNQ"
+    },
+    {
+     "kind": "clip",
+     "src": "media/tests/ARM1/win.mp4",
+     "poster": "media/tests/ARM1/win.webp",
+     "label": "Clip · winning day, Mon 21 Aug 2023"
+    },
+    {
+     "kind": "schematic",
+     "src": "media/tests/ARM1/schematic.webp",
+     "thumb": "media/tests/ARM1/schematic_t.webp",
+     "label": "Rules card"
+    }
+   ],
+   "method": {
+    "universe": "NQ futures (per micro), ES as a check with the zone scaled by the ES/NQ price ratio.",
+    "period": "Picked on 2016–2020 (48 NQ variants); OOS 2021–2026-10.",
+    "entry": "5-min candle at 14:55 London (= 09:55 ET except ~3 weeks a year of US/UK clock mismatch, when it is 10:55 ET; an always-09:55-ET clock was tested too). Zone = candle midpoint ± 30 points (±15 and ±10 tested, in case his 'pips' are smaller). Wait until the 15:15 London candle closes, then a buy stop at the zone top and a sell stop at the bottom, one-cancels-other, one trade a day. If price is already past a level at 15:20, that order fills when price trades back to it. Flip rule: if during the wait price ran a full zone width past one edge, only the opposite side is kept.",
+    "exit": "Target 1:1 (one zone width). Unfilled orders expire 12:00 London the next trading day; an open trade is closed at the next day's signal candle if neither stop nor target hit.",
+    "stop": "The other side of the zone (60 points for ±30).",
+    "sizing": "One micro, one trade a day.",
+    "costs": "1 tick + $2.50 per side per micro, +1 tick slippage on stop-order entries and stop exits (stress 2 ticks a side). Fill bar can hit the stop but not the target; stop and target in one minute = stop.",
+    "baseline": "Same days, random side, entry at a random minute between 15:20 London and expiry with the same 60-point stop and target (200 runs); buy-and-hold one micro.",
+    "notes": "Skips US federal (bank) holidays; FOMC and NFP-day skips (NFP = first Friday, approximate) and skipping days the 3:00 London candle runs a full zone width outside the zone are variants. His data since 2014 and $250k payouts not verified; our data starts 2016."
+   }
+  },
+  {
    "id": "EC1",
    "name": "Crash-bottom confirmation entries: buy at crash close, staged thirds, staged + breadth gate, DCA after the crash (240 variants)",
    "area": "r27",
