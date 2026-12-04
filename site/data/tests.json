@@ -7874,6 +7874,67 @@
    }
   },
   {
+   "id": "LF1",
+   "name": "Leveraged-ETF rebalancing flow into the close (Barbon et al. 2022 paper, LETF half; stocks, QQQ/SPY/DIA, MNQ/MES 2016–26)",
+   "area": "r19",
+   "verdict": "FAIL",
+   "verdict_note": "The paper's rule reproduces the video: a small gross effect (Sharpe ≈0.7, mostly 2018–22) worth about 0.2bp a side, so any real cost wipes it out; the in-sample-chosen index version loses out-of-sample.",
+   "stats": {
+    "tr_yr": "~132 (QQQ pick) / daily (stocks)",
+    "win": "43% (QQQ pick, OOS)",
+    "avg": "−3.3bp a trade at 1bp/side (QQQ pick, OOS)",
+    "cagr": "OOS −8.2%/yr (QQQ pick); paper rule +2.2%/yr gross, −7.6% at 1bp",
+    "max_dd": "−23.6% (QQQ pick, OOS)"
+   },
+   "result": "Paper's rule as written (each day at 15:30 rank S&P 500/Nasdaq-100/Dow stocks by expected leveraged-ETF flow ÷ normal last-half-hour volume; long the top tenth, short the bottom tenth, value-weighted, out at the close): 2016–26 +0.87bp a day before costs (≈2.2%/yr, Sharpe 0.74, t 2.4), in-sample +1.09bp → OOS +0.69bp; at 1bp a side −7.6%/yr. 2018–22 +1.7bp a day, 2023–26 +0.2bp. The video got ≈3.3%/yr and Sharpe ≈0.65. In-sample pick of 48 variants (QQQ with the flow when it is at least the 2016–20 75th percentile, ≈48% of QQQ's usual last-30-min volume): IS +4.8bp net (t 1.4) → OOS −3.3bp a trade (t −3.0, −8.2%/yr). MNQ version OOS −$1,618/yr per MNQ (every day: −$2,137). 0 of 48 pass multiple testing. Same result as the earlier last-30-min momentum test.",
+   "data": "Alpaca SIP 15:30 30-min bars + daily closes (≈800 stocks + ETFs); LETF AUM from ProShares' daily NAV history (15 funds) and SPXL/SPXS N-PORT quarterly net assets (proxy between filings); index members from public lists; MNQ/MES Databento 1-min. 2016–2026-12",
+   "script": "letf_flow.py",
+   "source": "Unbiased Trading",
+   "video": [
+    "oeziJ3lzBks"
+   ],
+   "date": "2026-12-04",
+   "diagram": null,
+   "clip": null,
+   "gallery": [
+    {
+     "kind": "win",
+     "src": "media/tests/LF1/win.webp",
+     "thumb": "media/tests/LF1/win_t.webp",
+     "label": "Winning day · Wed 14 Apr 2021 · +0.16%"
+    },
+    {
+     "kind": "loss",
+     "src": "media/tests/LF1/loss.webp",
+     "thumb": "media/tests/LF1/loss_t.webp",
+     "label": "Losing day · Mon 13 Jul 2026 · −0.15%"
+    },
+    {
+     "kind": "clip",
+     "src": "media/tests/LF1/win.mp4",
+     "poster": "media/tests/LF1/win.webp",
+     "label": "Clip · winning day, Wed 14 Apr 2021"
+    },
+    {
+     "kind": "schematic",
+     "src": "media/tests/LF1/schematic.webp",
+     "thumb": "media/tests/LF1/schematic_t.webp",
+     "label": "Rules card"
+    }
+   ],
+   "method": {
+    "universe": "S&P 500, Nasdaq-100 and Dow 30 members (≈500 a day, price > $5); QQQ, SPY, DIA; MNQ and MES micros. 17 leveraged/inverse funds on these three indexes (ProShares TQQQ/QLD/PSQ/QID/SQQQ, UPRO/SSO/SH/SDS/SPXU, UDOW/DDM/DOG/DXD/SDOW; Direxion SPXL/SPXS). Sector, small-cap and semiconductor LETFs not covered.",
+    "period": "Choose on 2016–2020 (48 variants); blind OOS 2021–2026-12-03 (futures to 2026-10-30).",
+    "entry": "15:30 ET: flow per index = Σ L(L−1) × fund AUM at the prior close × index ETF return from the prior close to 15:30 (bull and bear funds both trade with the move). Stocks: flow × index weight ÷ the stock's average 15:30–16:00 $ volume (last 21 days); paper rule = long top decile, short bottom decile, value-weighted. Index version: buy (short) the ETF or micro in the direction of the day's move when the flow ÷ its normal last-30-min volume reaches a 2016–20 percentile (0/50/75/90).",
+    "exit": "Official close (paper) or the 15:59 last trade; futures at 15:59.",
+    "stop": "None.",
+    "sizing": "Stocks: $1 long and $1 short (paper convention). ETFs: 100% of capital per trade. Futures: one micro.",
+    "costs": "Gross, 1bp and 3bp per side per leg (long-short pays 4 sides a day); micros 1 tick + $2.50 per side (stress 2 ticks).",
+    "baseline": "The paper's own 2012–19 numbers (5.8%/yr, Sharpe 2.5 gross) and the video's (≈3.3%/yr, Sharpe ≈0.65); the earlier last-30-min momentum test (Gao et al.).",
+    "notes": "Fund AUM is the issuer's daily figure, so the reverse-split error the video found (monthly share count × price) does not arise. Market caps from share-count histories; co-listed share classes split the company total. The options-hedging half of the paper is not tested."
+   }
+  },
+  {
    "id": "PW1",
    "name": "Cash-secured monthly ATM put-write: Cboe PUT (SPX) and simulated QQQ (VXN-priced, IS pick)",
    "area": "r20",
