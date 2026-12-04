@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "Dec 3 2026",
+ "updated": "Dec 4 2026",
  "since": "2026-10-24",
  "media_placeholder": false,
  "about": "Backtest results shown in the Results section. Edit with site_update.py; build with build_site.py.",
@@ -128,7 +128,7 @@
    "num": "3.15",
    "title": "AI trading agents and machine learning",
    "short": "AI agents and ML",
-   "intro_html": "<p>Machine-learning stock rankers (Qlib/LightGBM) learn 2016–20 by heart (in-sample rank IC 0.33) and keep only a tiny edge after (0.014), not enough to beat QQQ or the rotation after costs and drawdowns. Reinforcement learning (PPO) overfits the training years, and results swing with the random seed. LLM agents can't be backtested at all, so the only honest test is a forward paper test.</p>",
+   "intro_html": "<p>Machine-learning stock rankers (Qlib/LightGBM) learn 2016–20 by heart (in-sample rank IC 0.33) and keep only a tiny edge after (0.014), not enough to beat QQQ or the rotation after costs and drawdowns. Reinforcement learning (PPO) overfits the training years, and results swing with the random seed. LLM agents can't be backtested at all, so the only honest test is a forward paper test.</p><p>Revelio Trading's contest (Dec 4): four AIs each built a strategy on 2012–2020, run blind on 2021–2026 with his own published code. We reproduced the results almost to the dollar on free data. At realistic costs only two hold up, and only partly: Grok's QQQ trend filter cuts the drawdown like a plain 200-day rule, and Claude's yen-fix and euro clock trades keep a small real edge that retail spreads mostly eat. Gemini's and ChatGPT's returns come from leverage at near-zero CFD spreads.</p>",
    "date_note": null
   },
   {
@@ -7174,6 +7174,227 @@
    }
   },
   {
+   "id": "AI1",
+   "name": "Grok (AI contest): QQQ in thirds above its 50/150/200-day averages",
+   "area": "r15",
+   "verdict": "WEAK",
+   "verdict_note": "Works as a drawdown cutter, not an edge: about the same as a plain 200-day filter.",
+   "stats": {
+    "tr_yr": "~22 (a third each)",
+    "win": "49%",
+    "cagr": "OOS 13.2% (Sh 0.91) vs QQQ 13.2%",
+    "max_dd": "−14.3% vs QQQ −35.6%"
+   },
+   "result": "Reproduced exactly with his own code: OOS 2021–Nov 2026 $10k → $20,811, 13.2%/yr, DD −14.3%, Calmar 0.92 (QQQ price-only 13.2%/−35.6%/0.37). With our ETF costs (1 bp/side + IBKR) 12.9%/−14.5%; 3 bp 12.2%. In-sample 2016–20 16.3% vs QQQ 22.9% (DD −18.6% vs −28.6%). A single 200-day filter does about the same (OOS 14.3%/−18.9%, IS 16.6%). No look-ahead (his judge's future-bar check passes). Runnable long-only, cash, 1x at IBKR.",
+   "data": "free: QQQ daily, yfinance (price only, as the video) 2011–2026",
+   "script": "ai_contest.py",
+   "source": "Revelio Trading",
+   "video": [
+    "uJOXkz3qgw8"
+   ],
+   "date": "2026-12-04",
+   "diagram": null,
+   "clip": null,
+   "gallery": [
+    {
+     "kind": "schematic",
+     "src": "media/tests/AI1/schematic.webp",
+     "thumb": "media/tests/AI1/schematic_t.webp",
+     "label": "Rules card"
+    }
+   ],
+   "method": {
+    "universe": "QQQ daily, price only (no dividends), as in the video.",
+    "period": "Video split 2012–2020 / OOS 2021-01-01 to 2026-11-27; our check IS 2016–2020. Each period a fresh $10,000 account.",
+    "entry": "At each close, count how many of SMA50, SMA150, SMA200 the close is above (0–3); hold that many thirds of the account in QQQ from the next open.",
+    "exit": "A third is sold at the next open when the close drops below its average.",
+    "stop": "None.",
+    "sizing": "33/67/100% invested, never leveraged.",
+    "costs": "Video: 0.003% spread. Ours: 1 bp per side + IBKR fees (3 bp stress); also a version that trades only the changed third.",
+    "baseline": "QQQ and S&P 500 buy-and-hold (price only); plain SMA200 / SMA150 / SMA50 filters.",
+    "notes": "His judge closes and re-buys the whole position on each change, so it pays costs on the full position; trading only the changed third gives 13.2% OOS at our costs."
+   }
+  },
+  {
+   "id": "AI2",
+   "name": "Gemini (AI contest): buy S&P 500 and Nikkei after a close in the bottom fifth of the day, gold after a top-fifth close",
+   "area": "r15",
+   "verdict": "FAIL",
+   "verdict_note": "The returns come from ~7x leverage at near-zero CFD spreads; with futures costs or without leverage it doesn't pay.",
+   "stats": {
+    "tr_yr": "~121",
+    "win": "59%",
+    "cagr": "OOS 41.8% at his costs → 15.0% at ours",
+    "max_dd": "−55.9% → −71.2%"
+   },
+   "result": "Close reproduction with his code: OOS 2021–Nov 2026 41.8%/yr, DD −55.9%, Calmar 0.75 (video 43.9%/−55.9%/0.79; 713 trades, same count). Sized up to 687% of the account per market. With futures costs (1 tick/side + $2.50 per micro) OOS 15.0%/−71.2%, in-sample 2016–20 11.0%/−57.4%, 2012–20 −1.5%/yr. Unleveraged (a third per market) 3.5%/yr; on SPY/EWJ/GLD ETFs at 1 bp 1.9%/yr (DD −10%) vs S&P 11.9%. The low-close dip on the S&P is real (S&P leg alone OOS 17.9%/−31% at our costs, 2.3x), but not enough after costs at 1x.",
+   "data": "free: Dukascopy bid candles S&P 500 / Nikkei 225 / gold (built into 17:00 NY daily bars) 2012–2026; yfinance SPY/EWJ/GLD",
+   "script": "ai_contest.py",
+   "source": "Revelio Trading",
+   "video": [
+    "uJOXkz3qgw8"
+   ],
+   "date": "2026-12-04",
+   "diagram": null,
+   "clip": null,
+   "gallery": [
+    {
+     "kind": "win",
+     "src": "media/tests/AI2/win.webp",
+     "thumb": "media/tests/AI2/win_t.webp",
+     "label": "Winning trade · Thu 8 Jun 2023 · +0.23R"
+    },
+    {
+     "kind": "loss",
+     "src": "media/tests/AI2/loss.webp",
+     "thumb": "media/tests/AI2/loss_t.webp",
+     "label": "Losing trade · Mon 7 Sep 2026 · −0.24R"
+    },
+    {
+     "kind": "clip",
+     "src": "media/tests/AI2/win.mp4",
+     "poster": "media/tests/AI2/win.webp",
+     "label": "Clip · winning trade, Thu 8 Jun 2023"
+    },
+    {
+     "kind": "schematic",
+     "src": "media/tests/AI2/schematic.webp",
+     "thumb": "media/tests/AI2/schematic_t.webp",
+     "label": "Rules card"
+    }
+   ],
+   "method": {
+    "universe": "S&P 500, Nikkei 225 and gold CFD prices (Dukascopy bid), daily bars 17:00–17:00 New York.",
+    "period": "Video split 2012–2020 / OOS 2021-01-01 to 2026-11-27; our check IS 2016–2020.",
+    "entry": "S&P and Nikkei: close in the bottom 20% of the day's range (IBS < 0.2) → buy at the next open. Gold: close in the top 20% → buy at the next open. One trade per market.",
+    "exit": "Next open after a close in the upper half (gold: lower half), or after two daily bars.",
+    "stop": "2.5 × ATR20 below the signal close.",
+    "sizing": "Risk 8.0% of the account to the stop, capped at 687% of the account per market (checked at the close, so a gap down makes it bigger). Unleveraged check: a third per market.",
+    "costs": "Video: 0.006% / 0.006% / 0.002% + $3 per gold lot, 0.01%/day financing. Ours: micro futures 1 tick per side + $2.50 per side (2 ticks stress); ETF check 1 bp per side.",
+    "baseline": "S&P 500 buy-and-hold OOS 11.9%/−25.3%."
+   }
+  },
+  {
+   "id": "AI3",
+   "name": "ChatGPT (AI contest): 30-min opening range breakout on the S&P 500 and DAX, exit 2.5 h after the open",
+   "area": "r15",
+   "verdict": "FAIL",
+   "verdict_note": "Barely works at CFD spreads; loses with real futures costs.",
+   "stats": {
+    "tr_yr": "~105",
+    "win": "54% → 49%",
+    "cagr": "OOS 13.0% at his costs → −12.4% at ours",
+    "max_dd": "−38.8% → −70.3%"
+   },
+   "result": "Reproduced exactly: OOS 2021–Nov 2026 $10k → $20,619, 13.0%/yr, DD −38.8%, Calmar 0.34 (619 trades). With futures costs (1 tick/side + $2.50 per micro) −12.4%/yr OOS and −22.2%/yr in-sample 2016–20. S&P leg on real ES 1-min with MES costs: OOS +3.9%/yr (DD −34%), IS −18.3%/yr; DAX leg ~0 even at his costs (0.5%/yr). Sized at 5% account risk a trade (up to ~10x notional), so each 0.03% of cost is ~0.3% a trade.",
+   "data": "free: Dukascopy bid 5-min S&P 500 and DAX 2012–2026; real ES 1-min (Databento, already owned) 2016–2026-10",
+   "script": "ai_contest.py",
+   "source": "Revelio Trading",
+   "video": [
+    "uJOXkz3qgw8"
+   ],
+   "date": "2026-12-04",
+   "diagram": null,
+   "clip": null,
+   "gallery": [
+    {
+     "kind": "win",
+     "src": "media/tests/AI3/win.webp",
+     "thumb": "media/tests/AI3/win_t.webp",
+     "label": "Winning day · Fri 28 Oct 2022 · +0.42R"
+    },
+    {
+     "kind": "loss",
+     "src": "media/tests/AI3/loss.webp",
+     "thumb": "media/tests/AI3/loss_t.webp",
+     "label": "Losing day · Fri 16 Jan 2026 · −0.40R"
+    },
+    {
+     "kind": "clip",
+     "src": "media/tests/AI3/win.mp4",
+     "poster": "media/tests/AI3/win.webp",
+     "label": "Clip · winning day, Fri 28 Oct 2022"
+    },
+    {
+     "kind": "schematic",
+     "src": "media/tests/AI3/schematic.webp",
+     "thumb": "media/tests/AI3/schematic_t.webp",
+     "label": "Rules card"
+    }
+   ],
+   "method": {
+    "universe": "S&P 500 (09:30 New York) and DAX (09:00 Frankfurt) CFD 5-min bars; ES futures as a check.",
+    "period": "Video split 2012–2020 / OOS 2021-01-01 to 2026-11-27; our check IS 2016–2020.",
+    "entry": "Opening range = first 30 min. Trade only if the half-hour moved ≥ half its range, the range (% of price) ≥ the median of the previous 20, and ≥ 20 spreads. First 5-min close outside the range within 90 min, in the half-hour's direction: enter at the next open.",
+    "exit": "2.5 hours after the open.",
+    "stop": "Other side of the opening range.",
+    "sizing": "Risk 5.1% of the account to the stop, up to 2,030% notional; one trade at a time.",
+    "costs": "Video: 0.006% (S&P) / 0.003% (DAX) spread. Ours: 1 tick per side + $2.50 per side per micro (MES / FDXS), 2 ticks stress.",
+    "baseline": "S&P 500 buy-and-hold OOS 11.9%/−25.3%."
+   }
+  },
+  {
+   "id": "AI4",
+   "name": "Claude (AI contest): USD/JPY Gotobi fix trades + EUR/USD short in London hours",
+   "area": "r15",
+   "verdict": "WEAK",
+   "verdict_note": "Real clock effects that held after 2020, but only 2–3 bp a trade: retail spreads decide it, and most of the profit is 2022.",
+   "stats": {
+    "tr_yr": "~250–350",
+    "win": "55% → 53%",
+    "avg": "gross +2.7 bp (yen short), +2.0 bp (euro), +0.2 bp (yen buy) OOS",
+    "cagr": "OOS 34.7% at his costs → 19.2% at 0.5 pip + $7",
+    "max_dd": "−22.7% → −30.4%"
+   },
+   "result": "Reproduced exactly: OOS 2021–Nov 2026 $10k → $57,981, 34.7%/yr, DD −22.7%, Calmar 1.53; at $7/lot 24.0%/−29.7% (as his README). Gross OOS per trade: yen short 09:55→10:30 +2.7 bp (t 5.4; other days +0.6), euro short +2.0 bp (t 4.0), yen buy +0.2 bp (dead since 2022; other days +1.2). At 0.5 pip + $7/lot OOS 19.2%/−30.4% (Calmar 0.63, t 2.6), in-sample 2016–20 42.4%; CFD-style 0.7 pip no commission 32.1%/−24.2%, 1.0 pip 26.0%; 1.5 pip + $7 2.3%/−45%. 2022 alone is +103% at our costs; 2023–26 +4.5/+5.2/+9.2/−0.3%. Claude's own 1x size: 14.7%/−10.3% (ours 8.5%/−14.3%). Not in an IBKR cash account (needs leveraged FX); possible as Capital.com CFDs if the 09:55 Tokyo spread is ≤ ~1 pip.",
+   "data": "free: Dukascopy bid 5-min USD/JPY and EUR/USD 2012–2026",
+   "script": "ai_contest.py",
+   "source": "Revelio Trading",
+   "video": [
+    "uJOXkz3qgw8"
+   ],
+   "date": "2026-12-04",
+   "diagram": null,
+   "clip": null,
+   "gallery": [
+    {
+     "kind": "win",
+     "src": "media/tests/AI4/win.webp",
+     "thumb": "media/tests/AI4/win_t.webp",
+     "label": "Winning day · Mon 25 Jul 2022 · +0.12R"
+    },
+    {
+     "kind": "loss",
+     "src": "media/tests/AI4/loss.webp",
+     "thumb": "media/tests/AI4/loss_t.webp",
+     "label": "Losing day · Tue 5 May 2026 · −0.10R"
+    },
+    {
+     "kind": "clip",
+     "src": "media/tests/AI4/win.mp4",
+     "poster": "media/tests/AI4/win.webp",
+     "label": "Clip · winning day, Mon 25 Jul 2022"
+    },
+    {
+     "kind": "schematic",
+     "src": "media/tests/AI4/schematic.webp",
+     "thumb": "media/tests/AI4/schematic_t.webp",
+     "label": "Rules card"
+    }
+   ],
+   "method": {
+    "universe": "USD/JPY and EUR/USD spot, 5-min bid bars (Dukascopy).",
+    "period": "Video split 2012–2020 / OOS 2021-01-01 to 2026-11-27; our check IS 2016–2020.",
+    "entry": "Gotobi days (5/10/15/20/25/30, Friday before if a weekend; Tokyo date): buy USD/JPY 09:30 Tokyo, close 09:55; short 09:55, close 10:30. Every weekday: short EUR/USD 09:00 London, close 13:00. Market orders at the bar open.",
+    "exit": "Fixed times (09:55, 10:30 Tokyo; 13:00 London).",
+    "stop": "0.5% for the yen trades, 1% for the euro trade, from the last close.",
+    "sizing": "Inverse-volatility: ~1.7 / 0.7 / 0.6 lots per $10k (2.26 × Claude's own size). Each leg pauses while the sum of its last 140 (euro 500) paper results is ≤ 0.",
+    "costs": "Video: 0.1 pip + $3.50/lot round trip. Ours: 0.5 pip + $7/lot; stress 1.5 pip (spread + slippage at the fix) + $7; CFD: 0.7/0.6 pip and 1.0/0.9 pip, no commission. The kill switch uses the same costs.",
+    "baseline": "S&P 500 buy-and-hold OOS 11.9%/−25.3%; same yen windows on non-Gotobi days.",
+    "notes": "Gotobi and the European-hours dollar drift were both in the literature before 2020, so the AI didn't need future data; its 2012–20 sizing and the switch are fitted in-sample."
+   }
+  },
+  {
    "id": "L1",
    "name": "Lobbying intensity (spend / mcap) top decile, quarterly rebalance after LD-2 due date",
    "area": "r16",
@@ -8633,6 +8854,66 @@
     "sizing": "One micro, one trade at a time.",
     "costs": "1 tick + $2.50 per side per micro (stress 2 ticks).",
     "baseline": "Same trades at random days, same minute, same stop/target (100 runs); buy-and-hold one micro."
+   }
+  },
+  {
+   "id": "PS1",
+   "name": "SMC entry model: HTF zone → shift → inducement → order block, 5R/10R (NQ/ES)",
+   "area": "r26",
+   "verdict": "FAIL",
+   "verdict_note": "POI, inducement and 'reasonable' OB level are discretionary, so 192 objective readings were tested; none survives multiple testing and the in-sample picks only made money in 2026.",
+   "stats": {
+    "tr_yr": "45 (5R) / 108 (10R)",
+    "win": "19% / 11%",
+    "avg": "−0.05R / −0.06R net per MNQ (gross +0.05R / +0.06R)",
+    "cagr": "OOS +$261/yr (5R) · +$961/yr (10R) per MNQ",
+    "max_dd": "−$4,425 / −$9,185 per MNQ"
+   },
+   "result": "In-sample picks (2016–20) on NQ: 5R = 4h fair value gap → 15-min market shift → ≥1 inducement swing → limit at the order block: IS +$250/yr per MNQ (t 0.6) → OOS 2021–26 +$261/yr (t 0.3, win 19%, DD −$4.4k), no better than random entries (p 0.32). 10R = 1h FVG, ≥2 swept swings: IS +$520/yr → OOS +$961/yr (t 0.6, win 11%, DD −$9.2k, random p 0.08). Both lose 2021–25 (−$667 / −$609 a year); all the profit is 2026. ES ≈ 0. 0 of 192 variants pass multiple testing, 31 lose significantly. Buy-and-hold +$4,177/yr per MNQ.",
+   "data": "Real NQ/ES futures 1-min 24h (Databento), 2016–2026-10",
+   "script": "piercer_smc.py",
+   "source": "PIERCER",
+   "video": [
+    "NK8c_0S0jOY"
+   ],
+   "date": "2026-12-04",
+   "diagram": null,
+   "clip": null,
+   "gallery": [
+    {
+     "kind": "win",
+     "src": "media/tests/PS1/win.webp",
+     "thumb": "media/tests/PS1/win_t.webp",
+     "label": "Winning day · Tue 19 Nov 2024 · +$294 per MNQ"
+    },
+    {
+     "kind": "loss",
+     "src": "media/tests/PS1/loss.webp",
+     "thumb": "media/tests/PS1/loss_t.webp",
+     "label": "Losing day · Wed 21 Feb 2024 · −$96 per MNQ"
+    },
+    {
+     "kind": "clip",
+     "src": "media/tests/PS1/win.mp4",
+     "poster": "media/tests/PS1/win.webp",
+     "label": "Clip · winning day, Tue 19 Nov 2024"
+    },
+    {
+     "kind": "schematic",
+     "src": "media/tests/PS1/schematic.webp",
+     "thumb": "media/tests/PS1/schematic_t.webp",
+     "label": "Rules card"
+    }
+   ],
+   "method": {
+    "universe": "NQ futures (per micro), ES as a check; 24-hour session.",
+    "period": "Picked on 2016–2020 (96 variants per market, best per 5R / 10R target); OOS 2021–2026-10.",
+    "entry": "First touch of an untouched 1h/4h fair value gap or order block → 5/15-min close beyond the latest swing (market shift) → limit at the fresh order block (last opposite candle at the turn), optionally only after 1–2 minor swings form beyond it (inducement, swept on the way in).",
+    "exit": "Fixed 5R or 10R target, else closed after 5 sessions.",
+    "stop": "1 tick beyond the turn's extreme (far edge of the order block).",
+    "sizing": "One micro, one trade at a time.",
+    "costs": "1 tick + $2.50 per side per micro (stress 2 ticks).",
+    "baseline": "Same trades on random days, same minute, same stop/target (300 runs). Buy-and-hold one micro."
    }
   },
   {
