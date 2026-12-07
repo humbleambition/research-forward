@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "Dec 4 2026",
+ "updated": "Dec 7 2026",
  "since": "2026-10-24",
  "media_placeholder": false,
  "about": "Backtest results shown in the Results section. Edit with site_update.py; build with build_site.py.",
@@ -9097,6 +9097,67 @@
     "costs": "1 tick + $2.50 per side per micro, +1 tick slippage on stop-order entries and stop exits (stress 2 ticks a side). Fill bar can hit the stop but not the target; stop and target in one minute = stop.",
     "baseline": "Same days, random side, entry at a random minute between 15:20 London and expiry with the same 60-point stop and target (200 runs); buy-and-hold one micro.",
     "notes": "Skips US federal (bank) holidays; FOMC and NFP-day skips (NFP = first Friday, approximate) and skipping days the 3:00 London candle runs a full zone width outside the zone are variants. His data since 2014 and $250k payouts not verified; our data starts 2016."
+   }
+  },
+  {
+   "id": "VT1",
+   "name": "Algovibes viewer strategy \"I couldn't break\": NQ 5-min trend breakout with efficiency ratio and noise band, 2×ATR stop, flat 15:55 (NQ/ES 2016–26)",
+   "area": "r26",
+   "verdict": "WEAK",
+   "verdict_note": "The direction signal is real — it beats 200 coin flips in every period, including 2016–19, which the creator never saw — but the edge is only ~0.2R a trade before costs, so on micros it was flat before 2020, it lives in a few big trend days, and it earns less than holding NQ.",
+   "stats": {
+    "tr_yr": "~141",
+    "win": "40%",
+    "avg": "+0.15R (+$13.9) per MNQ",
+    "cagr": "OOS +$1,949/yr per MNQ (video rules +$3,522; no-trail +$3,690)",
+    "max_dd": "−$5,012 per MNQ"
+   },
+   "result": "In-sample pick (2016–20: 100-bar average, 10-bar efficiency ratio, one trade a day, no trailing stop): IS +$825/yr per MNQ (t 1.5) → OOS 2021–Oct 2026 +$1,949/yr (t 1.7, q 0.06; 2-tick stress +$1,808), DD −$5,012; 2025 −$3,275. Video rules with our 50-bar average: OOS +$3,522/yr (t 2.8), DD −$3,543 (−14R); no-trail version +$3,690/yr (t 2.6); 13 of 24 NQ variants pass multiple testing OOS. 2016–19 (never seen by the creator): video rules +$167/yr (−30R), no-trail +$610/yr — before costs +0.19 to +0.23R a trade, the same as after 2020 and better than 200 of 200 coin flips, but 5-min ranges were 4× smaller then, so $6 micro costs ate ~0.2R. Claims reproduce (2020–Oct 2026 +218R vs his +197R; coin flips median +41R, best +165R). Remove the best 5% of trades and every version loses; 11-loss streaks. ES: negative in-sample, ≈0 OOS. Buy-and-hold NQ +$4,177/yr per MNQ with 3× the drawdown. Needs shorts: futures/prop account, not IBKR cash; a QQQ long-only version is positive in all periods (≈6–9%/yr at 1× cash).",
+   "data": "Real NQ/ES futures 1-min (Databento), 2016–2026-10; QQQ 1-min (Alpaca) side note",
+   "script": "viewer_trend.py",
+   "source": "Algovibes",
+   "video": [
+    "vP9YNnrftiA"
+   ],
+   "date": "2026-12-07",
+   "diagram": null,
+   "clip": null,
+   "gallery": [
+    {
+     "kind": "win",
+     "src": "media/tests/VT1/win.webp",
+     "thumb": "media/tests/VT1/win_t.webp",
+     "label": "Winning day · Thu 15 Aug 2024 · +$189 per MNQ"
+    },
+    {
+     "kind": "loss",
+     "src": "media/tests/VT1/loss.webp",
+     "thumb": "media/tests/VT1/loss_t.webp",
+     "label": "Losing day · Wed 14 Dec 2022 · −$138 per MNQ"
+    },
+    {
+     "kind": "clip",
+     "src": "media/tests/VT1/win.mp4",
+     "poster": "media/tests/VT1/win.webp",
+     "label": "Clip · winning day, Thu 15 Aug 2024"
+    },
+    {
+     "kind": "schematic",
+     "src": "media/tests/VT1/schematic.webp",
+     "thumb": "media/tests/VT1/schematic_t.webp",
+     "label": "Rules card"
+    }
+   ],
+   "method": {
+    "universe": "NQ futures (per micro); ES with the same rules as a check. RTY not tested (no local data).",
+    "period": "Picked on 2016–2020 (24 NQ variants); OOS 2021–2026-10; 2016–19 also reported alone as the years the creator never saw.",
+    "entry": "On a 5-min bar closing 09:40–15:00 ET: long when above a rising average, above the prior 8-bar high, efficiency ratio > 0.4 and outside the 14-day noise band; shorts mirrored; enter next bar. Unstated, so tested both ways: average 20/50/100 bars, efficiency lookback 10/20, re-entry or one trade a day. The noise band is the Zarattini/Aziz/Barbon average move from the open by that time of day, measured from the higher (lower) of today's open and yesterday's close.",
+    "exit": "Flat at 15:55 ET. Video version trails the stop 3.5× the average bar range behind the best price since entry; a no-trail version was tested as stated in the video.",
+    "stop": "2× the average 5-min bar range (14 bars), fixed at entry.",
+    "sizing": "One micro, one position at a time.",
+    "costs": "1 tick + $2.50 per side per micro (stress 2 ticks a side).",
+    "baseline": "Same entries and exit rules with a coin-flip direction (200 runs); buy-and-hold one micro.",
+    "notes": "Stop fills at the stop or the 1-min open if price gaps through; the entry minute can stop out. Half days skipped. The viewer's own numbers came from broker CFD data and are not verified. Not a recommendation."
    }
   },
   {

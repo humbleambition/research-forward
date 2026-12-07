@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T20:04:05-03:00",
+ "updated": "2026-12-07T01:20:20-03:00",
  "tests": [
   {
    "id": "orb_rotation",
@@ -2618,8 +2618,8 @@
    "cum": 4.84,
    "cum_label": "book 0.00% vs SPY −4.84%",
    "last_trade": {
-    "date": "2026-11-27",
-    "result": "batch of 6 ratings"
+    "date": "2026-12-04",
+    "result": "batch of 5 ratings"
    },
    "backtest_pace": "n/a (can't backtest honestly)",
    "status": "running",
