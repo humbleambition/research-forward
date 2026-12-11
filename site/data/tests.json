@@ -9920,6 +9920,67 @@
    }
   },
   {
+   "id": "DIP1",
+   "name": "AI-agent dip buyer: buy the watchlist stock furthest below its 52-week high, sell at a new 52-week high (5 slots, no stop)",
+   "area": "r29",
+   "verdict": "FAIL",
+   "verdict_note": "Without hindsight in the watchlist, \"buy the most beaten-down stock\" keeps picking stocks that are crashing, and with no stop it holds them for years. It loses money out-of-sample in every universe and version, trails SPY, QQQ and the live QQQ rotation by 30+ points a year, and the circuit breaker only helps by freezing the account in cash.",
+   "stats": {
+    "tr_yr": "~6 a year (literal, 5 slots)",
+    "win": "58% of closed trades",
+    "avg": "−19% per closed trade (OOS, literal)",
+    "cagr": "OOS −16.7%/yr literal top-33 (SPY 15.0%, QQQ 16.3%, rotation 22.6%)",
+    "max_dd": "−78%"
+   },
+   "result": "Her watchlist is 33 hand-picked stocks she says already did well, so we rebuilt it without hindsight: the 33 (also 100, 500, and the Nasdaq top 100 as a QQQ stand-in) most-traded US stocks at each 60-day review, delisted names included. Her valuation filter is not disclosed and was skipped. Signal on the close, trade at the next open, 1bp a side + IBKR fees, $10k. Literal rules (≥ 7.5% dip, 5 slots of 20%, trim above 25%, no breaker): 2017–20 +5.1%/yr → OOS 2021–Oct 2026 −16.7%/yr, DD −78%. The same with her manual circuit breaker: froze on 4 May 2021 and stayed in cash (−1.2%/yr). Best in-sample versions per universe made 12–29%/yr in 2017–20 and −15 to −27%/yr out-of-sample. 0 of 144 versions beat SPY out-of-sample; started on any of 18 dates from 2017 to 2025, it beat SPY once. The dip size (7.5/15/25%) barely matters because the deepest stock is usually 30–60% down. Positions sat for up to 1,454 trading days; because a \"new 52-week high\" after a crash can be far below the buy price, it still sold ZM at −79%, PLUG at −90% and SPCE at −99%. Equal-weight watchlist buy-and-hold made 11.5%/yr. $500 account or 3bp costs: under 1 point of difference (it trades ~6 times a year). Taxes and dividends ignored.",
+   "data": "Alpaca daily OHLC incl. delisted, split-adjusted, 2016-01 → 2026-10-20; ETF total return for benchmarks",
+   "script": "dip_52wh.py",
+   "source": "The Tech Girl",
+   "video": [
+    "GVHxa11wUxY"
+   ],
+   "date": "2026-12-11",
+   "diagram": null,
+   "clip": null,
+   "gallery": [
+    {
+     "kind": "win",
+     "src": "media/tests/DIP1/win.webp",
+     "thumb": "media/tests/DIP1/win_t.webp",
+     "label": "Winning trade · Mon 4 Jan 2021 · +21.5% (BA)"
+    },
+    {
+     "kind": "loss",
+     "src": "media/tests/DIP1/loss.webp",
+     "thumb": "media/tests/DIP1/loss_t.webp",
+     "label": "Losing trade · Mon 4 Jan 2021 · −79.1% (ZM)"
+    },
+    {
+     "kind": "clip",
+     "src": "media/tests/DIP1/win.mp4",
+     "poster": "media/tests/DIP1/win.webp",
+     "label": "Clip · winning trade, Mon 4 Jan 2021"
+    },
+    {
+     "kind": "schematic",
+     "src": "media/tests/DIP1/schematic.webp",
+     "thumb": "media/tests/DIP1/schematic_t.webp",
+     "label": "Rules card"
+    }
+   ],
+   "method": {
+    "universe": "Point-in-time top 33 US stocks by prior 20-day $ volume (price > $5), re-ranked every 60 trading days; also top 100, top 500 and Nasdaq top 100 (QQQ-like).",
+    "period": "Choose on 2017 → 2020 (best in-sample Sharpe per universe); blind OOS 2021-01 → 2026-10-20, started fresh from cash.",
+    "entry": "Each close, rank the watchlist by distance below the 52-week closing high; buy the deepest names at least 7.5% (15%, 25%) below into free slots at the next open. Her 'not too expensive' filter skipped (undisclosed).",
+    "exit": "Sell at the next open after a close at a new 52-week high. Trim a holding above 25% of the account back to one slot. Max 5 orders a day.",
+    "stop": "None. Circuit breaker variants: sell everything when the account is 25% below its peak, then never restart (manual) or restart after 60 days.",
+    "sizing": "5 (or 10) equal slots of the account, long only, cash 1x.",
+    "costs": "1bp a side + IBKR Pro Tiered on $10k; also $500 and 3bp.",
+    "baseline": "SPY and QQQ buy-and-hold (total return), equal-weight watchlist buy-and-hold, and the live QQQ rotation (QQQ > MA200 weekly, else best defensive).",
+    "notes": "Her live result ($500 → $533.60 in 41 trading days) came from a hand-picked list; the same rules on our top-33 list over that window lost 8.7%. Long-only 1x fits an IBKR cash account, but the rule never cuts a loser: a 20% slot can sit for years and go to near zero. Not a recommendation."
+   }
+  },
+  {
    "id": "V2A",
    "name": "Below the 200-day: RSI2 extremes (buy <k, short >100−k) on QQQ and NQ",
    "area": "r30",
