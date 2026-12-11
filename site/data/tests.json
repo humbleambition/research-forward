@@ -840,6 +840,63 @@
    "clip": null
   },
   {
+   "id": "ENS1",
+   "name": "Indicator ensemble: RSI, MACD, ROC, Stochastic and MA-slope votes averaged into one score (QQQ/SPY + 17 ETFs daily, long-only and long/short)",
+   "area": "r1",
+   "verdict": "FAIL",
+   "verdict_note": "Averaging five indicators does make drawdowns shallower than any one of them, but mostly by sitting out more days: risk-adjusted return lands at the median single indicator, never reliably the best, nothing survives multiple testing, every version trails QQQ buy-and-hold and the live QQQ rotation, and the long/short (futures-style) version makes about nothing.",
+   "stats": {
+    "tr_yr": "~14 a year (QQQ long-only)",
+    "win": "40% (48% at ≥ 0.6)",
+    "avg": "+0.17R (1R = 2 × ATR20); +0.23R at ≥ 0.6",
+    "cagr": "OOS 6.9%/yr in-sample pick; 10.9% at ≥ 0.6 (QQQ B&H 16.1%, rotation 22.4%)",
+    "max_dd": "−28.6% (≥ 0.6: −16.2%)"
+   },
+   "result": "The video gives no numbers, so we used textbook settings (RSI14, MACD 12/26/9, ROC10, Stochastic 14/3, 50-day SMA slope), daily bars, signal at the close and trade at the next open, 1bp a side + IBKR fees, 48 ensemble variants per ETF (all agree / ≥ 0.6 / > 0; full size vs size = score; long-only vs long/short; with or without neutral bands; fixed vs ATR sizing). QQQ long-only in-sample pick (long while the score is above 0): 2016–20 16.5%/yr, Sharpe 1.16 → OOS 2021–Oct 2026 6.9%/yr, DD −28.6%, Sharpe 0.55. Most-agree (≥ 0.6) 10.9%, DD −16.2%, Sharpe 0.91; all five agree 6.0%, DD −12.9%. Single indicators alone: ROC 11.1% (Sharpe 0.81), RSI with a 55/45 band 10.0% (0.89), MA slope 9.8%, RSI 9.2%, Stochastic 7.6%, MACD 5.0%. QQQ buy-and-hold 16.1%/−36.6%/0.78; QQQ rotation 22.4%/−16.7%/1.24. Long/short QQQ (stand-in for NQ futures): −1.3% to 1.2%/yr. SPY: best ensemble 7.7%/yr vs MA slope alone 11.5% and B&H 14.8%. Across 19 ETFs the ≥ 0.6 version beat buy-and-hold on Sharpe in 5, the best single indicator in 4, but had a shallower drawdown than the median single indicator in 16. 0 of 152 QQQ/SPY variants pass multiple testing. Correlation with the rotation 0.16, with a plain QQQ > 200-day filter 0.6: it is a faster, choppier trend filter. 3bp a side costs another 0.5–1pp. Taxes ignored.",
+   "data": "Alpaca daily OHLC, total-return adjusted, 19 ETFs (SPY QQQ DIA IWM GLD TLT IEF UUP + 11 sectors), 2016-01 → 2026-10-20",
+   "script": "indicator_ensemble.py",
+   "date": "2026-12-11",
+   "diagram": null,
+   "clip": null,
+   "gallery": [
+    {
+     "kind": "win",
+     "src": "media/tests/ENS1/win.webp",
+     "thumb": "media/tests/ENS1/win_t.webp",
+     "label": "Winning trade · Fri 17 Oct 2025 · +0.74R"
+    },
+    {
+     "kind": "loss",
+     "src": "media/tests/ENS1/loss.webp",
+     "thumb": "media/tests/ENS1/loss_t.webp",
+     "label": "Losing trade · Mon 12 Sep 2022 · −0.50R"
+    },
+    {
+     "kind": "clip",
+     "src": "media/tests/ENS1/win.mp4",
+     "poster": "media/tests/ENS1/win.webp",
+     "label": "Clip · winning trade, Fri 17 Oct 2025"
+    },
+    {
+     "kind": "schematic",
+     "src": "media/tests/ENS1/schematic.webp",
+     "thumb": "media/tests/ENS1/schematic_t.webp",
+     "label": "Rules card"
+    }
+   ],
+   "method": {
+    "universe": "QQQ and SPY (long/short as a stand-in for NQ/ES futures), plus DIA IWM GLD TLT IEF UUP and 11 sector ETFs for robustness.",
+    "period": "Choose on 2016-04 → 2020 (best in-sample Sharpe per ETF and side); blind OOS 2021-01 → 2026-10-20.",
+    "entry": "Each close, five votes +1/0/−1: RSI14 vs 50 (or 55/45 band), MACD 12/26/9 vs its signal line, 10-day ROC sign, slow Stochastic 14/3 vs 50 (or 60/40), 50-day SMA slope. Score = average. Long when the score ≥ threshold (1.0, 0.6 or > 0), short when ≤ −threshold (long/short versions); trade at the next open.",
+    "exit": "When the score falls below the threshold (or flips), at the next open.",
+    "stop": "None (the video gives none).",
+    "sizing": "100% of the account (cash 1x); variants: size = score (continuous) and ATR volatility target (15%/yr, capped at 1x). 1R = 2 × ATR20 at entry for the R figures.",
+    "costs": "1bp a side + IBKR Pro Tiered on a $100k account; stress 3bp. No borrow fee on shorts.",
+    "baseline": "Each indicator alone (same sides and sizing), buy-and-hold, QQQ > 200-day daily filter, and the live QQQ rotation (QQQ > MA200 weekly, else best defensive).",
+    "notes": "Lengths, thresholds and timeframe are our assumptions; the video shows none. Idle cash earns 0 (with T-bills the QQQ pick is 8.1%). Jen's IBKR cash account can only use long-only 1x; shorts would need futures. Not a recommendation."
+   }
+  },
+  {
    "id": "O1",
    "name": "5-min ORB, 46 days (pessimistic vs optimistic intrabar)",
    "area": "r2",
