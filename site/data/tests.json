@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "Dec 7 2026",
+ "updated": "Dec 11 2026",
  "since": "2026-10-24",
  "media_placeholder": false,
  "about": "Backtest results shown in the Results section. Edit with site_update.py; build with build_site.py.",
@@ -6725,6 +6725,67 @@
     "variants": "One point on the stop grid; not optimized.",
     "baseline": "The no-stop rule (N4).",
     "notes": "20:00-04:00 ET unobserved."
+   }
+  },
+  {
+   "id": "ON1",
+   "name": "Overnight momentum: top 20 stocks by 12-month momentum, buy every close, sell the next open (US stocks 2016–26; also SPY/QQQ/IWM nightly)",
+   "area": "r13",
+   "verdict": "WEAK",
+   "verdict_note": "The overnight effect is real and the video reproduces before costs (+41%/yr out-of-sample), but 40 orders a night make it live or die on a few basis points: at 1bp a side plus IBKR fees on $100k it roughly matches SPY with a deeper drawdown, at 3bp it is gone, nothing passes multiple testing, and a T+1-safe cash-account version or a $10k account does worse than buy-and-hold.",
+   "stats": {
+    "tr_yr": "~5,000 stock round trips (20 every night)",
+    "win": "—",
+    "avg": "+15.9bp a stock-night before costs (OOS); ≈6.7bp round-trip cost at 1bp + fees",
+    "cagr": "OOS 19.3%/yr at 1bp + IBKR fees ($100k); 41.3% before costs; 7.5% at 3bp; cash-account version 12.0%",
+    "max_dd": "−36.4% (cash version −21.0%)"
+   },
+   "result": "Video's main rule (month-end, 1,000 most-traded US stocks ≥ $5 ranked by the past 12 months skipping the latest month, top 20 equal weight, buy at the close, sell at the next open), $100k, 1bp a side + IBKR Pro Tiered fees: in-sample 2017–20 12.5%/yr (before costs 32.7%) → OOS 2021–Oct 2026 19.3%/yr, DD −36.4%, Sharpe 0.76 (t 1.8) vs SPY 15.0%/−24.5%/0.93 and QQQ 16.4%. Before costs 41.3%; 2bp 13.3%, 3bp 7.5%, 5bp −3.2%. OOS years +11/−10/+4/+78/+15/+30% (2024 carries much of it). Same basket held all day 18.4% (gross), day session only −16.2%. Selling at a first-5-min VWAP proxy adds ≈0.4pp. 24 variants (top 10/20/50, 500/1,000 names, 12-1 vs 6-1, open vs VWAP): 0 pass multiple testing; the in-sample pick (top 10 of 500, 6-1, VWAP) made 15.4%/yr OOS, DD −42%. IBKR cash account (T+1): half the money on alternating nights 12.0%/yr, DD −21%; a $10k account loses every version to minimum commissions. Index nights, OOS at 1bp + fees: SPY 1.8%, QQQ 3.3%, IWM 5.5%/yr (before costs 8.4/10.0/13.3%); January top-10 by 3-year overnight return −6.4%/yr. Taxes ignored.",
+   "data": "Alpaca SIP daily bars incl. delisted stocks (survivorship-safe), split-adjusted, 2016-01 → 2026-10-20; first 5-min bars for the VWAP proxy; ETF total-return closes",
+   "script": "overnight_momentum.py",
+   "source": "Unbiased Trading",
+   "video": [
+    "llfx_MIUmBU"
+   ],
+   "date": "2026-12-11",
+   "diagram": null,
+   "clip": null,
+   "gallery": [
+    {
+     "kind": "win",
+     "src": "media/tests/ON1/win.webp",
+     "thumb": "media/tests/ON1/win_t.webp",
+     "label": "Winning stock-night · Tue 10 Dec 2024 · +1.19% night (EAT)"
+    },
+    {
+     "kind": "loss",
+     "src": "media/tests/ON1/loss.webp",
+     "thumb": "media/tests/ON1/loss_t.webp",
+     "label": "Losing stock-night · Tue 29 Oct 2024 · −1.17% night (RNA)"
+    },
+    {
+     "kind": "clip",
+     "src": "media/tests/ON1/win.mp4",
+     "poster": "media/tests/ON1/win.webp",
+     "label": "Clip · winning stock-night, Tue 10 Dec 2024"
+    },
+    {
+     "kind": "schematic",
+     "src": "media/tests/ON1/schematic.webp",
+     "thumb": "media/tests/ON1/schematic_t.webp",
+     "label": "Rules card"
+    }
+   ],
+   "method": {
+    "universe": "US common stocks on NYSE/Nasdaq/AMEX incl. delisted names; each month-end the 500 or 1,000 with the highest 21-day average dollar volume and a close ≥ $5. Also SPY, QQQ, IWM.",
+    "period": "Choose on 2017-02 → 2020 (24 variants, Sharpe at 1bp + fees); blind OOS 2021-01 → 2026-10-20.",
+    "entry": "Rank by 12-1 momentum (close 21 sessions ago ÷ close 252 sessions ago; 6-1 also tested) at the month's last close; from the next session, buy the top 10/20/50 equal weight at every close.",
+    "exit": "Next session's open (Alpaca daily open), or a first-5-minute VWAP proxy (average of the first 5-min bar's open, high, low and close; 75% of nights, else the open).",
+    "stop": "None.",
+    "sizing": "100% of the account split equally, whole shares, compounding; $100k and $10k. Cash-account version: two halves trading alternate nights so sale proceeds settle (T+1) before reuse.",
+    "costs": "1bp a side + IBKR Pro Tiered per order ($0.0035/sh, $0.35 minimum, + $0.0032/sh exchange/clearing, SEC fee); stress 3bp; 0/2/5bp shown.",
+    "baseline": "SPY, QQQ, IWM buy-and-hold (total return); the same basket held close-to-close and open-to-close.",
+    "notes": "Alpaca's daily open matched the first 1-min bar in 87% of sampled stock-days (within 5bp 90.5%); neither is guaranteed to be the official auction print. Stock dividends not credited. Delisted/missing next bar = flat night (0.2%). Taxes ignored. Not a recommendation."
    }
   },
   {
