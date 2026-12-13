@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "Dec 11 2026",
+ "updated": "Dec 12 2026",
  "since": "2026-10-24",
  "media_placeholder": false,
  "about": "Backtest results shown in the Results section. Edit with site_update.py; build with build_site.py.",
@@ -9280,6 +9280,67 @@
     "costs": "1 tick + $2.50 per side per micro (stress 2 ticks a side).",
     "baseline": "Same entries and exit rules with a coin-flip direction (200 runs); buy-and-hold one micro.",
     "notes": "Stop fills at the stop or the 1-min open if price gaps through; the entry minute can stop out. Half days skipped. The viewer's own numbers came from broker CFD data and are not verified. Not a recommendation."
+   }
+  },
+  {
+   "id": "FT71",
+   "name": "FuturesTrader71 session statistics: initial-balance and overnight-range touch rates as targets (NQ/ES 2016–26)",
+   "area": "r26",
+   "verdict": "FAIL",
+   "verdict_note": "His touch rates are roughly right, but bars shuffled into random order hit them just as often, so they carry no direction. The stats that would carry an edge are wrong: after the overnight high breaks, the overnight low also breaks on about a third of days, not 2%, and opening inside yesterday's initial balance does not make the break likelier or bigger. Neither trade built from them makes money after costs.",
+   "stats": {
+    "tr_yr": "~70 (IB break) / ~7 (overnight target)",
+    "win": "51% / 49%",
+    "avg": "+0.02R per MNQ",
+    "cagr": "OOS +$574/yr per MNQ (IB break, inside prior IB); −$4/yr (overnight target)",
+    "max_dd": "−$4,409 per MNQ"
+   },
+   "result": "Claims vs real NQ/ES 1-min, 2016–20 → 2021–Oct 2026: IB (09:30–10:29) high or low taken out 98.2% → NQ 96%/96%, ES 98%/98%, shuffled bars 99.8%. After the IB high breaks, IB low also breaks 28% → NQ 22%/19%, ES 29%/26% (random ~45%: a real trend-persistence effect). Opening inside yesterday's IB: NQ breaks 95% vs 97% otherwise, same extension. Opening inside the overnight range → overnight high or low touched 97.6–98.2% → 94–96%, same as shuffled. Overnight low after the overnight high is taken ~2% → 31–40%. Trades (39 pre-set variants, chosen on 2016–20, 0 pass multiple testing): toward the nearer untouched overnight extreme after the IB, NQ −$4/yr per MNQ (6.7 trades/yr), ES −$16/yr; IB break on inside-prior-IB days NQ +$574/yr (t 0.66, 2-tick stress +$504), ES +$75 (stress −$89). The all-days NQ IB break lost $1.2k/yr in 2016–20 and made $2–3k/yr after 2021: a volatility regime, not an edge. His tape reading and scaling are not testable; his adding is into winners, never averaging down.",
+   "data": "Real NQ/ES futures 1-min (Databento), 2016–2026-10",
+   "script": "ft71_session_stats.py",
+   "source": "Titans Of Tomorrow",
+   "video": [
+    "mCtSTwC_ds0"
+   ],
+   "date": "2026-12-12",
+   "diagram": null,
+   "clip": null,
+   "gallery": [
+    {
+     "kind": "win",
+     "src": "media/tests/FT71/win.webp",
+     "thumb": "media/tests/FT71/win_t.webp",
+     "label": "Winning day · Tue 9 Jan 2024 · +$92 per MNQ"
+    },
+    {
+     "kind": "loss",
+     "src": "media/tests/FT71/loss.webp",
+     "thumb": "media/tests/FT71/loss_t.webp",
+     "label": "Losing day · Tue 20 Jan 2026 · −$141 per MNQ"
+    },
+    {
+     "kind": "clip",
+     "src": "media/tests/FT71/win.mp4",
+     "poster": "media/tests/FT71/win.webp",
+     "label": "Clip · winning day, Tue 9 Jan 2024"
+    },
+    {
+     "kind": "schematic",
+     "src": "media/tests/FT71/schematic.webp",
+     "thumb": "media/tests/FT71/schematic_t.webp",
+     "label": "Rules card"
+    }
+   ],
+   "method": {
+    "universe": "NQ futures per micro; ES as a check.",
+    "period": "Choose on 2016–2020; blind OOS 2021–2026-10.",
+    "entry": "A: open inside the 18:00–09:29 overnight range, neither extreme touched by 10:30 → toward the nearer one (10:30 open or a stop past the IB). B: first IB break after 10:30, stop order 1 tick past the IB; his filter = open inside yesterday's IB (all days as a control).",
+    "exit": "A: the overnight extreme. B: 1× or 2× the IB range beyond the IB, or the close. Flat 15:55 ET.",
+    "stop": "1 tick beyond the IB's other side, or the IB midpoint.",
+    "sizing": "One micro, one trade per setup a day.",
+    "costs": "1 tick + $2.50 per side per micro (stress 2 ticks).",
+    "baseline": "Every stat vs the same day's 1-min bars shuffled in time (keeps volatility, removes order); buy-and-hold NQ.",
+    "notes": "Sessions with a contract roll dropped. Same-bar stop and target counts as the stop. Not a recommendation."
    }
   },
   {
