@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T20:07:03-03:00",
+ "updated": "2026-12-15T20:06:26-03:00",
  "tests": [
   {
    "id": "orb_rotation",
@@ -8,12 +8,12 @@
    "what": "$10k: 50% stocks-in-play ORB (5 slots, 0.2 ATR stop, 3R), 50% QQQ rotation",
    "data": "Alpaca SIP, 1 day behind; IBKR Tiered fees + 1bp",
    "started": "Oct 21 2026",
-   "unit": "account $9,723.67",
+   "unit": "account $9,717.19",
    "trades": 147,
    "wins": 43,
    "win_rate": 29.3,
-   "cum": -2.76,
-   "cum_label": "−2.76%",
+   "cum": -2.83,
+   "cum_label": "−2.83%",
    "last_trade": {
     "date": "2026-12-14",
     "result": "NOG close +$5.14"
@@ -1449,6 +1449,13 @@
      ],
      "rows": [
       [
+       "2026-12-15",
+       "0",
+       "162 UUP",
+       "$9,717.19",
+       "−2.83%"
+      ],
+      [
        "2026-12-14",
        "5",
        "162 UUP",
@@ -1766,10 +1773,10 @@
    "trades": 978,
    "wins": 261,
    "win_rate": 26.7,
-   "cum": -2.08,
-   "cum_label": "best 3s/$50k −2.08% · worst 5s/$10k −3.98%",
+   "cum": -2.14,
+   "cum_label": "best 3s/$50k −2.14% · worst 5s/$10k −4.05%",
    "last_trade": {
-    "date": "2026-12-14",
+    "date": "2026-12-15",
     "result": "12 cells marked"
    },
    "backtest_pace": "combo 15.3–17.8%/yr ($10k→$50k)",
@@ -1787,85 +1794,85 @@
      [
       "1",
       "$10,000",
-      "$9,707.26",
-      "−2.93%",
+      "$9,700.98",
+      "−2.99%",
       "$94.46"
      ],
      [
       "1",
       "$20,000",
-      "$19,345.56",
-      "−3.27%",
+      "$19,333.04",
+      "−3.33%",
       "$183.73"
      ],
      [
       "1",
       "$50,000",
-      "$48,271.83",
-      "−3.46%",
+      "$48,240.51",
+      "−3.52%",
       "$453.10"
      ],
      [
       "2",
       "$10,000",
-      "$9,688.17",
-      "−3.12%",
+      "$9,681.69",
+      "−3.18%",
       "$96.69"
      ],
      [
       "2",
       "$20,000",
-      "$19,380.12",
-      "−3.10%",
+      "$19,367.16",
+      "−3.16%",
       "$170.48"
      ],
      [
       "2",
       "$50,000",
-      "$48,423.15",
-      "−3.15%",
+      "$48,390.75",
+      "−3.22%",
       "$406.08"
      ],
      [
       "3",
       "$10,000",
-      "$9,777.77",
-      "−2.22%",
+      "$9,771.29",
+      "−2.29%",
       "$109.58"
      ],
      [
       "3",
       "$20,000",
-      "$19,579.96",
-      "−2.10%",
+      "$19,566.96",
+      "−2.17%",
       "$173.83"
      ],
      [
       "3",
       "$50,000",
-      "$48,960.48",
-      "−2.08%",
+      "$48,927.96",
+      "−2.14%",
       "$397.95"
      ],
      [
       "5",
       "$10,000",
-      "$9,601.79",
-      "−3.98%",
+      "$9,595.39",
+      "−4.05%",
       "$139.71"
      ],
      [
       "5",
       "$20,000",
-      "$19,207.00",
-      "−3.96%",
+      "$19,194.20",
+      "−4.03%",
       "$187.01"
      ],
      [
       "5",
       "$50,000",
-      "$48,030.84",
-      "−3.94%",
+      "$47,998.80",
+      "−4.00%",
       "$374.83"
      ]
     ]
@@ -1890,7 +1897,7 @@
    },
    "backtest_pace": "≈ +0.16R/trade, ~52/yr (QQQ OOS)",
    "status": "running",
-   "note": "38 sessions so far. 1 of ~1,300 variants: selection-bias risk.",
+   "note": "39 sessions so far. 1 of ~1,300 variants: selection-bias risk.",
    "log": {
     "columns": [
      "Date",
@@ -1999,7 +2006,7 @@
    },
    "backtest_pace": "+0.21R OOS (−0.03R IS)",
    "status": "running",
-   "note": "38 sessions so far. 1 of ~1,300 variants: selection-bias risk. SPY added at Jen's request.",
+   "note": "39 sessions so far. 1 of ~1,300 variants: selection-bias risk. SPY added at Jen's request.",
    "log": {
     "columns": [
      "Date",
@@ -2233,7 +2240,7 @@
    },
    "backtest_pace": "+$823/yr per MNQ (OOS, t 1.5)",
    "status": "running",
-   "note": "32 sessions. Backtest win ≈43%; real-NQ re-run weaker (+$181/yr). Expect flat stretches.",
+   "note": "33 sessions. Backtest win ≈43%; real-NQ re-run weaker (+$181/yr). Expect flat stretches.",
    "log": {
     "columns": [
      "Date",
@@ -2473,11 +2480,11 @@
    "data": "Yahoo NQ=F 1-min; $6 RT per MNQ",
    "started": "Nov 2 2026",
    "unit": "$ per 1 MNQ, net",
-   "trades": 8,
-   "wins": 3,
-   "win_rate": 37.5,
-   "cum": -1196.5,
-   "cum_label": "−$1,196",
+   "trades": 9,
+   "wins": 4,
+   "win_rate": 44.4,
+   "cum": -751.5,
+   "cum_label": "−$752",
    "last_trade": {
     "date": "2026-12-08",
     "result": "stop −$506"
@@ -2605,16 +2612,29 @@
       "record"
      ],
      [
+      "2026-12-15",
+      "Long",
+      "16:00",
+      "26,002.75",
+      "25,752.75",
+      "",
+      "",
+      "",
+      "open",
+      "",
+      "record"
+     ],
+     [
       "2026-12-14",
       "Long",
       "16:00",
       "26,237.25",
       "25,987.25",
       "",
-      "",
-      "",
-      "open",
-      "",
+      "09:30",
+      "26,462.75",
+      "open_0930",
+      "+$445",
       "record"
      ],
      [
@@ -2985,14 +3005,14 @@
    "data": "QQQ SIP 1-min scaled to NQ (k 41.31), tick-rule delta; $6 RT per MNQ",
    "started": "Nov 2 2026",
    "unit": "$ per 1 MNQ, net",
-   "trades": 73,
-   "wins": 27,
-   "win_rate": 37.0,
-   "cum": 1752.5,
-   "cum_label": "+$1,752",
+   "trades": 77,
+   "wins": 29,
+   "win_rate": 37.7,
+   "cum": 2134.0,
+   "cum_label": "+$2,134",
    "last_trade": {
-    "date": "2026-12-14",
-    "result": "Short +2.92R +$202"
+    "date": "2026-12-15",
+    "result": "Short −1.14R −$46"
    },
    "backtest_pace": "NQ OOS Jul–Oct 2026: +$1.9/trade (t 0.68), WEAK",
    "status": "running",
@@ -3012,6 +3032,58 @@
      "Period"
     ],
     "rows": [
+     [
+      "2026-12-15",
+      "Short",
+      "10:43",
+      "10:46",
+      "10:49",
+      "26,134.00",
+      "26,154.00",
+      "26,073.00",
+      "−1.14R",
+      "−$46",
+      "record"
+     ],
+     [
+      "2026-12-15",
+      "Long",
+      "10:20",
+      "10:25",
+      "10:34",
+      "26,177.75",
+      "26,112.75",
+      "26,373.75",
+      "−1.04R",
+      "−$136",
+      "record"
+     ],
+     [
+      "2026-12-15",
+      "Short",
+      "09:55",
+      "10:00",
+      "10:15",
+      "26,219.50",
+      "26,269.75",
+      "26,067.75",
+      "+2.95R",
+      "+$298",
+      "record"
+     ],
+     [
+      "2026-12-15",
+      "Short",
+      "09:32",
+      "09:40",
+      "09:57",
+      "26,319.00",
+      "26,364.00",
+      "26,183.00",
+      "+2.94R",
+      "+$266",
+      "record"
+     ],
      [
       "2026-12-14",
       "Short",
@@ -4259,58 +4331,6 @@
       "−1.07R",
       "−$89",
       "Oct backfill"
-     ],
-     [
-      "2026-10-20",
-      "Short",
-      "09:31",
-      "09:53",
-      "09:56",
-      "29,489.50",
-      "29,528.00",
-      "29,373.00",
-      "−1.07R",
-      "−$83",
-      "Oct backfill"
-     ],
-     [
-      "2026-10-19",
-      "Short",
-      "09:44",
-      "10:13",
-      "10:14",
-      "29,703.50",
-      "29,735.75",
-      "29,605.75",
-      "−1.08R",
-      "−$70",
-      "Oct backfill"
-     ],
-     [
-      "2026-10-19",
-      "Long",
-      "09:46",
-      "09:48",
-      "09:49",
-      "29,712.75",
-      "29,696.50",
-      "29,762.50",
-      "−1.17R",
-      "−$38",
-      "Oct backfill"
-     ],
-     [
-      "2026-10-16",
-      "Long",
-      "13:27",
-      "13:38",
-      "13:55",
-      "29,436.25",
-      "29,409.00",
-      "29,519.00",
-      "−1.10R",
-      "−$60",
-      "Oct backfill"
      ]
     ]
    }
@@ -4812,18 +4832,18 @@
    "data": "Yahoo NQ=F 1-min; SqueezeMetrics GEX; $6 RT per MNQ",
    "started": "Nov 9 2026",
    "unit": "$ per 1 MNQ, net",
-   "trades": 5,
-   "wins": 1,
-   "win_rate": 20.0,
-   "cum": -1951.5,
-   "cum_label": "−$1,952",
+   "trades": 6,
+   "wins": 2,
+   "win_rate": 33.3,
+   "cum": -1356.5,
+   "cum_label": "−$1,356",
    "last_trade": {
-    "date": "2026-12-14",
-    "result": "Long close_1559 −$1,065"
+    "date": "2026-12-15",
+    "result": "Short close_1559 +$595"
    },
    "backtest_pace": "+0.048R IS → +0.093R/trade OOS (BH fail)",
    "status": "running",
-   "note": "25 record sessions, regime on 7. About 1 day in 5 qualifies. Oct backfill: 2 trades −$480/MNQ.",
+   "note": "26 record sessions, regime on 8. About 1 day in 5 qualifies. Oct backfill: 2 trades −$480/MNQ.",
    "log": {
     "columns": [
      "Date",
@@ -4840,6 +4860,20 @@
      "Period"
     ],
     "rows": [
+     [
+      "2026-12-15",
+      "Short",
+      "10:00",
+      "26,303.25",
+      "26,544.00",
+      "16:00",
+      "26,002.75",
+      "close_1559",
+      "+1.24R",
+      "+$595",
+      "-0.34",
+      "record"
+     ],
      [
       "2026-12-14",
       "Long",
@@ -4951,6 +4985,15 @@
       "Period"
      ],
      "rows": [
+      [
+       "2026-12-15",
+       "-0.34",
+       "on",
+       "short",
+       "yes",
+       "+$595",
+       "record"
+      ],
       [
        "2026-12-14",
        "1.07",
@@ -5431,14 +5474,14 @@
    "data": "Yahoo NQ=F 1-min; $6 RT per MNQ",
    "started": "Nov 10 2026",
    "unit": "$ per 1 MNQ, net",
-   "trades": 23,
+   "trades": 24,
    "wins": 3,
-   "win_rate": 13.0,
-   "cum": -3165.75,
-   "cum_label": "−$3,166",
+   "win_rate": 12.5,
+   "cum": -3264.25,
+   "cum_label": "−$3,264",
    "last_trade": {
-    "date": "2026-12-14",
-    "result": "long stop −$359"
+    "date": "2026-12-15",
+    "result": "short stop −$98"
    },
    "backtest_pace": "+$2.0k/yr per MNQ OOS 2021–26 (t 1.5); −$823/yr IS",
    "status": "running",
@@ -5458,6 +5501,19 @@
      "Period"
     ],
     "rows": [
+     [
+      "2026-12-15",
+      "Short",
+      "92.50",
+      "26,386.75",
+      "26,433.00",
+      "09:52",
+      "26,433.00",
+      "stop",
+      "−1.06R",
+      "−$98",
+      "record"
+     ],
      [
       "2026-12-14",
       "Long",
