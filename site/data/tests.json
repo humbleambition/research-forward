@@ -9455,6 +9455,67 @@
    }
   },
   {
+   "id": "VWAPM",
+   "name": "VWAP standard-deviation bands, 5-min: ±2 SD + failed key-level break, flat-VWAP fade, sloped-VWAP pullback (NQ/ES/QQQ/SPY/mega caps 2016–26)",
+   "area": "r26",
+   "verdict": "FAIL",
+   "verdict_note": "None of the three VWAP setups has an edge before costs (−0.11R to +0.09R per trade), and with 5-min candle stops one tick and commission each way cost 0.1–0.4R, so all three lose after 2021 on every market, long-only included. The main setup does about as well as entering at random times with the same stop and target; fading the bands back to a flat VWAP does worse than random.",
+   "stats": {
+    "tr_yr": "~135 (NQ, main setup)",
+    "win": "36%",
+    "avg": "−0.13R per MNQ (+0.02R before costs)",
+    "cagr": "OOS −$731/yr per MNQ",
+    "max_dd": "−$5,622 per MNQ"
+   },
+   "result": "Chosen on 2016–20, tested 2021–Oct 2026. Main setup (±2 SD touch + failed break of the prior-day high/low, 2R): NQ 135 trades/yr, 36% win, −0.13R, −$731/yr per MNQ, t −2.6 (random entries −0.19R); ES −0.39R, −$1,309/yr per MES; QQQ −0.24R (−3.3%/yr); SPY −0.32R; 10 mega caps incl. AMD (mornings only) −0.02R. Band fade to a flat VWAP: NQ −0.22R (−$2,342/yr), ES −0.56R vs random −0.40R. Pullback in a sloped VWAP: NQ −0.19R; long-only NQ −0.02R (+$224/yr, t −0.27). 0 of 280 variant rows pass multiple testing; only 2 are positive after costs (best t 0.54).",
+   "data": "Real NQ/ES futures 1-min (Databento) 2016–2026-10; QQQ/SPY 1-min (Alpaca) to 2026-10-20; AAPL AMD AMZN AVGO GOOGL META MSFT NFLX NVDA TSLA 1-min (Alpaca, 09:30–12:00 only)",
+   "script": "vwap_mmm.py",
+   "source": "Mind Math Money",
+   "video": [
+    "52UMotdu4Mk"
+   ],
+   "date": "2026-12-18",
+   "diagram": null,
+   "clip": null,
+   "gallery": [
+    {
+     "kind": "win",
+     "src": "media/tests/VWAPM/win.webp",
+     "thumb": "media/tests/VWAPM/win_t.webp",
+     "label": "Winning day · Thu 23 Apr 2026 · +$86 per MNQ"
+    },
+    {
+     "kind": "loss",
+     "src": "media/tests/VWAPM/loss.webp",
+     "thumb": "media/tests/VWAPM/loss_t.webp",
+     "label": "Losing day · Wed 10 Jan 2024 · −$67 per MNQ"
+    },
+    {
+     "kind": "clip",
+     "src": "media/tests/VWAPM/win.mp4",
+     "poster": "media/tests/VWAPM/win.webp",
+     "label": "Clip · winning day, Thu 23 Apr 2026"
+    },
+    {
+     "kind": "schematic",
+     "src": "media/tests/VWAPM/schematic.webp",
+     "thumb": "media/tests/VWAPM/schematic_t.webp",
+     "label": "Rules card"
+    }
+   ],
+   "method": {
+    "universe": "NQ futures per micro (chart); ES, QQQ, SPY and 10 mega caps as checks; long/short and long-only.",
+    "period": "Choose on 2016–2020; blind OOS 2021–2026-10.",
+    "entry": "Session VWAP from 09:30 on OHLC4 with volume-weighted 1/2/3 SD bands, 5-min bars, entries 09:45 (or 10:00) to 15:30 at the signal bar's close. Main: +2 SD touched (this bar or the two before) and a bar pokes above the prior-day high or last 5-min swing high but closes back below (long mirrored), shooting star/hammer optional. Fade: VWAP flat (6-bar move < 0.1 or 0.25 SD), bar reaches ±1 or ±2 SD with a reversal candle. Pullback: VWAP sloping (> 0.25 or 0.5 SD over 6 bars), low dips to VWAP or the 1 SD band and closes back above with a hammer/engulfing (or any green bar).",
+    "exit": "Main and pullback: target 2R. Fade: back at VWAP. Otherwise flat at 16:00 (stocks 12:00).",
+    "stop": "One tick beyond the signal candle (main setup: beyond the last three bars' extreme).",
+    "sizing": "One micro; ETFs/stocks full notional; one position at a time per market.",
+    "costs": "1 tick + $2.50 per side per micro (stress 2 ticks). ETFs/stocks 1bp + ~0.5bp fees per side (stress 3bp).",
+    "baseline": "Each signal moved to a random 5-min close on the same day, random direction, same stop and target distance (5 runs).",
+    "notes": "Vague in the video and pinned down on 2016–20: which key level, what counts as flat or sloping VWAP, the pattern extreme. 52-week/all-time highs not tested (rarely in reach intraday). Stop checked first when a bar touches both. Not a recommendation."
+   }
+  },
+  {
    "id": "EC1",
    "name": "Crash-bottom confirmation entries: buy at crash close, staged thirds, staged + breadth gate, DCA after the crash (240 variants)",
    "area": "r27",
