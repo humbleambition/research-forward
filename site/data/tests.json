@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "Dec 12 2026",
+ "updated": "Dec 18 2026",
  "since": "2026-10-24",
  "media_placeholder": false,
  "about": "Backtest results shown in the Results section. Edit with site_update.py; build with build_site.py.",
@@ -9341,6 +9341,67 @@
     "costs": "1 tick + $2.50 per side per micro (stress 2 ticks).",
     "baseline": "Every stat vs the same day's 1-min bars shuffled in time (keeps volatility, removes order); buy-and-hold NQ.",
     "notes": "Sessions with a contract roll dropped. Same-bar stop and target counts as the stop. Not a recommendation."
+   }
+  },
+  {
+   "id": "MSTT",
+   "name": "Market Structure Target Tracker on 5-min: break of structure + higher-timeframe RSI, ATR targets 4/8/12 (NQ/ES/QQQ 2016–26)",
+   "area": "r26",
+   "verdict": "FAIL",
+   "verdict_note": "Structure-break entries do no better than entering at random times on the same days with the same exits. Before costs the trades make about +0.03R; a 5-min ATR stop is so tight that one tick and commission each way take ~0.1R, so every one of 36 variants loses money after 2021, and the higher-timeframe filter adds nothing over no filter.",
+   "stats": {
+    "tr_yr": "~1,140 (NQ, 24h) / ~520 (ES, RTH)",
+    "win": "37% (first target hit 33%)",
+    "avg": "−0.13R per MNQ (+0.03R before costs)",
+    "cagr": "OOS −$5,966/yr per MNQ",
+    "max_dd": "−$36,898 per MNQ"
+   },
+   "result": "Chosen on 2016–20 from 12 variants per market (higher timeframe 15m/1h/4h × its direction read as swing structure or RSI>50 × New York hours or 24h), tested 2021–Oct 2026: NQ 1,142 trades/yr, 37% win, first target hit 33%, −0.13R, −$5,966/yr per MNQ (2-tick stress −$7,108), t −0.77, every year negative; random entries with the same exits −0.07R. ES −0.18R, −$3,380/yr per MES. QQQ −0.06R (t −1.98) vs random +0.08R. 0/36 variants positive after costs, none pass multiple testing. No higher-timeframe filter: NQ −0.03R in New York hours, same as with it.",
+   "data": "Real NQ/ES futures 1-min (Databento) 2016–2026-10; QQQ 1-min (Alpaca) to 2026-10-21",
+   "script": "mstt_5m.py",
+   "source": "The Trade Trekker",
+   "video": [
+    "1rS1pOfCETA"
+   ],
+   "date": "2026-12-17",
+   "diagram": null,
+   "clip": null,
+   "gallery": [
+    {
+     "kind": "win",
+     "src": "media/tests/MSTT/win.webp",
+     "thumb": "media/tests/MSTT/win_t.webp",
+     "label": "Winning day · Fri 3 Mar 2023 · +$15 per MNQ"
+    },
+    {
+     "kind": "loss",
+     "src": "media/tests/MSTT/loss.webp",
+     "thumb": "media/tests/MSTT/loss_t.webp",
+     "label": "Losing day · Wed 27 Aug 2025 · −$53 per MNQ"
+    },
+    {
+     "kind": "clip",
+     "src": "media/tests/MSTT/win.mp4",
+     "poster": "media/tests/MSTT/win.webp",
+     "label": "Clip · winning day, Fri 3 Mar 2023"
+    },
+    {
+     "kind": "schematic",
+     "src": "media/tests/MSTT/schematic.webp",
+     "thumb": "media/tests/MSTT/schematic_t.webp",
+     "label": "Rules card"
+    }
+   ],
+   "method": {
+    "universe": "NQ futures per micro; ES and QQQ as checks.",
+    "period": "Choose on 2016–2020; blind OOS 2021–2026-10.",
+    "entry": "5-min swing highs/lows (5 bars each side, known 5 bars later). A close through the last swing = break of structure (or change of character when against the trend). Long on the first bullish close above the broken level with the higher-timeframe RSI(14) above 40 (last completed bar); shorts mirrored below 40. Enter at that close.",
+    "exit": "Higher timeframe agrees: targets 4/8/12 ATR(14); disagrees: the indicator's defaults 1.5/3/5 ATR. A third off at each; stop to breakeven after the first. Flat at 16:00 (New York hours) or 17:00 ET (24h).",
+    "stop": "2 ATR when the higher timeframe agrees, 1 ATR when it does not.",
+    "sizing": "One micro (QQQ: $100 risk), one position at a time.",
+    "costs": "1 tick + $2.50 per side per micro (stress 2 ticks). QQQ 1bp + $0.0035/share per side (stress 3bp).",
+    "baseline": "No higher-timeframe filter; the chosen variant's trades moved to random 5-min closes on the same days (100 runs).",
+    "notes": "The video does not name the higher timeframe; 15m, 1h and 4h tested. Exits on 1-min bars, stop first when a bar touches both. Trades never cross a contract roll. Not a recommendation."
    }
   },
   {
