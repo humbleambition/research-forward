@@ -7517,6 +7517,56 @@
    }
   },
   {
+   "id": "CHRON",
+   "name": "Amazon Chronos AI price forecasts as a buy/sell signal (QQQ/SPY/NQ/ES daily and hourly, 2016–26)",
+   "area": "r15",
+   "verdict": "FAIL",
+   "verdict_note": "Amazon's free Chronos forecasting models mostly just say 'up'. Their up/down calls are right less often than simply assuming every day is up, the signals earn less than buy & hold or a 20-day trend rule on every market, and the period after the models were published (no chance they saw the data) is no better.",
+   "stats": {
+    "tr_yr": "~16 (QQQ daily)",
+    "win": "53.1% hit vs 54.6% up days",
+    "avg": "timing alpha t −0.7",
+    "cagr": "OOS +7.0%/yr (B&H 15.9%)",
+    "max_dd": "−30%"
+   },
+   "result": "Zero-shot Chronos-Bolt small/base and Chronos-2, 512-bar context, no peeking. QQQ daily long-only (tradable in a cash account): 2016–20 16.6%/yr → 2021–Oct 2026 7.0%/yr, DD −30%, Sharpe 0.47 → after the model's release (Nov 2024) 1.8%/yr; QQQ buy & hold 24.2 / 15.9 / 19.5%. Directional hit rate 53.1% vs 54.6% up days. NQ daily long/short −$2,369/yr per MNQ OOS; NQ hourly −$5,523/yr; QQQ hourly −8.9%/yr. Timing alpha negative for 83% of variants; 0 of 468 pass multiple testing. Chronos-2's 246 days after release look better (best t 2.46) but are too short to count.",
+   "data": "QQQ/SPY daily (Yahoo adj) 2016–2026-10; NQ/ES futures 1-min (Databento) → daily and hourly; QQQ 1-min (Alpaca) → hourly; free Hugging Face weights on CPU",
+   "script": "chronos_signal.py",
+   "source": "Miles Deutscher Finance",
+   "video": [
+    "KXhQpuQssKQ"
+   ],
+   "date": "2026-12-18",
+   "diagram": null,
+   "clip": null,
+   "gallery": [
+    {
+     "kind": "win",
+     "src": "media/tests/CHRON/win.webp",
+     "thumb": "media/tests/CHRON/win_t.webp",
+     "label": "Winning trade · Tue 15 Sep 2026 · +1.7% (QQQ)"
+    },
+    {
+     "kind": "loss",
+     "src": "media/tests/CHRON/loss.webp",
+     "thumb": "media/tests/CHRON/loss_t.webp",
+     "label": "Losing trade · Fri 19 Nov 2021 · −1.6% (QQQ)"
+    },
+    {
+     "kind": "clip",
+     "src": "media/tests/CHRON/win.mp4",
+     "poster": "media/tests/CHRON/win.webp",
+     "label": "Clip · winning trade, Tue 15 Sep 2026"
+    },
+    {
+     "kind": "schematic",
+     "src": "media/tests/CHRON/schematic.webp",
+     "thumb": "media/tests/CHRON/schematic_t.webp",
+     "label": "Rules card"
+    }
+   ]
+  },
+  {
    "id": "L1",
    "name": "Lobbying intensity (spend / mcap) top decile, quarterly rebalance after LD-2 due date",
    "area": "r16",
