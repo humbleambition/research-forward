@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "Dec 18 2026",
+ "updated": "Dec 19 2026",
  "since": "2026-10-24",
  "media_placeholder": false,
  "about": "Backtest results shown in the Results section. Edit with site_update.py; build with build_site.py.",
@@ -899,6 +899,56 @@
     "baseline": "Each indicator alone (same sides and sizing), buy-and-hold, QQQ > 200-day daily filter, and the live QQQ rotation (QQQ > MA200 weekly, else best defensive).",
     "notes": "Lengths, thresholds and timeframe are our assumptions; the video shows none. Idle cash earns 0 (with T-bills the QQQ pick is 8.1%). A cash account (no margin) can only run the long-only 1x versions; shorts would need futures. Not a recommendation."
    }
+  },
+  {
+   "id": "FWH1",
+   "name": "Hourly Nasdaq EMA trend (Financial Wisdom): short EMA rising + stacked long EMAs, exit on close below slow EMA (QQQ/NQ, 1,152 variants)",
+   "area": "r1",
+   "verdict": "WEAK",
+   "verdict_note": "His parameters are secret, so we tested 1,152 combinations. It does cut drawdowns to about a third of buy & hold, but no version beat QQQ buy & hold on return after 2020, none had a statistically real timing edge, win rates are ~39% (not his 63%), and our QQQ rotation earned about twice as much.",
+   "stats": {
+    "tr_yr": "34 (QQQ) / 29 (NQ)",
+    "win": "39% QQQ / 36% NQ",
+    "avg": "+0.29% per trade QQQ",
+    "cagr": "OOS 11.5%/yr (B&H 15.6%)",
+    "max_dd": "−11.6% (B&H −36.9%)"
+   },
+   "result": "In-sample pick (2016–20: EMA8 rising 5 bars, EMA20>EMA25, EMA25 up over 7 h, close ≥0.25% above EMA25; exit close<EMA25): IS 15.9%/yr, DD −6.8%, Sharpe 1.42 vs QQQ 23.9%/−26.9%/1.15 → OOS 2021–Oct 2026 11.5%/yr, DD −11.6%, Sharpe 0.75, 34 trades/yr, 39% win, 41% in market vs QQQ 15.6%/−36.9%/0.64 and exposure-matched B&H 8.8%; timing alpha t 0.90; 3bp stress 10.0%; 3x 25.3%/−33.7% (claim 35.3%). 0/1,152 variants beat QQQ CAGR OOS, 211 beat its Sharpe, 0 pass multiple testing. NQ pick OOS 8.5%/−8.2% vs NQ 10.4%/−30.2%. Correlation with live rotation 0.13 (rotation OOS 22.0%). Daily proxy 2000–02: grid median −12%/yr (QQQ −36%), not his +53%.",
+   "data": "QQQ 1-min (Alpaca, price-only) → hourly RTH 2016–2026-10; NQ futures 1-min (Databento) → hourly; QQQ daily (yfinance) 1999–2026 as a labeled daily proxy; T-bills ^IRX",
+   "script": "fw_hourly.py",
+   "source": "Financial Wisdom",
+   "video": [
+    "_SITixqxJkM"
+   ],
+   "date": "2026-12-19",
+   "diagram": null,
+   "clip": null,
+   "gallery": [
+    {
+     "kind": "win",
+     "src": "media/tests/FWH1/win.webp",
+     "thumb": "media/tests/FWH1/win_t.webp",
+     "label": "Winning trade · Wed 6 Aug 2025 · +1.74% (QQQ)"
+    },
+    {
+     "kind": "loss",
+     "src": "media/tests/FWH1/loss.webp",
+     "thumb": "media/tests/FWH1/loss_t.webp",
+     "label": "Losing trade · Thu 27 Aug 2026 · −0.76% (QQQ)"
+    },
+    {
+     "kind": "clip",
+     "src": "media/tests/FWH1/win.mp4",
+     "poster": "media/tests/FWH1/win.webp",
+     "label": "Clip · winning trade, Wed 6 Aug 2025"
+    },
+    {
+     "kind": "schematic",
+     "src": "media/tests/FWH1/schematic.webp",
+     "thumb": "media/tests/FWH1/schematic_t.webp",
+     "label": "Rules card"
+    }
+   ]
   },
   {
    "id": "O1",
