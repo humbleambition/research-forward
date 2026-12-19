@@ -9566,6 +9566,67 @@
    }
   },
   {
+   "id": "JBC1",
+   "name": "Break of structure / change of character, enter from premium or discount after a lower-timeframe CHoCH (NQ/ES/QQQ 2016–26)",
+   "area": "r26",
+   "verdict": "WEAK",
+   "verdict_note": "His exact recipe (daily structure, 1-hour change of character, close entry, target the daily swing) loses a little after 2021 on NQ, ES and QQQ. The best 2016–20 variant on NQ (4-hour into 15-min, long only, half at the close and half on a 50% limit, 2R) made +$2,034/yr per MNQ after 2021 and beat random entries, but it was flat before 2021, does not survive testing 432 variants, does not carry over to ES or QQQ, and earns half of simply holding one MNQ.",
+   "stats": {
+    "tr_yr": "28 (NQ pick) / ~6 (as taught, daily→1h)",
+    "win": "39%",
+    "avg": "+0.18R per MNQ (+0.23R before costs)",
+    "cagr": "OOS +$2,034/yr per MNQ (hold 1 MNQ ≈ +$4,177/yr)",
+    "max_dd": "−$2,457 per MNQ"
+   },
+   "result": "Chosen on 2016–20 from 432 NQ variants (daily→1h or 4h→15m × swing size 2/3 on each timeframe × CHoCH only or BOS too × entry at close / 50% limit / half-half × target the higher-timeframe swing / 2R / 3R × long, short or both), tested 2021–Oct 2026: 165 trades (28/yr), 39% win, +0.18R, +$2,034/yr per MNQ (2-tick stress +$2,006), t 2.50, worst run −$2,457; 2016–20 the same rules made −0.00R. Random entries on the same days with the same stop and 2R target −0.11R (the real trades beat all 100 runs). Same rules on ES −0.01R, on QQQ −0.16R. As taught (daily→1h, both sides, close entry, daily-swing target): NQ −0.03R, ES −0.17R, QQQ long −0.14R, 1–7 trades/yr. 331/1,152 variants positive after 2021, none pass multiple testing. QQQ pick as a long-only cash account −0.7%/yr vs buy-and-hold +15.8%.",
+   "data": "Real NQ/ES futures 1-min (Databento) 2016–2026-10; QQQ 1-min (Alpaca, 04:00–20:00 ET) to 2026-10-21. EUR/USD (his market) not tested: no free intraday source on hand.",
+   "script": "bennett_choch.py",
+   "source": "Justin Bennett (Daily Price Action)",
+   "video": [
+    "vTaNDhHhC1g"
+   ],
+   "date": "2026-12-19",
+   "diagram": null,
+   "clip": null,
+   "gallery": [
+    {
+     "kind": "win",
+     "src": "media/tests/JBC1/win.webp",
+     "thumb": "media/tests/JBC1/win_t.webp",
+     "label": "Winning day · Thu 7 Aug 2025 · +$440 per MNQ"
+    },
+    {
+     "kind": "loss",
+     "src": "media/tests/JBC1/loss.webp",
+     "thumb": "media/tests/JBC1/loss_t.webp",
+     "label": "Losing day · Wed 27 Aug 2025 · −$210 per MNQ"
+    },
+    {
+     "kind": "clip",
+     "src": "media/tests/JBC1/win.mp4",
+     "poster": "media/tests/JBC1/win.webp",
+     "label": "Clip · winning day, Thu 7 Aug 2025"
+    },
+    {
+     "kind": "schematic",
+     "src": "media/tests/JBC1/schematic.webp",
+     "thumb": "media/tests/JBC1/schematic_t.webp",
+     "label": "Rules card"
+    }
+   ],
+   "method": {
+    "universe": "NQ futures per micro; ES and QQQ as checks (QQQ long only).",
+    "period": "Choose on 2016–2020; blind OOS 2021–2026-10.",
+    "entry": "Higher timeframe (daily, or 4-hour from 18:00 ET) swing highs/lows with 2 or 3 bars each side. A close beyond the last swing = break; against the trend it is a change of character (CHoCH), with it a break of structure (BOS). Measure the leg from its far extreme to the break's running extreme; only buy below 50% (discount) after a bullish break, only sell above 50% (premium) after a bearish one, within 20 daily / 30 four-hour bars. Then wait for a CHoCH the same way on the 1-hour (or 15-min) chart and enter at that close, at a limit at 50% of that lower-timeframe leg (12 bars to fill), or half and half.",
+    "exit": "Target the higher-timeframe swing extreme (skipped if under 1R), or 2R, or 3R. Held across days.",
+    "stop": "1 tick beyond the lower-timeframe extreme made since price reached premium/discount.",
+    "sizing": "One micro (QQQ: $100 risk), one position at a time.",
+    "costs": "1 tick + $2.50 per side per micro (stress 2 ticks). QQQ 1bp + $0.0035/share per side (stress 3bp).",
+    "baseline": "The chosen variant's trades moved to random 1-min times on the same days, same side, stop distance and target (100 runs); buy-and-hold.",
+    "notes": "Swing size, setup expiry and how long the limit waits are not given in the video and were chosen on 2016–20. Exits on 1-min bars, stop first when a bar touches both. Trades never cross a contract roll. Not a recommendation."
+   }
+  },
+  {
    "id": "EC1",
    "name": "Crash-bottom confirmation entries: buy at crash close, staged thirds, staged + breadth gate, DCA after the crash (240 variants)",
    "area": "r27",
