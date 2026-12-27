@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "Dec 19 2026",
+ "updated": "Dec 27 2026",
  "since": "2026-10-24",
  "media_placeholder": false,
  "about": "Backtest results shown in the Results section. Edit with site_update.py; build with build_site.py.",
@@ -9624,6 +9624,67 @@
     "costs": "1 tick + $2.50 per side per micro (stress 2 ticks). QQQ 1bp + $0.0035/share per side (stress 3bp).",
     "baseline": "The chosen variant's trades moved to random 1-min times on the same days, same side, stop distance and target (100 runs); buy-and-hold.",
     "notes": "Swing size, setup expiry and how long the limit waits are not given in the video and were chosen on 2016–20. Exits on 1-min bars, stop first when a bar touches both. Trades never cross a contract roll. Not a recommendation."
+   }
+  },
+  {
+   "id": "SOUP1",
+   "name": "9:00 New York 1-hour candle sweep into a 1-hour key level, enter on a 1-min inverted FVG + order block (NQ/QQQ 2016–26)",
+   "area": "r26",
+   "verdict": "FAIL",
+   "verdict_note": "Sweeping the 9:00–10:00 candle's high or low and fading back toward the other side loses money on real NQ after 2021 in every one of the 48 variants tried, before and after 2021. Requiring a 1-hour swing or FVG at the sweep adds nothing: trading the sweep alone does as well. The target (the other end of the 9:00 candle) is reached only about 1 trade in 6.",
+   "stats": {
+    "tr_yr": "72 (NQ pick) / 73 (as described)",
+    "win": "29% (as described 20%)",
+    "avg": "−0.18R per MNQ (−0.08R before costs)",
+    "cagr": "OOS −$1,180/yr per MNQ (as described −$639; hold 1 MNQ ≈ +$4,177/yr)",
+    "max_dd": "−$6,128 per MNQ"
+   },
+   "result": "Chosen on 2016–20 from 48 NQ variants (key level = 1-hour swing / 1-hour FVG / either × within 0.5× or 2× the 9:00 candle's range × entries until 12:00 or 15:00 × stop at the latest 1-min swing or the sweep extreme × any or ≥1R reward), tested 2021–Oct 2026: 421 trades (72/yr), 29% win, −0.18R, −$1,180/yr per MNQ (2-tick stress −$1,253), t −1.67, worst run −$6,128; 2016–20 the same rules made +$4/yr. As described (either level, 2×, until 12:00, 1-min swing stop): 73/yr, 20% win, −0.22R, −$639/yr. 0/56 NQ variants positive on average R in either period; none pass multiple testing. Random entries on the same days with the same stop and target −0.07R (the real trades beat only 10 of 100 runs). QQQ twin: best 2016–20 variant +0.13R → −0.13R after 2021 (13/yr), as described −0.24R; −0.9%/yr at 0.5% risk per trade vs buy-and-hold +15.8%. Same family as the earlier 9:00 H1 sweep (Trader Kane, FAIL on real NQ) and London/NY sweep-to-FVG (Candice, FAIL) tests.",
+   "data": "Real NQ futures 1-min (Databento) 2016–2026-10; QQQ 1-min (Alpaca, 04:00–20:00 ET) to 2026-10-21.",
+   "script": "soup_9am.py",
+   "source": "The Soup Room",
+   "video": [
+    "p6nC0NV-Vtc"
+   ],
+   "date": "2026-12-27",
+   "diagram": null,
+   "clip": null,
+   "gallery": [
+    {
+     "kind": "win",
+     "src": "media/tests/SOUP1/win.webp",
+     "thumb": "media/tests/SOUP1/win_t.webp",
+     "label": "Winning day · Tue 9 Sep 2025 · +$146 per MNQ"
+    },
+    {
+     "kind": "loss",
+     "src": "media/tests/SOUP1/loss.webp",
+     "thumb": "media/tests/SOUP1/loss_t.webp",
+     "label": "Losing day · Fri 21 Jul 2023 · −$83 per MNQ"
+    },
+    {
+     "kind": "clip",
+     "src": "media/tests/SOUP1/win.mp4",
+     "poster": "media/tests/SOUP1/win.webp",
+     "label": "Clip · winning day, Tue 9 Sep 2025"
+    },
+    {
+     "kind": "schematic",
+     "src": "media/tests/SOUP1/schematic.webp",
+     "thumb": "media/tests/SOUP1/schematic_t.webp",
+     "label": "Rules card"
+    }
+   ],
+   "method": {
+    "universe": "NQ futures per micro; QQQ as a twin ($100 risk per trade).",
+    "period": "Choose on 2016–2020; blind OOS 2021–2026-10.",
+    "entry": "Mark the high and low of the 09:00–10:00 ET 1-hour candle. The first side swept after 10:00 sets the bias (high swept → short toward the low; low swept → long toward the high); both in the same minute → no trade. The sweep must touch an untouched 1-hour swing (2 bars each side, last 120 hours) and/or 1-hour FVG edge lying within 0.5× or 2× the candle's range beyond it. Then on 1-min bars wait for both an inverted FVG (a candle closes back through a 1-min FVG formed since 10:00) and an order block (a candle closes beyond the extremes of the two prior opposite-colour candles); enter at the close of the bar completing both, before 12:00 or 15:00.",
+    "exit": "Target = the 9:00 candle's opposite extreme (optionally only if ≥1R away). Otherwise flat at 16:00. One trade a day; cancelled if the target trades before entry.",
+    "stop": "1 tick beyond the latest confirmed 1-min swing (2 bars each side) beyond the entry, or beyond the sweep extreme.",
+    "sizing": "One micro (QQQ: $100 risk), one trade a day.",
+    "costs": "1 tick + $2.50 per side per micro (stress 2 ticks). QQQ 1bp + $0.0035/share per side (stress 3bp).",
+    "baseline": "No-key-level control (sweep only); the chosen variant's trades moved to random 1-min times 10:00–15:00 on the same days, random side, same stop distance and target R (100 runs); buy-and-hold.",
+    "notes": "A one-minute Short with no numbers: which sweep counts, the swing and FVG definitions, how near the key level must be, what 'closes below two up candles' means, the entry window and the stop were pinned down as listed in the write-up. Stop checked first when a bar touches both. Trades never cross a contract roll. Not a recommendation."
    }
   },
   {
