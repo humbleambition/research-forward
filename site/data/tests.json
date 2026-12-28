@@ -8298,6 +8298,351 @@
    ]
   },
   {
+   "id": "FE1",
+   "name": "Post-FOMC reversal: short ES/NQ after the Fed statement",
+   "area": "r19",
+   "verdict": "FAIL",
+   "verdict_note": "In-sample 13–14 of 16 variants per market were positive; out of sample only 6–8 of 16, none significant and none better than the same short on ordinary days.",
+   "stats": {
+    "tr_yr": "5–8",
+    "win": "37% pick / 36% ES, 41% NQ as published",
+    "avg": "+0.02R pick / −0.19R ES, −0.10R NQ",
+    "cagr": "OOS −$80/yr per MES pick; published rule −$251/yr ES, −$193/yr NQ",
+    "max_dd": "−$1.7k per MES pick; −$5.8k per MNQ published"
+   },
+   "result": "In-sample pick (ES, short 14:30 on FOMC day only when the 24h run-up was positive, 1×ATR stop): 2016–20 +$343/yr per MES (t 2.35) → 2021–26 −$80/yr (t −0.24), 46th percentile vs the same short on non-FOMC days. Published rule (short the FOMC-day 16:00 close, cover next day): ES −$251/yr, NQ −$193/yr. 0 of 32 variants pass the multiple-testing check (one correction over 201 variants); vs holding 1 MES +$2,627/yr",
+   "data": "Real ES/NQ futures 1-min, 24h (Databento) 2016–2026-10; FOMC dates from federalreserve.gov",
+   "script": "fut_events.py",
+   "source": "Bondarenko & Muravyev (2023)",
+   "date": "2026-12-28",
+   "diagram": null,
+   "clip": null,
+   "gallery": [
+    {
+     "kind": "schematic",
+     "src": "media/tests/FE1/schematic.webp",
+     "thumb": "media/tests/FE1/schematic_t.webp",
+     "label": "Rules card"
+    }
+   ],
+   "method": {
+    "universe": "ES and NQ futures, per micro (MES/MNQ).",
+    "period": "Choose on 2016–2020; blind OOS 2021–2026-10.",
+    "entry": "On scheduled FOMC days (14:00 ET statement) go short at 14:30 or 16:00 on FOMC day, at the 18:00 reopen, or at 09:30 next day. Optional filter: only when the 14:00 day−1 → 13:50 window was up.",
+    "exit": "Cover next day at 15:55 ET.",
+    "stop": "1× or 2× ATR(14) of prior RTH days, hard stop.",
+    "sizing": "One micro, one trade per FOMC.",
+    "costs": "1 tick + $2.50 per side per micro (stress 2 ticks).",
+    "baseline": "Same short on every non-FOMC Tue–Thu (2,000 random same-size draws)."
+   }
+  },
+  {
+   "id": "FE2",
+   "name": "Overnight drift into NFP, ISM and GDP releases (ES/NQ)",
+   "area": "r19",
+   "verdict": "FAIL",
+   "verdict_note": "Release nights earned no more than ordinary nights; NFP and GDP nights were already negative in 2016–2020.",
+   "stats": {
+    "tr_yr": "11–12 per release, 34 all",
+    "win": "53% pick",
+    "avg": "−0.01R pick",
+    "cagr": "OOS −$10/yr per MNQ pick; NFP −$125, ISM −$196, GDP +$183, all −$82 per MNQ (as published)",
+    "max_dd": "−$1.9k per MNQ pick"
+   },
+   "result": "In-sample pick (NQ, long 18:00 → 09:55 before ISM, stop 2× average overnight range): 2016–20 +$289/yr per MNQ (t 1.51) → 2021–26 −$10/yr (t −0.03), 49th percentile vs ordinary nights. Published window (18:00 → 5 min before release, 1× range): no release type above t 0.6 in either market. 0 of 32 pass the multiple-testing check",
+   "data": "Real ES/NQ futures 1-min (Databento); NFP and GDP release dates from ALFRED (St. Louis Fed); ISM assumed first trading day",
+   "script": "fut_events.py",
+   "source": "Hu, Pan, Wang & Zhu (JFE 2022)",
+   "date": "2026-12-28",
+   "diagram": null,
+   "clip": null,
+   "gallery": [
+    {
+     "kind": "schematic",
+     "src": "media/tests/FE2/schematic.webp",
+     "thumb": "media/tests/FE2/schematic_t.webp",
+     "label": "Rules card"
+    }
+   ],
+   "method": {
+    "universe": "ES and NQ futures, per micro.",
+    "period": "Choose on 2016–2020; blind OOS 2021–2026-10.",
+    "entry": "Long at the prior 16:00 close or at the 18:00 reopen before an 08:30 NFP or GDP release or a 10:00 ISM release.",
+    "exit": "08:25 ET (NFP/GDP) or 09:55 ET (ISM).",
+    "stop": "1× or 2× the 20-day average 18:00–08:25 range, hard stop.",
+    "sizing": "One micro.",
+    "costs": "1 tick + $2.50 per side per micro (stress 2 ticks).",
+    "baseline": "The same window on every non-release night."
+   }
+  },
+  {
+   "id": "FE3",
+   "name": "VWAP rebound the morning after a weak close (NQ, with ES and QQQ checks)",
+   "area": "r19",
+   "verdict": "PASS",
+   "verdict_note": "Low confidence: 2016–2020 showed no edge (+0.00R, about 7 trades a year), most of the profit came in 2022 and 2025, and the published rule was built on years that overlap our blind test. A paper test is the next step, not money.",
+   "stats": {
+    "tr_yr": "12 NQ / 9 ES / 12 QQQ",
+    "win": "89% NQ / 86% ES / 89% QQQ",
+    "avg": "+0.13R, +$76 per MNQ / +$34 per MES / +0.25% QQQ",
+    "cagr": "OOS +$929/yr per MNQ (2-tick stress +$917); ES +$302/yr per MES; QQQ only ~3%/yr at 1x",
+    "max_dd": "−$542 per MNQ / −$385 per MES / −1.4% QQQ"
+   },
+   "result": "In-sample pick (dip 0.05% below VWAP, stop 1.0× the 20-day range): 2016–20 +$68/yr per MNQ (t 0.70) → 2021–26 +$929/yr, t 4.21, positive in 6 of 6 years, passes the multiple-testing check (q 0.001). All 9 weak-close variants pass; all 9 versions without the weak-close filter lose (−$1.1k to −$1.6k/yr). Same days entered at 10:00 make $6–13 a trade vs $73–76 for the rule (beats 200 of 200 random-time runs). ES published settings +$302/yr (t 2.70); QQQ twin +0.25% a trade (t 5.7). vs holding 1 MNQ +$4,172/yr with a −$12.1k drawdown",
+   "data": "Real NQ/ES futures 1-min (Databento) 2016–2026-10; QQQ 1-min (Alpaca)",
+   "script": "fut_events.py",
+   "source": "Trading Researchers; QuantifiedStrategies",
+   "date": "2026-12-28",
+   "highlight": true,
+   "diagram": null,
+   "clip": null,
+   "gallery": [
+    {
+     "kind": "win",
+     "src": "media/tests/FE3/win.webp",
+     "thumb": "media/tests/FE3/win_t.webp",
+     "label": "Winning day · Mon 22 Apr 2024 · +$85 per MNQ"
+    },
+    {
+     "kind": "loss",
+     "src": "media/tests/FE3/loss.webp",
+     "thumb": "media/tests/FE3/loss_t.webp",
+     "label": "Losing day · Fri 13 Mar 2026 · −$265 per MNQ"
+    },
+    {
+     "kind": "clip",
+     "src": "media/tests/FE3/win.mp4",
+     "poster": "media/tests/FE3/win.webp",
+     "label": "Clip · winning day, Mon 22 Apr 2024"
+    },
+    {
+     "kind": "schematic",
+     "src": "media/tests/FE3/schematic.webp",
+     "thumb": "media/tests/FE3/schematic_t.webp",
+     "label": "Rules card"
+    }
+   ],
+   "method": {
+    "universe": "NQ futures per micro (MNQ); ES and QQQ as checks.",
+    "period": "Choose on 2016–2020; blind OOS 2021–2026-10.",
+    "entry": "Only the day after a weak close: RSI(5) of 16:00 closes below 35 and the close in the bottom 20% of the day's range. From 10:00 to 13:00 ET take the first 5-min close that is at least 0.05–0.20% below session VWAP, above the prior 5-min high and in the bottom 40% of the day's range so far, with no earlier 5-min close ≥1% above VWAP. Buy at the next minute.",
+    "exit": "First 5-min close at least 0.025% above VWAP, else 16:00. One trade a day.",
+    "stop": "0.5–1.0× the 20-day average daily range below entry, hard stop.",
+    "sizing": "One micro (QQQ: full position, 1x, cash account compatible).",
+    "costs": "1 tick + $2.50 per side per micro (stress 2 ticks); QQQ 1bp + $0.0035/share per side (stress 3bp).",
+    "baseline": "Same rule without the weak-close filter; same days entered at 10:00 or at random times 10:00–13:00."
+   }
+  },
+  {
+   "id": "FE4",
+   "name": "Gap fill only on calm, rising days (ES/NQ)",
+   "area": "r19",
+   "verdict": "FAIL",
+   "verdict_note": "Neither the range-based nor the VIX-based calm filter turned the gap fade positive out of sample; fading every gap loses.",
+   "stats": {
+    "tr_yr": "38–41",
+    "win": "54% pick",
+    "avg": "−0.04R pick",
+    "cagr": "OOS −$124/yr per MES pick; published ES settings +$40/yr (−$54 at 2-tick stress)",
+    "max_dd": "−$1.5k per MES pick"
+   },
+   "result": "In-sample pick (ES, VIX in its lowest third + 10-day rising, stop 1× gap, exit 15:55): 2016–20 +$131/yr per MES (t 1.72) → 2021–26 −$124/yr (t −0.55). Published settings (range-calm, 1× gap stop, 12:00 exit): +$40/yr, t 0.20. 5 of 16 filtered versions positive out of sample; 0 of 24 pass the multiple-testing check",
+   "data": "Real ES/NQ futures 1-min (Databento); VIX daily (Cboe)",
+   "script": "fut_events.py",
+   "source": "Trading Researchers",
+   "date": "2026-12-28",
+   "diagram": null,
+   "clip": null,
+   "gallery": [
+    {
+     "kind": "win",
+     "src": "media/tests/FE4/win.webp",
+     "thumb": "media/tests/FE4/win_t.webp",
+     "label": "Winning day · Mon 25 Oct 2021 · +$50 per MES"
+    },
+    {
+     "kind": "loss",
+     "src": "media/tests/FE4/loss.webp",
+     "thumb": "media/tests/FE4/loss_t.webp",
+     "label": "Losing day · Mon 18 Dec 2023 · −$84 per MES"
+    },
+    {
+     "kind": "clip",
+     "src": "media/tests/FE4/win.mp4",
+     "poster": "media/tests/FE4/win.webp",
+     "label": "Clip · winning day, Mon 25 Oct 2021"
+    },
+    {
+     "kind": "schematic",
+     "src": "media/tests/FE4/schematic.webp",
+     "thumb": "media/tests/FE4/schematic_t.webp",
+     "label": "Rules card"
+    }
+   ],
+   "method": {
+    "universe": "ES and NQ futures, per micro.",
+    "period": "Choose on 2016–2020; blind OOS 2021–2026-10.",
+    "entry": "Only when calm (5-day average range% or VIX in the lowest third of its last 250 days) and rising (last 10 open-to-close moves net ≥ +20% of their total size), all known the evening before. At 09:30 fade the gap from the prior 16:00 close if it is at least 3× the round-trip cost.",
+    "exit": "Target the prior 16:00 close; else exit 12:00 or 15:55.",
+    "stop": "1× or 2× the gap beyond entry.",
+    "sizing": "One micro.",
+    "costs": "1 tick + $2.50 per side per micro (stress 2 ticks).",
+    "baseline": "Fade every qualifying gap with no calm/rising filter."
+   }
+  },
+  {
+   "id": "FE5",
+   "name": "NQ short into monthly options expiry (3rd Friday)",
+   "area": "r19",
+   "verdict": "WEAK",
+   "verdict_note": "Positive in every variant and 6 of 6 recent years, and it beats shorting ordinary Fridays, but no variant is significant after the multiple-testing check. A lead to watch.",
+   "stats": {
+    "tr_yr": "12",
+    "win": "54%",
+    "avg": "+0.14R, +$59 per MNQ",
+    "cagr": "OOS +$712/yr per MNQ (stress +$700); published Thu-close version +$711/yr",
+    "max_dd": "−$1.8k per MNQ"
+   },
+   "result": "In-sample pick (short Friday 09:30 → 16:00 on expiry day, 1×ATR stop): 2016–20 +$579/yr per MNQ (t 2.23) → 2021–26 +$712/yr (t 1.28), 98th percentile vs shorting non-expiry Fridays (which lose −$18 a trade). Published rule (short Thursday's close, cover Friday's close): +$711/yr, t 1.02. All 8 NQ and 8 ES variants positive out of sample, 0 of 16 pass the multiple-testing check",
+   "data": "Real NQ/ES futures 1-min (Databento) 2016–2026-10",
+   "script": "fut_events.py",
+   "source": "Altucher rule, tested by Trading Researchers",
+   "date": "2026-12-28",
+   "diagram": null,
+   "clip": null,
+   "gallery": [
+    {
+     "kind": "win",
+     "src": "media/tests/FE5/win.webp",
+     "thumb": "media/tests/FE5/win_t.webp",
+     "label": "Winning day · Fri 18 Feb 2022 · +$392 per MNQ"
+    },
+    {
+     "kind": "loss",
+     "src": "media/tests/FE5/loss.webp",
+     "thumb": "media/tests/FE5/loss_t.webp",
+     "label": "Losing day · Fri 17 Jul 2026 · −$320 per MNQ"
+    },
+    {
+     "kind": "clip",
+     "src": "media/tests/FE5/win.mp4",
+     "poster": "media/tests/FE5/win.webp",
+     "label": "Clip · winning day, Fri 18 Feb 2022"
+    },
+    {
+     "kind": "schematic",
+     "src": "media/tests/FE5/schematic.webp",
+     "thumb": "media/tests/FE5/schematic_t.webp",
+     "label": "Rules card"
+    }
+   ],
+   "method": {
+    "universe": "NQ futures per micro; ES as a check.",
+    "period": "Choose on 2016–2020; blind OOS 2021–2026-10.",
+    "entry": "Monthly expiry = 3rd Friday (Thursday if Friday is a holiday). Short at Thursday 16:00, Thursday 18:00 reopen, Friday 09:30, or Wednesday 16:00.",
+    "exit": "Cover at 16:00 on expiry day.",
+    "stop": "1× or 2× ATR(14), hard stop.",
+    "sizing": "One micro, once a month.",
+    "costs": "1 tick + $2.50 per side per micro (stress 2 ticks).",
+    "baseline": "The same short on every non-expiry Friday."
+   }
+  },
+  {
+   "id": "FE6",
+   "name": "Day-before-FOMC drift: long NQ/ES into the statement; ZN two days before",
+   "area": "r19",
+   "verdict": "WEAK",
+   "verdict_note": "ES and NQ are positive in every variant in both periods but small and not significant (6 trades a year). The ZN version on daily data failed in both periods.",
+   "stats": {
+    "tr_yr": "6 (ZN 8)",
+    "win": "54% NQ / 46% ES / 47% ZN",
+    "avg": "+0.09R NQ / +0.01R ES / −0.05R ZN",
+    "cagr": "OOS +$387/yr per MNQ, +$107/yr per MES, ZN −$353/yr per contract",
+    "max_dd": "−$703 per MNQ"
+   },
+   "result": "In-sample pick (NQ long 16:00 the day before → 13:55 FOMC day, 1×ATR stop): 2016–20 +$346/yr per MNQ (t 1.92) → 2021–26 +$387/yr (t 1.18), 80th percentile vs the same hold before ordinary Wed/Thu. ES +$107/yr (t 0.65). ZN long from the close 2 or 3 days before to the close the day before: 0 of 4 variants positive in either period. 0 of 12 pass the multiple-testing check",
+   "data": "Real ES/NQ futures 1-min (Databento); ZN continuous daily (Yahoo, roll days dropped)",
+   "script": "fut_events.py",
+   "source": "Lucca & Moench (2015); Pan & Peng (2026)",
+   "date": "2026-12-28",
+   "diagram": null,
+   "clip": null,
+   "gallery": [
+    {
+     "kind": "schematic",
+     "src": "media/tests/FE6/schematic.webp",
+     "thumb": "media/tests/FE6/schematic_t.webp",
+     "label": "Rules card"
+    }
+   ],
+   "method": {
+    "universe": "NQ and ES per micro; ZN per full contract (daily data).",
+    "period": "Choose on 2016–2020; blind OOS 2021–2026-10.",
+    "entry": "ES/NQ: long at 16:00 the day before FOMC or at the 18:00 reopen. ZN: long at the close 2 or 3 days before FOMC.",
+    "exit": "ES/NQ 13:55 ET on FOMC day; ZN at the close the day before FOMC.",
+    "stop": "1× or 2× ATR(14) (ZN checked on daily lows).",
+    "sizing": "One micro / one ZN.",
+    "costs": "1 tick + $2.50 per side per micro; ZN 1 tick ($15.63) + $4 per side.",
+    "baseline": "Same ES/NQ hold before non-FOMC Wed/Thu."
+   }
+  },
+  {
+   "id": "FE7",
+   "name": "Larry Williams volatility breakout from the 09:30 open (NQ/ES)",
+   "area": "r19",
+   "verdict": "FAIL",
+   "verdict_note": "A regime, not an edge: on NQ all 24 variants lost in 2016–2020 and 20 of 24 made money in 2021–2026; on ES almost everything lost in both periods.",
+   "stats": {
+    "tr_yr": "170–245",
+    "win": "49% pick / 47% published",
+    "avg": "+0.07R pick / +0.09R published",
+    "cagr": "OOS +$2,258/yr per MNQ pick; published NQ +$4,826/yr, ES −$121/yr",
+    "max_dd": "−$6.5k per MNQ pick"
+   },
+   "result": "In-sample pick (NQ, k 0.25, stop 0.5× prior range, long only, exit 16:00): 2016–20 −$67/yr per MNQ → 2021–26 +$2,258/yr (t 1.48), below holding 1 MNQ (+$4,172/yr). Published setting (k 0.1, stop 0.5×, 3R, both sides): NQ −$567/yr in-sample → +$4,826/yr out (t 2.25, q 0.11); ES −$121/yr. 2 of 48 pass the multiple-testing check, both losing in-sample",
+   "data": "Real NQ/ES futures 1-min (Databento) 2016–2026-10",
+   "script": "fut_events.py",
+   "source": "Larry Williams; s4u.pro",
+   "date": "2026-12-28",
+   "diagram": null,
+   "clip": null,
+   "gallery": [
+    {
+     "kind": "win",
+     "src": "media/tests/FE7/win.webp",
+     "thumb": "media/tests/FE7/win_t.webp",
+     "label": "Winning day · Mon 24 Nov 2025 · +$486 per MNQ"
+    },
+    {
+     "kind": "loss",
+     "src": "media/tests/FE7/loss.webp",
+     "thumb": "media/tests/FE7/loss_t.webp",
+     "label": "Losing day · Wed 29 Sep 2021 · −$294 per MNQ"
+    },
+    {
+     "kind": "clip",
+     "src": "media/tests/FE7/win.mp4",
+     "poster": "media/tests/FE7/win.webp",
+     "label": "Clip · winning day, Mon 24 Nov 2025"
+    },
+    {
+     "kind": "schematic",
+     "src": "media/tests/FE7/schematic.webp",
+     "thumb": "media/tests/FE7/schematic_t.webp",
+     "label": "Rules card"
+    }
+   ],
+   "method": {
+    "universe": "NQ and ES futures, per micro.",
+    "period": "Choose on 2016–2020; blind OOS 2021–2026-10.",
+    "entry": "At 09:30 ET place a buy stop at the open + k × the prior day's RTH range and a sell stop at the open − k × range (k 0.1 / 0.25 / 0.5); the first one hit is the trade (or long side only).",
+    "exit": "Target 3R or none; flat at 16:00.",
+    "stop": "0.25× or 0.5× the prior day's range from entry.",
+    "sizing": "One micro, at most one trade a day.",
+    "costs": "1 tick + $2.50 per side per micro (stress 2 ticks)."
+   }
+  },
+  {
    "id": "PW1",
    "name": "Cash-secured monthly ATM put-write: Cboe PUT (SPX) and simulated QQQ (VXN-priced, IS pick)",
    "area": "r20",
