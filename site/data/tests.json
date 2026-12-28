@@ -951,6 +951,234 @@
    ]
   },
   {
+   "id": "MAC1",
+   "name": "Keller canary asset allocation (HAA and BAA): monthly ETF rotation switched by 'canary' momentum (4 published versions)",
+   "area": "r1",
+   "verdict": "WEAK",
+   "verdict_note": "The version that looked best before 2016 (BAA-Balanced) dropped to 7.4%/yr afterwards and sat defensive half the time. HAA-Simple did well after 2016 (15.3%/yr, Sharpe 1.28) but it was the worst version before 2016, so that is hindsight. None beats holding a cash third next to our live book.",
+   "stats": {
+    "tr_yr": "55 orders (pick) / 5.7 (HAA-Simple)",
+    "cagr": "blind 7.4% pick; 15.3% HAA-Simple (rotation 20.9%)",
+    "max_dd": "−14% pick / −15% (rotation −33%)"
+   },
+   "result": "In-sample pick (best 2005–15 Sharpe: BAA-Balanced, 12.6%/yr, DD −12%, Sharpe 1.18) → blind 2016–26 7.4%/yr, DD −14%, Sharpe 0.82; 2021–26 6.0%. Alpha vs our QQQ rotation +1.3%/yr (t 0.5). As a third sleeve beside ORB + rotation: 15.1%/−12.7%/Sharpe 1.65 vs 18.5%/−16.5%/1.66 without it (a plain T-bill third: 13.0%/−11.1%/1.77). HAA-Simple (SPY while TIP and SPY momentum are positive, else best of IEF/cash): 15.3%/−15%/1.28, t 1.84, but worst in-sample. 0 of 33 macro variants pass multiple testing.",
+   "data": "Yahoo adjusted ETFs 2004–2026; pre-2007 gaps spliced (EFA, EEM, S&P GSCI, AGG, T-bills)",
+   "script": "macro_sleeves.py",
+   "source": "Keller & Keuning (HAA 2023, BAA 2022)",
+   "date": "2026-12-28",
+   "diagram": null,
+   "clip": null,
+   "gallery": [
+    {
+     "kind": "win",
+     "src": "media/tests/MAC1/win.webp",
+     "thumb": "media/tests/MAC1/win_t.webp",
+     "label": "Winning defensive spell · Wed 31 Jul 2019 · +1.0 pts vs SPY"
+    },
+    {
+     "kind": "loss",
+     "src": "media/tests/MAC1/loss.webp",
+     "thumb": "media/tests/MAC1/loss_t.webp",
+     "label": "Losing defensive spell · Tue 30 Apr 2024 · −5.2 pts vs SPY"
+    },
+    {
+     "kind": "schematic",
+     "src": "media/tests/MAC1/schematic.webp",
+     "thumb": "media/tests/MAC1/schematic_t.webp",
+     "label": "Rules card"
+    }
+   ],
+   "method": {
+    "universe": "17 ETFs, long-only, 1x: SPY, QQQ, IWM, VEA, VWO, VGK, EWJ, VNQ, DBC, GLD, TLT, IEF, HYG, LQD, BND, TIP, BIL.",
+    "period": "Choose on 2005–2015 (4 published versions, no tuning); blind 2016–2026-12; also 2021–26.",
+    "entry": "Month-end: canaries (TIP for HAA; SPY, VWO, VEA, BND for BAA) with momentum ≤ 0 → defensive; else hold the top-ranked risk ETFs (HAA top-4 of 8 by 1/3/6/12-month momentum; BAA top-6 of 12 by price vs 12-month average).",
+    "exit": "Defensive: best of IEF/cash (HAA) or top-3 of TIP DBC BIL IEF TLT LQD BND (BAA), weaker than cash → cash. Re-checked every month-end, traded at the next open.",
+    "sizing": "Equal weight; rebalance only when holdings change or a weight drifts ≥ 2%.",
+    "costs": "1 bp per side + IBKR Tiered fees on a $10k sleeve (stress 3 bp).",
+    "baseline": "QQQ and SPY buy-and-hold, and our live QQQ 200-day rotation."
+   }
+  },
+  {
+   "id": "MAC2",
+   "name": "Commodity momentum sleeve: hold the 2–3 strongest commodity ETFs (DBA, DBB, DBE, USO, UNG, GLD, SLV, CPER) if they beat cash (6 versions)",
+   "area": "r1",
+   "verdict": "FAIL",
+   "verdict_note": "Lost money in every version from 2008 to 2015; the later gains come from the 2021–22 commodity spike and the 2025 metals run, with drawdowns of 40–56%. Adding it to the book lowers the Sharpe from 1.66 to 1.31.",
+   "stats": {
+    "tr_yr": "31 orders",
+    "cagr": "choose −5.6% → blind 5.5%",
+    "max_dd": "−51%"
+   },
+   "result": "In-sample pick (12-1 month momentum, top 3): 2008–15 −5.6%/yr, DD −54% → blind 2016–26 5.5%/yr, DD −51%, Sharpe 0.35 (all 6 versions lost money in-sample). Best blind version (6-month, top 2) 16.7%/−39% but picked with hindsight. Correlation with the rotation 0.2. Third sleeve: 15.7%/−17.3%/Sharpe 1.31 vs 18.5%/−16.5%/1.66 without it.",
+   "data": "Yahoo adjusted daily commodity ETFs 2007–2026-12",
+   "script": "macro_sleeves.py",
+   "source": "Erb & Harvey (2006); commodity momentum literature",
+   "date": "2026-12-28",
+   "diagram": null,
+   "clip": null,
+   "gallery": [
+    {
+     "kind": "schematic",
+     "src": "media/tests/MAC2/schematic.webp",
+     "thumb": "media/tests/MAC2/schematic_t.webp",
+     "label": "Rules card"
+    }
+   ],
+   "method": {
+    "universe": "DBA, DBB, DBE, USO, UNG, GLD, SLV, CPER (from 2011), cash = BIL.",
+    "period": "Choose on 2008-05–2015; blind 2016–2026-12.",
+    "entry": "Month-end: rank by 12-1, 13612 or 6-month momentum; hold the top 2 or 3 equally.",
+    "exit": "Any pick whose momentum is below cash's is replaced by BIL; next month-end re-rank. Trade at the next open.",
+    "sizing": "Equal weight, 2% drift band.",
+    "costs": "1 bp per side + IBKR fees (stress 3 bp).",
+    "baseline": "Live QQQ rotation; cash; book with and without the sleeve."
+   }
+  },
+  {
+   "id": "MAC3",
+   "name": "Commodity 'hedging pressure' from CFTC positioning: hold the commodities whose commercial hedgers are most net short (4 versions)",
+   "area": "r1",
+   "verdict": "FAIL",
+   "verdict_note": "The published long-short premium does not survive as a long-only ETF sleeve: no alpha after 2016 and a −57% drawdown.",
+   "stats": {
+    "tr_yr": "16 orders",
+    "cagr": "choose 2.3% → blind 5.2%",
+    "max_dd": "−57%"
+   },
+   "result": "In-sample pick (hedging pressure + momentum rank, top 2): 2008–15 2.3%/yr → blind 2016–26 5.2%/yr, DD −57%, Sharpe 0.34; alpha vs rotation −0.1%/yr. Pure hedging-pressure top 2: 9.7%/−55%. Third sleeve lowers the book Sharpe to 1.29.",
+   "data": "CFTC COT 1998–2026 (used 3 days after the Tuesday positions); Yahoo ETFs 2007–2026",
+   "script": "macro_sleeves.py",
+   "source": "Fan, Fernandez-Perez, Fuertes & Miffre (hedging pressure)",
+   "date": "2026-12-28",
+   "diagram": null,
+   "clip": null,
+   "gallery": [
+    {
+     "kind": "schematic",
+     "src": "media/tests/MAC3/schematic.webp",
+     "thumb": "media/tests/MAC3/schematic_t.webp",
+     "label": "Rules card"
+    }
+   ],
+   "method": {
+    "universe": "GLD, SLV, CPER (DBB before), USO, UNG, DBA mapped to their futures' COT; cash = BIL.",
+    "period": "Choose on 2008-05–2015; blind 2016–2026-12.",
+    "entry": "Month-end: hedging pressure = (commercial short − long)/(short + long), 52-week mean; hold the top 2 or 3 (optionally averaged with 12-1 momentum rank).",
+    "exit": "Momentum version: picks weaker than cash → BIL. Re-ranked monthly, traded next open.",
+    "sizing": "Equal weight, 2% drift band.",
+    "costs": "1 bp per side + IBKR fees (stress 3 bp).",
+    "baseline": "Live QQQ rotation; cash; book with and without the sleeve."
+   }
+  },
+  {
+   "id": "MAC4",
+   "name": "Treasury duration timing: hold IEF/TLT only when curve carry, bond trend or a stock sell-off votes for it, else cash (8 versions)",
+   "area": "r1",
+   "verdict": "FAIL",
+   "verdict_note": "Looked great 1993–2015 mostly because cash itself paid 3–5%; after 2016 every version earned less than T-bills.",
+   "stats": {
+    "tr_yr": "0.5–6 orders",
+    "cagr": "blind 0.6–2.2% (cash 2.2%)",
+    "max_dd": "−6% to −41%"
+   },
+   "result": "In-sample pick (IEF when SPY's 3-month return is in its bottom quartile of 10 years): 1993–2015 4.7%/yr, DD −7%, Sharpe 1.22 → blind 2016–26 2.0%/yr, DD −19%, Sharpe 0.48, below T-bills (2.2%). Two-of-three vote on IEF 2.2%/−6%. Alpha vs rotation ≤ 0 in all 8. Its third-sleeve Sharpe (1.73) is only de-risking: a plain T-bill third gives 1.77.",
+   "data": "FRED 10y−1y yields (lagged a day); IEF/TLT, spliced to Vanguard funds before 2002",
+   "script": "macro_sleeves.py",
+   "source": "Newfound Research (carry, trend, hedge duration timing)",
+   "date": "2026-12-28",
+   "diagram": null,
+   "clip": null,
+   "gallery": [
+    {
+     "kind": "schematic",
+     "src": "media/tests/MAC4/schematic.webp",
+     "thumb": "media/tests/MAC4/schematic_t.webp",
+     "label": "Rules card"
+    }
+   ],
+   "method": {
+    "universe": "IEF or TLT vs BIL (T-bills before 2007).",
+    "period": "Choose on 1993–2015; blind 2016–2026-12.",
+    "entry": "Month-end votes: carry (10y−1y spread in the top two-thirds of its last 10 years), trend (bond 1- and 12-month excess return > 0), hedge (SPY 3-month return in its bottom quartile of 10 years). Single vote or ≥ 2 of 3 → hold the bond ETF.",
+    "exit": "Otherwise BIL; checked every month-end, traded next open.",
+    "sizing": "100% in one ETF.",
+    "costs": "1 bp per side + IBKR fees (stress 3 bp).",
+    "baseline": "IEF/TLT buy-and-hold, T-bills, book with and without the sleeve."
+   }
+  },
+  {
+   "id": "MAC5",
+   "name": "Growth-trend gate on the QQQ 200-day rotation: only exit QQQ when unemployment, industrial production or retail sales are deteriorating (5 versions, point-in-time data)",
+   "area": "r1",
+   "verdict": "FAIL",
+   "verdict_note": "The macro gate keeps you in QQQ during bear markets without a recession signal: 2022 −33% instead of the live rule's −6.6%.",
+   "stats": {
+    "tr_yr": "0–3 orders",
+    "cagr": "blind 18.7% (live 20.9%)",
+    "max_dd": "−37% (live −33%)"
+   },
+   "result": "In-sample pick (exit allowed only while industrial production is below a year ago, ALFRED point-in-time vintages): 2000–15 8.7%/yr but DD −71% → blind 2016–26 18.7%/yr, Sharpe 0.90 vs live rotation 20.9%/1.14; 2021–26 14.8% vs 20.5%. All 5 gates blind Sharpe 0.82–0.97. Memmel p 0.86 vs live.",
+   "data": "FRED UNRATE/Sahm (2-month lag), ALFRED point-in-time INDPRO and retail sales; Yahoo ETFs",
+   "script": "macro_sleeves.py",
+   "source": "Philosophical Economics (growth-trend timing)",
+   "date": "2026-12-28",
+   "diagram": null,
+   "clip": null,
+   "gallery": [
+    {
+     "kind": "schematic",
+     "src": "media/tests/MAC5/schematic.webp",
+     "thumb": "media/tests/MAC5/schematic_t.webp",
+     "label": "Rules card"
+    }
+   ],
+   "method": {
+    "universe": "Live rotation: QQQ, else best of IEF/TLT/GLD/UUP above its 100-day average with 1/3/6-month momentum beating cash, else BIL.",
+    "period": "Choose on 2000–2015; blind 2016–2026-12.",
+    "entry": "Weekly (Friday close): hold QQQ when it is above its 200-day average OR the macro gate is off.",
+    "exit": "Go defensive only when QQQ is below its 200-day average AND the gate is on (unemployment above its 12-month average, industrial production or real retail sales below a year ago, or Sahm ≥ 0.5).",
+    "sizing": "100% in one ETF.",
+    "costs": "1 bp per side + IBKR fees (stress 3 bp).",
+    "baseline": "Live rotation (reproduced exactly), QQQ buy-and-hold."
+   }
+  },
+  {
+   "id": "MAC6",
+   "name": "Credit-stress exit: leave QQQ for IEF when corporate credit spreads blow out (Baa spread proxy, alone or added to the rotation; 6 versions)",
+   "area": "r1",
+   "verdict": "FAIL",
+   "verdict_note": "It fired in 2020 and missed 2022 entirely. Added to the rotation it changes nothing that survives a significance test. The real high-yield spread history is paid data; we used the free Baa−Treasury spread.",
+   "stats": {
+    "tr_yr": "0.5 (QQQ) / 6.6 (rotation)",
+    "cagr": "blind 17.5% (QQQ 18.9%)",
+    "max_dd": "−37%"
+   },
+   "result": "In-sample pick (QQQ → IEF when Baa−10y ≥ 2.8 and not yet 0.96 below its 6-month high, monthly): 2000–15 3.9%/yr, DD −72% → blind 2016–26 17.5%/yr, Sharpe 0.86 vs QQQ 18.9%/0.90 and rotation 20.9%/1.14. Added as an extra exit to the rotation: blind 20.0–21.3%, Sharpe 1.10–1.16 vs 1.14 (p ≥ 0.36), worse in 2000–15.",
+   "data": "FRED Baa−10y spread 1986–2026 (lagged a day; HY OAS rule rescaled ×0.48); Yahoo QQQ/IEF",
+   "script": "macro_sleeves.py",
+   "source": "Harris (SSRN 7567001, credit-spread regime)",
+   "date": "2026-12-28",
+   "diagram": null,
+   "clip": null,
+   "gallery": [
+    {
+     "kind": "schematic",
+     "src": "media/tests/MAC6/schematic.webp",
+     "thumb": "media/tests/MAC6/schematic_t.webp",
+     "label": "Rules card"
+    }
+   ],
+   "method": {
+    "universe": "QQQ and IEF; or the live QQQ rotation.",
+    "period": "Choose on 2000–2015; blind 2016–2026-12.",
+    "entry": "Hold QQQ (or follow the rotation) while there is no credit stress.",
+    "exit": "Stress = Baa−10y spread ≥ 2.8 / 3.1 / 3.4 and not yet 0.96 below its 6-month high → IEF (month-end), or the rotation's defensive pick (weekly, OR with its 200-day rule).",
+    "sizing": "100% in one ETF.",
+    "costs": "1 bp per side + IBKR fees (stress 3 bp).",
+    "baseline": "QQQ buy-and-hold and the live rotation."
+   }
+  },
+  {
    "id": "O1",
    "name": "5-min ORB, 46 days (pessimistic vs optimistic intrabar)",
    "area": "r2",
