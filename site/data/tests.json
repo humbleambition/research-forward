@@ -258,6 +258,14 @@
    "short": "Short-term dip buying",
    "intro_html": "<p>Michael Wallace (Titans of Tomorrow) buys S&amp;P and Nasdaq futures at the close after four down days, sells at the next close, uses no stop, and bets 50% more after each loss (a martingale). We tested only the one-contract version, with no adding, on real ES and NQ futures plus SPY and QQQ: settings picked on 2016–2020, then tested blind on 2021–2026 with costs. Buying after three down closes and selling at the first up close works out-of-sample in all four markets, but it was not significant in 2016–2020 and earns less than simply holding. The martingale was run for information only.</p>",
    "date_note": "Nov 24"
+  },
+  {
+   "id": "r32",
+   "num": "3.32",
+   "title": "Long-only stock factor baskets (Dec 28)",
+   "short": "Stock factor baskets",
+   "intro_html": "<p>Published stock-picking factors rebuilt on our own survivorship-reduced data, with free SEC fundamentals (10-Ks as filed) and the same in-sample/blind split. Out of 648 variants none passes multiple testing.</p>\n<ul>\n<li>Only value-weighted profitability and composite baskets beat SPY and QQQ blind, mostly through the mega-cap stocks they hold; equal-weight versions of cash profitability lose to SPY.</li>\n<li>Volume trend, gross profitability, low volatility and a price-only blend lag SPY.</li>\n<li>As the rotation's risk-on asset a profitability basket did better blind (26% vs 22%) but not in-sample: a paper-track idea, not a switch.</li>\n<li>Shorting the anomaly losers by CFD does not pay at 8%/yr financing.</li>\n</ul>",
+   "date_note": null
   }
  ],
  "tests": [
@@ -11693,6 +11701,329 @@
     "sizing": "100% of the sleeve, one position.",
     "costs": "1bp/side + IBKR fees, $10k (stress 3bp).",
     "baseline": "The sleeve's RSI2 > 70 exit."
+   }
+  },
+  {
+   "id": "EQF1",
+   "name": "Cash-based operating profitability: hold the most cash-profitable US stocks (Ball, Gerakos, Linnainmaa & Nikolaev 2016)",
+   "area": "r32",
+   "verdict": "WEAK",
+   "verdict_note": "The in-sample pick (top fifth by cash profitability, value-weighted, rebalanced each June) beat SPY and QQQ blind with almost no trading, but the gain is not statistically significant vs SPY and comes from the mega-cap tilt: equal-weighting the same stocks lost to SPY by 3–6%/yr, and so does a 20-stock equal-weight account. Nothing passes multiple testing.",
+   "stats": {
+    "tr_yr": "~0.5× turnover a year (≈190 orders on $100k)",
+    "cagr": "OOS 19.6%/yr pick (SPY 14.75%, QQQ 16.06%); equal-weight top decile 8.9%; 20-stock $10k account 5.2%",
+    "max_dd": "−31.7% (SPY −24.5%)"
+   },
+   "result": "In-sample pick (top quintile by (gross profit − SG&A − working-capital accruals) ÷ assets, ex financials, value-weighted, rebalanced each end-June): 2016-04–2020 23.6%/yr, Sharpe 1.11 → blind 2021–Oct 2026 19.6%/yr, DD −31.7%, Sharpe 0.95, alpha vs SPY +3.2%/yr (t 1.12), vs QQQ +4.4%/yr (t 2.05), 3 bp 19.5%. Paper default (top decile, value-weighted, June) 17.2%. Equal-weighted top decile 8.9–10.9%/yr (alpha −3.5 to −5.7%); capped at 5% a name 18.1%. Top holdings are NVDA, GOOGL, AAPL, MSFT, AVGO, META, LLY. Small accounts: 20 names equal weight $10k 5.2%/yr; restricted to the 300 most-traded stocks 16.2%/yr, DD −33%. 0 of 648 variants pass multiple testing.",
+   "data": "Alpaca SIP daily 2016–Oct 2026 (survivorship-reduced, split- and dividend-adjusted) + free SEC Financial Statement Data Sets 2014–2026 (original 10-K as filed, usable the day after filing)",
+   "script": "ef_run.py",
+   "source": "Ball, Gerakos, Linnainmaa & Nikolaev (2016)",
+   "date": "2026-12-28",
+   "diagram": null,
+   "clip": null,
+   "gallery": [
+    {
+     "kind": "win",
+     "src": "media/tests/EQF1/win.webp",
+     "thumb": "media/tests/EQF1/win_t.webp",
+     "label": "Winning holding year · Fri 1 Jul 2022 · +14.2 pts vs SPY"
+    },
+    {
+     "kind": "loss",
+     "src": "media/tests/EQF1/loss.webp",
+     "thumb": "media/tests/EQF1/loss_t.webp",
+     "label": "Losing holding year · Mon 1 Jul 2024 · −2.8 pts vs SPY"
+    },
+    {
+     "kind": "schematic",
+     "src": "media/tests/EQF1/schematic.webp",
+     "thumb": "media/tests/EQF1/schematic_t.webp",
+     "label": "Rules card"
+    }
+   ],
+   "method": {
+    "universe": "US common stocks ≥ $5, top 1000 by 63-day dollar volume, one line per company; Alpaca daily incl. delisted names that stayed on an exchange (OTC-delisted bankruptcies missing), dividends credited.",
+    "period": "Choose on 2016/17–2020 (best in-sample Sharpe per family); blind 2021 → Oct 2026. Signals need warm-up: daily 1-year signals from Nov 2016, 24/36-month ones from mid-2017/2018.",
+    "entry": "Each month-end (or each June): rank by cash-based operating profitability = (gross profit − SG&A, or operating income + R&D) − Δreceivables − Δinventory − Δprepaid + Δdeferred revenue + Δpayables + Δaccrued, ÷ total assets, from the latest original 10-K; ex financials. Buy the top decile/quintile at the next close.",
+    "exit": "Rebalance at the next month-end or June; weights drift in between.",
+    "stop": "None.",
+    "sizing": "Equal, value (shares × price) or value capped at 5% a name.",
+    "costs": "1 bp a side + IBKR Pro Tiered fees on $100k (stress 3 bp); small-account versions with whole shares at $10k/$50k.",
+    "variants": "648 variants: 9 signals × top decile/quintile × equal/value/value-capped-5% weight × monthly/June rebalance × 6 exclusion filters (none, recent IPOs, lottery stocks, heavy issuers, late filers, all). Benjamini-Hochberg over all 648.",
+    "baseline": "SPY and QQQ buy-and-hold (OOS 14.75%/yr DD −24.5% Sharpe 0.91; 16.06%/−35.0%/0.78); value-weighted top-1000 universe 14.2% OOS."
+   }
+  },
+  {
+   "id": "EQF2",
+   "name": "Gross profitability: hold the stocks with the highest gross profit to assets (Novy-Marx 2013)",
+   "area": "r32",
+   "verdict": "FAIL",
+   "verdict_note": "Worked in-sample, lost to SPY blind in almost every version (7 of 72 beat SPY).",
+   "stats": {
+    "tr_yr": "~0.6× turnover a year",
+    "cagr": "OOS 10.4%/yr pick (SPY 14.75%)",
+    "max_dd": "−36.5%"
+   },
+   "result": "In-sample pick (top quintile by (revenue − COGS) ÷ assets, value-weighted, June, ex heavy issuers): 21.7%/yr, Sharpe 1.13 → blind 2021–Oct 2026 10.4%/yr, DD −36.5%, alpha vs SPY −4.6%/yr (t −1.57). Paper default (top decile, value-weighted) 14.5% (alpha 0.0). Needs a cost-of-goods line, so 50–60% of the universe is covered.",
+   "data": "Alpaca SIP daily 2016–Oct 2026 (survivorship-reduced, split- and dividend-adjusted) + free SEC Financial Statement Data Sets 2014–2026 (original 10-K as filed, usable the day after filing)",
+   "script": "ef_run.py",
+   "source": "Novy-Marx (2013)",
+   "date": "2026-12-28",
+   "diagram": null,
+   "clip": null,
+   "gallery": [
+    {
+     "kind": "schematic",
+     "src": "media/tests/EQF2/schematic.webp",
+     "thumb": "media/tests/EQF2/schematic_t.webp",
+     "label": "Rules card"
+    }
+   ],
+   "method": {
+    "universe": "US common stocks ≥ $5, top 1000 by 63-day dollar volume, one line per company; Alpaca daily incl. delisted names that stayed on an exchange (OTC-delisted bankruptcies missing), dividends credited.",
+    "period": "Choose on 2016/17–2020 (best in-sample Sharpe per family); blind 2021 → Oct 2026. Signals need warm-up: daily 1-year signals from Nov 2016, 24/36-month ones from mid-2017/2018.",
+    "entry": "Rank by (revenue − cost of goods sold) ÷ total assets from the latest original 10-K, ex financials; buy the top decile/quintile at the next close.",
+    "exit": "Rebalance monthly or each June.",
+    "stop": "None.",
+    "sizing": "Equal, value or capped value weight.",
+    "costs": "1 bp a side + IBKR Pro Tiered fees on $100k (stress 3 bp); small-account versions with whole shares at $10k/$50k.",
+    "variants": "648 variants: 9 signals × top decile/quintile × equal/value/value-capped-5% weight × monthly/June rebalance × 6 exclusion filters (none, recent IPOs, lottery stocks, heavy issuers, late filers, all). Benjamini-Hochberg over all 648.",
+    "baseline": "SPY and QQQ buy-and-hold (OOS 14.75%/yr DD −24.5% Sharpe 0.91; 16.06%/−35.0%/0.78); value-weighted top-1000 universe 14.2% OOS."
+   }
+  },
+  {
+   "id": "EQF3",
+   "name": "Negative coskewness: hold stocks that fall least when the market crashes hard (Harvey & Siddique 2000)",
+   "area": "r32",
+   "verdict": "WEAK",
+   "verdict_note": "Most versions beat SPY blind (61–72%), but the in-sample picks are only a little ahead, none is significant and nothing passes multiple testing. The daily version is a high-beta basket in disguise (beta 1.38 in-sample).",
+   "stats": {
+    "tr_yr": "7.5× turnover a year (daily pick); 1.3× (36-month pick)",
+    "cagr": "OOS 14.1%/yr daily pick; 17.5% 36-month pick (SPY 14.75%, QQQ 16.06%)",
+    "max_dd": "−25.6% / −23.7%"
+   },
+   "result": "Daily version (252 days vs SPY), in-sample pick top decile value-weighted monthly ex recent IPOs: 2016-11–2020 30.0%/yr → blind 14.1%/yr, DD −25.6%, alpha vs SPY +0.7% (t 0.19). Published 36-month monthly version (live from 2018), pick top quintile value-weighted June: 20.1% → 17.5%/yr, alpha +2.1% (t 0.66). The best of 144 variants (36-month, top decile, value-weighted, monthly) made 25.3%/yr (t 2.6) but was not the in-sample choice. 30-stock $10k account (daily, monthly) 16.4%/yr, DD −16%.",
+   "data": "Alpaca SIP daily 2016–Oct 2026 (survivorship-reduced, split- and dividend-adjusted) + free SEC Financial Statement Data Sets 2014–2026 (original 10-K as filed, usable the day after filing)",
+   "script": "ef_run.py",
+   "source": "Harvey & Siddique (2000)",
+   "date": "2026-12-28",
+   "diagram": null,
+   "clip": null,
+   "gallery": [
+    {
+     "kind": "schematic",
+     "src": "media/tests/EQF3/schematic.webp",
+     "thumb": "media/tests/EQF3/schematic_t.webp",
+     "label": "Rules card"
+    }
+   ],
+   "method": {
+    "universe": "US common stocks ≥ $5, top 1000 by 63-day dollar volume, one line per company; Alpaca daily incl. delisted names that stayed on an exchange (OTC-delisted bankruptcies missing), dividends credited.",
+    "period": "Choose on 2016/17–2020 (best in-sample Sharpe per family); blind 2021 → Oct 2026. Signals need warm-up: daily 1-year signals from Nov 2016, 24/36-month ones from mid-2017/2018.",
+    "entry": "Coskewness = mean(e_i · e_m²) / (sd(e_i) · var(e_m)) with e = residuals of the stock and SPY returns over 252 days (daily) or 36 months (monthly); buy the most negative decile/quintile at the next close.",
+    "exit": "Rebalance monthly or each June.",
+    "stop": "None.",
+    "sizing": "Equal, value or capped value weight.",
+    "costs": "1 bp a side + IBKR Pro Tiered fees on $100k (stress 3 bp); small-account versions with whole shares at $10k/$50k.",
+    "variants": "648 variants: 9 signals × top decile/quintile × equal/value/value-capped-5% weight × monthly/June rebalance × 6 exclusion filters (none, recent IPOs, lottery stocks, heavy issuers, late filers, all). Benjamini-Hochberg over all 648.",
+    "baseline": "SPY and QQQ buy-and-hold (OOS 14.75%/yr DD −24.5% Sharpe 0.91; 16.06%/−35.0%/0.78); value-weighted top-1000 universe 14.2% OOS."
+   }
+  },
+  {
+   "id": "EQF4",
+   "name": "Falling volume trend: hold stocks whose trading volume has been shrinking for 2–3 years (Haugen & Baker 1996)",
+   "area": "r32",
+   "verdict": "FAIL",
+   "verdict_note": "1 of 144 versions beat SPY blind.",
+   "stats": {
+    "tr_yr": "6.3× turnover a year",
+    "cagr": "OOS 14.8%/yr pick, 11.5% 36-month (SPY 14.75%)",
+    "max_dd": "−33.8% / −38.3%"
+   },
+   "result": "In-sample pick (24-month slope, top decile value-weighted monthly, all filters): 2017-07–2020 22.8%/yr → blind 14.8%/yr, DD −33.8%, alpha vs SPY −1.0% (t −0.22). 36-month version 19.7% → 11.5%, alpha −4.4%. Small accounts 4–7%/yr.",
+   "data": "Alpaca SIP daily 2016–Oct 2026 (survivorship-reduced, split- and dividend-adjusted) + free SEC Financial Statement Data Sets 2014–2026 (original 10-K as filed, usable the day after filing)",
+   "script": "ef_run.py",
+   "source": "Haugen & Baker (1996)",
+   "date": "2026-12-28",
+   "diagram": null,
+   "clip": null,
+   "gallery": [
+    {
+     "kind": "schematic",
+     "src": "media/tests/EQF4/schematic.webp",
+     "thumb": "media/tests/EQF4/schematic_t.webp",
+     "label": "Rules card"
+    }
+   ],
+   "method": {
+    "universe": "US common stocks ≥ $5, top 1000 by 63-day dollar volume, one line per company; Alpaca daily incl. delisted names that stayed on an exchange (OTC-delisted bankruptcies missing), dividends credited.",
+    "period": "Choose on 2016/17–2020 (best in-sample Sharpe per family); blind 2021 → Oct 2026. Signals need warm-up: daily 1-year signals from Nov 2016, 24/36-month ones from mid-2017/2018.",
+    "entry": "OLS slope of monthly split-adjusted share volume over the last 24 or 36 months ÷ its mean; buy the most negative decile/quintile at the next close.",
+    "exit": "Rebalance monthly or each June.",
+    "stop": "None.",
+    "sizing": "Equal, value or capped value weight.",
+    "costs": "1 bp a side + IBKR Pro Tiered fees on $100k (stress 3 bp); small-account versions with whole shares at $10k/$50k.",
+    "variants": "648 variants: 9 signals × top decile/quintile × equal/value/value-capped-5% weight × monthly/June rebalance × 6 exclusion filters (none, recent IPOs, lottery stocks, heavy issuers, late filers, all). Benjamini-Hochberg over all 648.",
+    "baseline": "SPY and QQQ buy-and-hold (OOS 14.75%/yr DD −24.5% Sharpe 0.91; 16.06%/−35.0%/0.78); value-weighted top-1000 universe 14.2% OOS."
+   }
+  },
+  {
+   "id": "EQF5",
+   "name": "Low volatility: hold the calmest US stocks (Blitz & van Vliet 2007; Ang et al. 2006)",
+   "area": "r32",
+   "verdict": "FAIL",
+   "verdict_note": "Smaller drawdowns as advertised (beta 0.64) but about 6 points a year behind SPY in this decade, and a lower Sharpe; no version beat SPY.",
+   "stats": {
+    "tr_yr": "2.5× turnover a year",
+    "cagr": "OOS 8.5%/yr (SPY 14.75%)",
+    "max_dd": "−18.4% (SPY −24.5%)"
+   },
+   "result": "In-sample pick (lowest-vol quintile, value-weighted, monthly): 2016-11–2020 14.4%/yr → blind 8.5%/yr, DD −18.4%, Sharpe 0.74, beta 0.64, alpha vs SPY −1.8% (t −0.74). 0 of 72 variants beat SPY; small accounts 6–8%/yr.",
+   "data": "Alpaca SIP daily 2016–Oct 2026 (survivorship-reduced, split- and dividend-adjusted) + free SEC Financial Statement Data Sets 2014–2026 (original 10-K as filed, usable the day after filing)",
+   "script": "ef_run.py",
+   "source": "Blitz & van Vliet (2007); Ang, Hodrick, Xing & Zhang (2006)",
+   "date": "2026-12-28",
+   "diagram": null,
+   "clip": null,
+   "gallery": [
+    {
+     "kind": "schematic",
+     "src": "media/tests/EQF5/schematic.webp",
+     "thumb": "media/tests/EQF5/schematic_t.webp",
+     "label": "Rules card"
+    }
+   ],
+   "method": {
+    "universe": "US common stocks ≥ $5, top 1000 by 63-day dollar volume, one line per company; Alpaca daily incl. delisted names that stayed on an exchange (OTC-delisted bankruptcies missing), dividends credited.",
+    "period": "Choose on 2016/17–2020 (best in-sample Sharpe per family); blind 2021 → Oct 2026. Signals need warm-up: daily 1-year signals from Nov 2016, 24/36-month ones from mid-2017/2018.",
+    "entry": "252-day standard deviation of daily total returns; buy the lowest decile/quintile at the next close.",
+    "exit": "Rebalance monthly or each June.",
+    "stop": "None.",
+    "sizing": "Equal, value or capped value weight.",
+    "costs": "1 bp a side + IBKR Pro Tiered fees on $100k (stress 3 bp); small-account versions with whole shares at $10k/$50k.",
+    "variants": "648 variants: 9 signals × top decile/quintile × equal/value/value-capped-5% weight × monthly/June rebalance × 6 exclusion filters (none, recent IPOs, lottery stocks, heavy issuers, late filers, all). Benjamini-Hochberg over all 648.",
+    "baseline": "SPY and QQQ buy-and-hold (OOS 14.75%/yr DD −24.5% Sharpe 0.91; 16.06%/−35.0%/0.78); value-weighted top-1000 universe 14.2% OOS."
+   }
+  },
+  {
+   "id": "EQF6",
+   "name": "Multi-factor blends: cash profitability + low issuance + negative coskewness + falling volume (and a price-only blend)",
+   "area": "r32",
+   "verdict": "WEAK",
+   "verdict_note": "The 4-signal composite beat SPY and QQQ blind and a 20-stock $10k version made 18%/yr, but no version is significant and nothing passes multiple testing. The price-only blend (coskew, volume trend, low vol) lagged SPY.",
+   "stats": {
+    "tr_yr": "7.3× turnover a year (≈230 orders/yr on a 20-stock $10k account, fees ~$90)",
+    "cagr": "OOS 16.9%/yr pick; 20-stock $10k 18.4%; price-only blend 10.7% (SPY 14.75%, QQQ 16.06%)",
+    "max_dd": "−25.2% (20-stock $10k −25.5%)"
+   },
+   "result": "Composite = average rank score of cash profitability, −1-year share issuance, −daily coskewness, −24-month volume trend. In-sample pick (top decile value-weighted monthly, all filters): 2016-11–2020 26.4%/yr → blind 16.9%/yr, DD −25.2%, Sharpe 0.90, alpha vs SPY +2.8% (t 0.84), vs QQQ +5.4% (t 1.24). Same signal as a 20-stock equal-weight $10k account with whole shares and IBKR fees: 18.4%/yr (in-sample 19.2%), DD −25.5%, alpha +5.4% (t 1.28); 30 stocks 18.2%, DD −20%. Price-only blend pick 20.3% → 10.7%/yr.",
+   "data": "Alpaca SIP daily 2016–Oct 2026 (survivorship-reduced, split- and dividend-adjusted) + free SEC Financial Statement Data Sets 2014–2026 (original 10-K as filed, usable the day after filing)",
+   "script": "ef_run.py",
+   "source": "Stambaugh & Yuan (2017)-style composite",
+   "date": "2026-12-28",
+   "diagram": null,
+   "clip": null,
+   "gallery": [
+    {
+     "kind": "win",
+     "src": "media/tests/EQF6/win.webp",
+     "thumb": "media/tests/EQF6/win_t.webp",
+     "label": "Winning holding month · Mon 1 Aug 2022 · +1.7 pts vs SPY"
+    },
+    {
+     "kind": "loss",
+     "src": "media/tests/EQF6/loss.webp",
+     "thumb": "media/tests/EQF6/loss_t.webp",
+     "label": "Losing holding month · Tue 2 Sep 2025 · −1.4 pts vs SPY"
+    },
+    {
+     "kind": "schematic",
+     "src": "media/tests/EQF6/schematic.webp",
+     "thumb": "media/tests/EQF6/schematic_t.webp",
+     "label": "Rules card"
+    }
+   ],
+   "method": {
+    "universe": "US common stocks ≥ $5, top 1000 by 63-day dollar volume, one line per company; Alpaca daily incl. delisted names that stayed on an exchange (OTC-delisted bankruptcies missing), dividends credited.",
+    "period": "Choose on 2016/17–2020 (best in-sample Sharpe per family); blind 2021 → Oct 2026. Signals need warm-up: daily 1-year signals from Nov 2016, 24/36-month ones from mid-2017/2018.",
+    "entry": "Average of cross-sectional normal rank scores of the signals (≥3 of 4 present); buy the top decile/quintile at the next close.",
+    "exit": "Rebalance monthly or each June.",
+    "stop": "None.",
+    "sizing": "Equal, value or capped value weight; small accounts top 20/30 equal weight, whole shares.",
+    "costs": "1 bp a side + IBKR Pro Tiered fees on $100k (stress 3 bp); small-account versions with whole shares at $10k/$50k.",
+    "variants": "648 variants: 9 signals × top decile/quintile × equal/value/value-capped-5% weight × monthly/June rebalance × 6 exclusion filters (none, recent IPOs, lottery stocks, heavy issuers, late filers, all). Benjamini-Hochberg over all 648.",
+    "baseline": "SPY and QQQ buy-and-hold (OOS 14.75%/yr DD −24.5% Sharpe 0.91; 16.06%/−35.0%/0.78); value-weighted top-1000 universe 14.2% OOS."
+   }
+  },
+  {
+   "id": "EQF7",
+   "name": "Our QQQ rotation with a cash-profitability basket as the risk-on asset instead of QQQ",
+   "area": "r32",
+   "verdict": "WEAK",
+   "verdict_note": "Better blind (26.0% vs 22.3%, alpha t 2.4 vs our live rotation) but no better in-sample, built on one in-sample-picked basket that holds the same mega-caps as QQQ. Paper-track candidate, no change to the live rule.",
+   "stats": {
+    "tr_yr": "weekly switch check; basket ~0.5× turnover a year",
+    "cagr": "OOS 26.0%/yr vs live rotation 22.3%; 2017–26 25.7% vs 24.5%",
+    "max_dd": "−16.0% OOS (rotation −16.7%)"
+   },
+   "result": "Weekly: QQQ above its 200-day average → hold the EQF1 basket (top quintile cash profitability, value-weighted, June) instead of QQQ; else the best of IEF/TLT/GLD/UUP or BIL. 2017–2020 25.4%/yr (rotation 27.9%) → 2021–Oct 2026 26.0%/yr, DD −16.0%, Sharpe 1.49 vs 22.3%/−16.7%/1.24; alpha vs the live rotation +0.7%/yr in-sample (t 0.38), +5.5%/yr blind (t 2.40), monthly correlation 0.94. Half QQQ, half basket: 24.2% blind. Composite basket (EQF6) instead: 22.4% blind, DD −11.8%.",
+   "data": "Alpaca total-return ETFs + the EQF1 basket's daily returns (1 bp + IBKR fees), 2017-01 → 2026-10",
+   "script": "ef_more.py",
+   "source": "Ball, Gerakos, Linnainmaa & Nikolaev (2016)",
+   "date": "2026-12-28",
+   "diagram": null,
+   "clip": null,
+   "gallery": [
+    {
+     "kind": "schematic",
+     "src": "media/tests/EQF7/schematic.webp",
+     "thumb": "media/tests/EQF7/schematic_t.webp",
+     "label": "Rules card"
+    }
+   ],
+   "method": {
+    "universe": "QQQ, IEF, TLT, GLD, UUP, BIL and the EQF1 stock basket.",
+    "period": "2017–2020 in-sample, 2021 → Oct 2026 blind.",
+    "entry": "Each Friday close: QQQ > 200-day average → hold the basket (100% or 50% with QQQ); else the strongest of IEF/TLT/GLD/UUP above its 100-day average that beats BIL on 1/3/6-month momentum, else BIL.",
+    "exit": "Switch at the next weekly check.",
+    "stop": "None.",
+    "sizing": "1x, cash account.",
+    "costs": "5 bp per ETF switch; basket net of 1 bp + IBKR fees.",
+    "baseline": "Live rotation with QQQ as the risk-on asset."
+   }
+  },
+  {
+   "id": "EQF8",
+   "name": "Hedged CFD shorts of anomaly losers (recent IPOs, heavy issuers, lottery and high-beta stocks) at 8% vs 4% yearly financing",
+   "area": "r32",
+   "verdict": "FAIL",
+   "verdict_note": "At our 8%/yr CFD financing assumption no short leg clears costs. At 4%/yr the recent-IPO short reaches t 2.3, so it is worth re-checking only if Capital.com's real overnight short rate is that low and it lists those names.",
+   "stats": {
+    "cagr": "8%/yr: best +0.43%/mo (recent IPOs, t 1.3); 4%/yr: +0.77%/mo (t 2.3)"
+   },
+   "result": "Published anomaly portfolios (Open Source Asset Pricing, CRSP, 2005–2025): long the market in cash, short the anomaly's worst decile/quintile by CFD, minus financing on the short. At 8%/yr: recent IPOs value-weighted +0.43%/mo (t 1.32), external financing (EW) +0.52 (t 1.43), coskewness −0.38 (t −3.2), lottery (max return) −0.57, beta −0.39. At 4%/yr: recent IPOs +0.77%/mo (t 2.33; 2015–25 +1.12, t 2.19), external financing (equal-weighted small caps) +0.86 (t 2.33), R&D-light IPOs +0.64 (t 2.18). CFD spreads (5 bp a side) not included.",
+   "data": "Open Source Asset Pricing portfolio returns (Chen & Zimmermann, Oct 2026 release) and Ken French market/T-bill series, monthly 2005–2025",
+   "script": "ef_more.py",
+   "source": "Chen & Zimmermann (OSAP); Ritter (1991); Pontiff & Woodgate (2008)",
+   "date": "2026-12-28",
+   "diagram": null,
+   "clip": null,
+   "gallery": [
+    {
+     "kind": "schematic",
+     "src": "media/tests/EQF8/schematic.webp",
+     "thumb": "media/tests/EQF8/schematic_t.webp",
+     "label": "Rules card"
+    }
+   ],
+   "method": {
+    "universe": "Published OSAP anomaly portfolios: paper construction, liquid (above NYSE 20th size percentile) and value-weighted quintiles.",
+    "period": "2005–2025 and 2015–2025 (no in-sample choice; descriptive).",
+    "entry": "Long the value-weighted market in the cash account; short the anomaly's loser portfolio by CFD, rebalanced monthly.",
+    "exit": "Monthly.",
+    "stop": "None.",
+    "sizing": "Equal notional long and short.",
+    "costs": "Short financing 8%/yr (project assumption) or 4%/yr; no CFD spread."
    }
   }
  ],
