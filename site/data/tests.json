@@ -990,6 +990,12 @@
      "label": "Losing defensive spell · Tue 30 Apr 2024 · −5.2 pts vs SPY"
     },
     {
+     "kind": "clip",
+     "src": "media/tests/MAC1/win.mp4",
+     "poster": "media/tests/MAC1/win.webp",
+     "label": "Clip · winning defensive spell, Wed 31 Jul 2019"
+    },
+    {
      "kind": "schematic",
      "src": "media/tests/MAC1/schematic.webp",
      "thumb": "media/tests/MAC1/schematic_t.webp",
@@ -1025,6 +1031,24 @@
    "diagram": null,
    "clip": null,
    "gallery": [
+    {
+     "kind": "win",
+     "src": "media/tests/MAC2/win.webp",
+     "thumb": "media/tests/MAC2/win_t.webp",
+     "label": "Winning blind year · Thu 2 Jan 2025 · +31.2 pts vs rotation"
+    },
+    {
+     "kind": "loss",
+     "src": "media/tests/MAC2/loss.webp",
+     "thumb": "media/tests/MAC2/loss_t.webp",
+     "label": "Losing blind year · Wed 2 Jan 2019 · −21.0 pts vs rotation"
+    },
+    {
+     "kind": "clip",
+     "src": "media/tests/MAC2/win.mp4",
+     "poster": "media/tests/MAC2/win.webp",
+     "label": "Clip · winning blind year, Thu 2 Jan 2025"
+    },
     {
      "kind": "schematic",
      "src": "media/tests/MAC2/schematic.webp",
@@ -1062,6 +1086,24 @@
    "clip": null,
    "gallery": [
     {
+     "kind": "win",
+     "src": "media/tests/MAC3/win.webp",
+     "thumb": "media/tests/MAC3/win_t.webp",
+     "label": "Winning blind year · Thu 2 Jan 2025 · +81.9 pts vs rotation"
+    },
+    {
+     "kind": "loss",
+     "src": "media/tests/MAC3/loss.webp",
+     "thumb": "media/tests/MAC3/loss_t.webp",
+     "label": "Losing blind year · Tue 2 Jan 2018 · −26.6 pts vs rotation"
+    },
+    {
+     "kind": "clip",
+     "src": "media/tests/MAC3/win.mp4",
+     "poster": "media/tests/MAC3/win.webp",
+     "label": "Clip · winning blind year, Thu 2 Jan 2025"
+    },
+    {
      "kind": "schematic",
      "src": "media/tests/MAC3/schematic.webp",
      "thumb": "media/tests/MAC3/schematic_t.webp",
@@ -1097,6 +1139,24 @@
    "diagram": null,
    "clip": null,
    "gallery": [
+    {
+     "kind": "win",
+     "src": "media/tests/MAC4/win.webp",
+     "thumb": "media/tests/MAC4/win_t.webp",
+     "label": "Winning blind year · Tue 2 Jan 2018 · +3.4 pts vs IEF"
+    },
+    {
+     "kind": "loss",
+     "src": "media/tests/MAC4/loss.webp",
+     "thumb": "media/tests/MAC4/loss_t.webp",
+     "label": "Losing blind year · Thu 2 Jan 2025 · −3.2 pts vs IEF"
+    },
+    {
+     "kind": "clip",
+     "src": "media/tests/MAC4/win.mp4",
+     "poster": "media/tests/MAC4/win.webp",
+     "label": "Clip · winning blind year, Tue 2 Jan 2018"
+    },
     {
      "kind": "schematic",
      "src": "media/tests/MAC4/schematic.webp",
@@ -1134,6 +1194,24 @@
    "clip": null,
    "gallery": [
     {
+     "kind": "win",
+     "src": "media/tests/MAC5/win.webp",
+     "thumb": "media/tests/MAC5/win_t.webp",
+     "label": "Winning blind year · Tue 3 Jan 2023 · +11.3 pts vs rotation"
+    },
+    {
+     "kind": "loss",
+     "src": "media/tests/MAC5/loss.webp",
+     "thumb": "media/tests/MAC5/loss_t.webp",
+     "label": "Losing blind year · Tue 2 Jan 2018 · −11.2 pts vs rotation"
+    },
+    {
+     "kind": "clip",
+     "src": "media/tests/MAC5/win.mp4",
+     "poster": "media/tests/MAC5/win.webp",
+     "label": "Clip · winning blind year, Tue 3 Jan 2023"
+    },
+    {
      "kind": "schematic",
      "src": "media/tests/MAC5/schematic.webp",
      "thumb": "media/tests/MAC5/schematic_t.webp",
@@ -1169,6 +1247,24 @@
    "diagram": null,
    "clip": null,
    "gallery": [
+    {
+     "kind": "win",
+     "src": "media/tests/MAC6/win.webp",
+     "thumb": "media/tests/MAC6/win_t.webp",
+     "label": "Winning blind year · Tue 3 Jan 2023 · +11.3 pts vs rotation"
+    },
+    {
+     "kind": "loss",
+     "src": "media/tests/MAC6/loss.webp",
+     "thumb": "media/tests/MAC6/loss_t.webp",
+     "label": "Losing blind year · Thu 2 Jan 2025 · −5.4 pts vs rotation"
+    },
+    {
+     "kind": "clip",
+     "src": "media/tests/MAC6/win.mp4",
+     "poster": "media/tests/MAC6/win.webp",
+     "label": "Clip · winning blind year, Tue 3 Jan 2023"
+    },
     {
      "kind": "schematic",
      "src": "media/tests/MAC6/schematic.webp",
@@ -8555,6 +8651,24 @@
    "clip": null,
    "gallery": [
     {
+     "kind": "win",
+     "src": "media/tests/FE1/win.webp",
+     "thumb": "media/tests/FE1/win_t.webp",
+     "label": "Winning day · Wed 26 Jan 2022 · +$480 per MES"
+    },
+    {
+     "kind": "loss",
+     "src": "media/tests/FE1/loss.webp",
+     "thumb": "media/tests/FE1/loss_t.webp",
+     "label": "Losing day · Wed 15 Jun 2022 · −$463 per MES"
+    },
+    {
+     "kind": "clip",
+     "src": "media/tests/FE1/win.mp4",
+     "poster": "media/tests/FE1/win.webp",
+     "label": "Clip · winning day, Wed 26 Jan 2022"
+    },
+    {
      "kind": "schematic",
      "src": "media/tests/FE1/schematic.webp",
      "thumb": "media/tests/FE1/schematic_t.webp",
@@ -8593,6 +8707,24 @@
    "diagram": null,
    "clip": null,
    "gallery": [
+    {
+     "kind": "win",
+     "src": "media/tests/FE2/win.webp",
+     "thumb": "media/tests/FE2/win_t.webp",
+     "label": "Winning day · Mon 3 Oct 2022 · +$150 per MNQ"
+    },
+    {
+     "kind": "loss",
+     "src": "media/tests/FE2/loss.webp",
+     "thumb": "media/tests/FE2/loss_t.webp",
+     "label": "Losing day · Mon 1 Nov 2021 · −$118 per MNQ"
+    },
+    {
+     "kind": "clip",
+     "src": "media/tests/FE2/win.mp4",
+     "poster": "media/tests/FE2/win.webp",
+     "label": "Clip · winning day, Mon 3 Oct 2022"
+    },
     {
      "kind": "schematic",
      "src": "media/tests/FE2/schematic.webp",
@@ -8804,6 +8936,24 @@
    "diagram": null,
    "clip": null,
    "gallery": [
+    {
+     "kind": "win",
+     "src": "media/tests/FE6/win.webp",
+     "thumb": "media/tests/FE6/win_t.webp",
+     "label": "Winning day · Wed 21 Sep 2022 · +$150 per MNQ"
+    },
+    {
+     "kind": "loss",
+     "src": "media/tests/FE6/loss.webp",
+     "thumb": "media/tests/FE6/loss_t.webp",
+     "label": "Losing day · Wed 29 Jan 2025 · −$201 per MNQ"
+    },
+    {
+     "kind": "clip",
+     "src": "media/tests/FE6/win.mp4",
+     "poster": "media/tests/FE6/win.webp",
+     "label": "Clip · winning day, Wed 21 Sep 2022"
+    },
     {
      "kind": "schematic",
      "src": "media/tests/FE6/schematic.webp",
@@ -9100,6 +9250,24 @@
    "diagram": null,
    "clip": null,
    "gallery": [
+    {
+     "kind": "win",
+     "src": "media/tests/SD6/win.webp",
+     "thumb": "media/tests/SD6/win_t.webp",
+     "label": "Winning blind year · Tue 2 Jan 2024 · +0.70 pts vs unfiltered ORB"
+    },
+    {
+     "kind": "loss",
+     "src": "media/tests/SD6/loss.webp",
+     "thumb": "media/tests/SD6/loss_t.webp",
+     "label": "Losing blind year · Thu 2 Jan 2025 · −2.60 pts vs unfiltered ORB"
+    },
+    {
+     "kind": "clip",
+     "src": "media/tests/SD6/win.mp4",
+     "poster": "media/tests/SD6/win.webp",
+     "label": "Clip · winning blind year, Tue 2 Jan 2024"
+    },
     {
      "kind": "schematic",
      "src": "media/tests/SD6/schematic.webp",
@@ -11735,6 +11903,12 @@
      "label": "Losing holding year · Mon 1 Jul 2024 · −2.8 pts vs SPY"
     },
     {
+     "kind": "clip",
+     "src": "media/tests/EQF1/win.mp4",
+     "poster": "media/tests/EQF1/win.webp",
+     "label": "Clip · winning holding year, Fri 1 Jul 2022"
+    },
+    {
      "kind": "schematic",
      "src": "media/tests/EQF1/schematic.webp",
      "thumb": "media/tests/EQF1/schematic_t.webp",
@@ -11772,6 +11946,24 @@
    "diagram": null,
    "clip": null,
    "gallery": [
+    {
+     "kind": "win",
+     "src": "media/tests/EQF2/win.webp",
+     "thumb": "media/tests/EQF2/win_t.webp",
+     "label": "Winning blind year · Tue 2 Jan 2024 · +4.1 pts vs SPY"
+    },
+    {
+     "kind": "loss",
+     "src": "media/tests/EQF2/loss.webp",
+     "thumb": "media/tests/EQF2/loss_t.webp",
+     "label": "Losing blind year · Thu 2 Jan 2025 · −2.8 pts vs SPY"
+    },
+    {
+     "kind": "clip",
+     "src": "media/tests/EQF2/win.mp4",
+     "poster": "media/tests/EQF2/win.webp",
+     "label": "Clip · winning blind year, Tue 2 Jan 2024"
+    },
     {
      "kind": "schematic",
      "src": "media/tests/EQF2/schematic.webp",
@@ -11811,6 +12003,24 @@
    "clip": null,
    "gallery": [
     {
+     "kind": "win",
+     "src": "media/tests/EQF3/win.webp",
+     "thumb": "media/tests/EQF3/win_t.webp",
+     "label": "Winning blind year · Mon 4 Jan 2021 · +2.0 pts vs SPY"
+    },
+    {
+     "kind": "loss",
+     "src": "media/tests/EQF3/loss.webp",
+     "thumb": "media/tests/EQF3/loss_t.webp",
+     "label": "Losing blind year · Mon 3 Jan 2022 · −1.8 pts vs SPY"
+    },
+    {
+     "kind": "clip",
+     "src": "media/tests/EQF3/win.mp4",
+     "poster": "media/tests/EQF3/win.webp",
+     "label": "Clip · winning blind year, Mon 4 Jan 2021"
+    },
+    {
      "kind": "schematic",
      "src": "media/tests/EQF3/schematic.webp",
      "thumb": "media/tests/EQF3/schematic_t.webp",
@@ -11849,6 +12059,24 @@
    "clip": null,
    "gallery": [
     {
+     "kind": "win",
+     "src": "media/tests/EQF4/win.webp",
+     "thumb": "media/tests/EQF4/win_t.webp",
+     "label": "Winning blind year · Fri 2 Jan 2026 · +3.0 pts vs SPY"
+    },
+    {
+     "kind": "loss",
+     "src": "media/tests/EQF4/loss.webp",
+     "thumb": "media/tests/EQF4/loss_t.webp",
+     "label": "Losing blind year · Tue 2 Jan 2024 · −5.9 pts vs SPY"
+    },
+    {
+     "kind": "clip",
+     "src": "media/tests/EQF4/win.mp4",
+     "poster": "media/tests/EQF4/win.webp",
+     "label": "Clip · winning blind year, Fri 2 Jan 2026"
+    },
+    {
      "kind": "schematic",
      "src": "media/tests/EQF4/schematic.webp",
      "thumb": "media/tests/EQF4/schematic_t.webp",
@@ -11886,6 +12114,24 @@
    "diagram": null,
    "clip": null,
    "gallery": [
+    {
+     "kind": "win",
+     "src": "media/tests/EQF5/win.webp",
+     "thumb": "media/tests/EQF5/win_t.webp",
+     "label": "Winning blind year · Mon 3 Jan 2022 · +10.1 pts vs SPY"
+    },
+    {
+     "kind": "loss",
+     "src": "media/tests/EQF5/loss.webp",
+     "thumb": "media/tests/EQF5/loss_t.webp",
+     "label": "Losing blind year · Thu 2 Jan 2025 · −9.5 pts vs SPY"
+    },
+    {
+     "kind": "clip",
+     "src": "media/tests/EQF5/win.mp4",
+     "poster": "media/tests/EQF5/win.webp",
+     "label": "Clip · winning blind year, Mon 3 Jan 2022"
+    },
     {
      "kind": "schematic",
      "src": "media/tests/EQF5/schematic.webp",
@@ -11937,6 +12183,12 @@
      "label": "Losing holding month · Tue 2 Sep 2025 · −1.4 pts vs SPY"
     },
     {
+     "kind": "clip",
+     "src": "media/tests/EQF6/win.mp4",
+     "poster": "media/tests/EQF6/win.webp",
+     "label": "Clip · winning holding month, Mon 1 Aug 2022"
+    },
+    {
      "kind": "schematic",
      "src": "media/tests/EQF6/schematic.webp",
      "thumb": "media/tests/EQF6/schematic_t.webp",
@@ -11975,6 +12227,24 @@
    "clip": null,
    "gallery": [
     {
+     "kind": "win",
+     "src": "media/tests/EQF7/win.webp",
+     "thumb": "media/tests/EQF7/win_t.webp",
+     "label": "Winning blind year · Thu 2 Jan 2025 · +5.2 pts vs rotation"
+    },
+    {
+     "kind": "loss",
+     "src": "media/tests/EQF7/loss.webp",
+     "thumb": "media/tests/EQF7/loss_t.webp",
+     "label": "Losing blind year · Fri 2 Jan 2026 · −3.7 pts vs rotation"
+    },
+    {
+     "kind": "clip",
+     "src": "media/tests/EQF7/win.mp4",
+     "poster": "media/tests/EQF7/win.webp",
+     "label": "Clip · winning blind year, Thu 2 Jan 2025"
+    },
+    {
      "kind": "schematic",
      "src": "media/tests/EQF7/schematic.webp",
      "thumb": "media/tests/EQF7/schematic_t.webp",
@@ -12009,6 +12279,24 @@
    "diagram": null,
    "clip": null,
    "gallery": [
+    {
+     "kind": "win",
+     "src": "media/tests/EQF8/win.webp",
+     "thumb": "media/tests/EQF8/win_t.webp",
+     "label": "Winning year · Wed 1 Jan 2025 · +17.1% hedged"
+    },
+    {
+     "kind": "loss",
+     "src": "media/tests/EQF8/loss.webp",
+     "thumb": "media/tests/EQF8/loss_t.webp",
+     "label": "Losing year · Sun 1 Jan 2017 · −13.4% hedged"
+    },
+    {
+     "kind": "clip",
+     "src": "media/tests/EQF8/win.mp4",
+     "poster": "media/tests/EQF8/win.webp",
+     "label": "Clip · winning year, Wed 1 Jan 2025"
+    },
     {
      "kind": "schematic",
      "src": "media/tests/EQF8/schematic.webp",
