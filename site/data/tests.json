@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "Dec 27 2026",
+ "updated": "Dec 28 2026",
  "since": "2026-10-24",
  "media_placeholder": false,
  "about": "Backtest results shown in the Results section. Edit with site_update.py; build with build_site.py.",
@@ -8155,6 +8155,147 @@
     "baseline": "The paper's own 2012–19 numbers (5.8%/yr, Sharpe 2.5 gross) and the video's (≈3.3%/yr, Sharpe ≈0.65); the earlier last-30-min momentum test (Gao et al.).",
     "notes": "Fund AUM is the issuer's daily figure, so the reverse-split error the video found (monthly share count × price) does not arise. Market caps from share-count histories; co-listed share classes split the company total. The options-hedging half of the paper is not tested."
    }
+  },
+  {
+   "id": "MEF1",
+   "name": "Treasury month-end: own long bonds only for the last 1–5 trading days (TLT, IEF, ZN, ZF)",
+   "area": "r19",
+   "verdict": "WEAK",
+   "verdict_note": "The month-end bond rally is real but small and fading. The in-sample pick (TLT, last 2 days) failed blind. The published 3-day IEF rule passes (t 3.0), but only t 1.4 in 2021–26, and since 2024 the last day itself has been negative.",
+   "stats": {
+    "tr_yr": "12",
+    "win": "53% pick / 63% IEF 3-day",
+    "avg": "+0.08% pick / +0.16% IEF 3-day vs cash",
+    "cagr": "OOS 3.1% pick, 4.2% IEF 3-day (cash 2.2%); ZF 3-day +$1,519/yr per contract",
+    "max_dd": "−7.3% pick / −2.8% IEF 3-day; ZF −$1.5k"
+   },
+   "result": "Chosen on 2002–15 (TLT last 2 days: +0.39%/trade vs cash, t 4.1) → blind 2016–26 +0.08%/trade, t 0.9 (q 0.41). Published IEF last 3 days: OOS +0.16%/trade, t 3.0, q 0.03; in-window days beat other days (t 4.0); 2016–20 +0.22% / 2021–26 +0.11% (t 1.4). Futures last 3 days: ZF +$1,519/yr per contract (2-tick stress +$1,332, DD −$1.5k), ZN +$1,673/yr (DD −$3.5k). The last-day 08:00→15:00 ET intraday version on 25 recent month-ends: ZN −12bp (t −3.6), the opposite of the claim. Correlation with the QQQ rotation ≈0. 44 variants in the family, one multiple-testing correction",
+   "data": "Yahoo total-return daily TLT/IEF/BIL 2002–2026 (matches Alpaca 2016+); Yahoo ZN/ZF continuous daily; Yahoo 1h ZN/ZF Aug 2024+",
+   "script": "monthend_flows.py",
+   "source": "Hartley & Schwarz (2019); OHLCV (2026)",
+   "date": "2026-12-28",
+   "diagram": null,
+   "clip": null,
+   "gallery": [
+    {
+     "kind": "win",
+     "src": "media/tests/MEF1/win.webp",
+     "thumb": "media/tests/MEF1/win_t.webp",
+     "label": "Winning trade · Thu 27 Jul 2023 · +0.72% (TLT)"
+    },
+    {
+     "kind": "loss",
+     "src": "media/tests/MEF1/loss.webp",
+     "thumb": "media/tests/MEF1/loss_t.webp",
+     "label": "Losing trade · Wed 28 Jun 2023 · −0.68% (TLT)"
+    },
+    {
+     "kind": "clip",
+     "src": "media/tests/MEF1/win.mp4",
+     "poster": "media/tests/MEF1/win.webp",
+     "label": "Clip · winning trade, Thu 27 Jul 2023"
+    },
+    {
+     "kind": "schematic",
+     "src": "media/tests/MEF1/schematic.webp",
+     "thumb": "media/tests/MEF1/schematic_t.webp",
+     "label": "Rules card"
+    }
+   ]
+  },
+  {
+   "id": "MEF2",
+   "name": "Pension rebalancing tilt: after mid-month buy whichever of SPY / TLT is lagging",
+   "area": "r19",
+   "verdict": "WEAK",
+   "verdict_note": "Beats cash on every signal day tested, but holding the same fund over the same days without the signal earns almost as much. Only the 'bonds led → buy SPY' half has an edge (a lead, not the pick).",
+   "stats": {
+    "tr_yr": "12 (4.7 SPY-only)",
+    "win": "65% (73% SPY-only)",
+    "avg": "+0.53% vs cash (+1.07% SPY-only)",
+    "cagr": "OOS 8.6% (cash 2.2%); SPY-only 7.2%",
+    "max_dd": "−14% (SPY-only −11%)"
+   },
+   "result": "Hold the SPY/TLT month-to-date laggard from trading day 15 to month-end. Chosen on 2002–15 (day 15: +0.63%/trade, t 3.6) → blind 2016–26 +0.53%/trade, t 2.65, q 0.03; days 13–17 all +0.36–0.60%. Control: vs the same fund's usual late-month return only +0.15% (t 0.8); laggard minus leader +0.29% (t 1.2). SPY after bonds led: +1.07% vs +0.18% otherwise (t 1.8–2.7); TLT after stocks led: no better (t ≤0.2). Reversal (hold the month's leader for the first 1–3 days of the next month): t 1.2–1.9. Correlation with the QQQ rotation 0.08",
+   "data": "Yahoo total-return daily SPY/TLT/BIL 2002–2026 (matches Alpaca 2016+)",
+   "script": "monthend_flows.py",
+   "source": "Harvey, Mazzoleni & Melone (NBER w33554); Tensor AM; Robot Wealth",
+   "date": "2026-12-28",
+   "diagram": null,
+   "clip": null,
+   "gallery": [
+    {
+     "kind": "win",
+     "src": "media/tests/MEF2/win.webp",
+     "thumb": "media/tests/MEF2/win_t.webp",
+     "label": "Winning trade · Mon 21 Mar 2022 · +1.29% (TLT)"
+    },
+    {
+     "kind": "loss",
+     "src": "media/tests/MEF2/loss.webp",
+     "thumb": "media/tests/MEF2/loss_t.webp",
+     "label": "Losing trade · Fri 20 Dec 2024 · −1.15% (TLT)"
+    },
+    {
+     "kind": "clip",
+     "src": "media/tests/MEF2/win.mp4",
+     "poster": "media/tests/MEF2/win.webp",
+     "label": "Clip · winning trade, Mon 21 Mar 2022"
+    },
+    {
+     "kind": "schematic",
+     "src": "media/tests/MEF2/schematic.webp",
+     "thumb": "media/tests/MEF2/schematic_t.webp",
+     "label": "Rules card"
+    }
+   ]
+  },
+  {
+   "id": "MEF3",
+   "name": "Combined month-end sleeve: stock/bond laggard from mid-month + long bonds for the last days",
+   "area": "r19",
+   "verdict": "WEAK",
+   "verdict_note": "Positive vs cash and nearly uncorrelated with the live book, but it inherits the rebalancing half's failed control. The live rotation has almost no idle cash for it (in T-bills 0.2% of days).",
+   "stats": {
+    "tr_yr": "16 (stack) / 24 (blend)",
+    "win": "60% / 59%",
+    "avg": "+0.28% / +0.31% vs cash",
+    "cagr": "OOS 6.7% stack, 5.9% blend (cash 2.2%)",
+    "max_dd": "−10.9% / −7.0%"
+   },
+   "result": "50/50 blend of the two in-sample picks: 2002–15 +0.51%/month vs cash (t 4.8) → 2016–26 +0.31% (t 2.9), sleeve 5.9%/yr, DD −7.0%, Sharpe 0.72. One-account stack 6.7%/yr, DD −10.9%. Added to ORB + QQQ rotation 50/50 (19.2%, Sharpe 1.48): through idle cash ≤±0.1pp; as a 10% slice 18.1%/Sharpe 1.52 vs 17.4%/1.48 for a T-bill slice",
+   "data": "Yahoo total-return daily SPY/TLT/IEF/BIL 2002–2026; ORB + rotation series from the live-book backtest",
+   "script": "monthend_flows.py",
+   "source": "Hartley & Schwarz (2019); Harvey, Mazzoleni & Melone (NBER w33554)",
+   "date": "2026-12-28",
+   "diagram": null,
+   "clip": null,
+   "gallery": [
+    {
+     "kind": "win",
+     "src": "media/tests/MEF3/win.webp",
+     "thumb": "media/tests/MEF3/win_t.webp",
+     "label": "Winning trade · Wed 25 Feb 2026 · +0.98% (TLT)"
+    },
+    {
+     "kind": "loss",
+     "src": "media/tests/MEF3/loss.webp",
+     "thumb": "media/tests/MEF3/loss_t.webp",
+     "label": "Losing trade · Fri 26 Jun 2026 · −1.11% (TLT)"
+    },
+    {
+     "kind": "clip",
+     "src": "media/tests/MEF3/win.mp4",
+     "poster": "media/tests/MEF3/win.webp",
+     "label": "Clip · winning trade, Wed 25 Feb 2026"
+    },
+    {
+     "kind": "schematic",
+     "src": "media/tests/MEF3/schematic.webp",
+     "thumb": "media/tests/MEF3/schematic_t.webp",
+     "label": "Rules card"
+    }
+   ]
   },
   {
    "id": "PW1",
