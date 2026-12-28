@@ -9016,6 +9016,99 @@
    }
   },
   {
+   "id": "SD5",
+   "name": "Nasdaq-100 deletion rebound: buy removed stocks at the rebalance close, hold a month",
+   "area": "r20",
+   "verdict": "WEAK",
+   "verdict_note": "Beat QQQ by 5.9% a trade out-of-sample, but only 45 events, driven by a few big winners, weaker in 2016–20 and not significant after the multiple-testing check (q 0.12). Worth logging forward.",
+   "stats": {
+    "tr_yr": "~8 events",
+    "win": "64% beat QQQ",
+    "avg": "+5.9% vs QQQ in 21 days (median +5.2%)",
+    "cagr": "Sleeve (20% per name) OOS 8.5%",
+    "max_dd": "−18% (sleeve); worst trade −46% vs QQQ"
+   },
+   "result": "91 tradable removals 2016–2026 (17 merger or listing-move removals skipped by their stated reason). In-sample pick of 8 (buy the last close in the index, hold 21 sessions, no price stop): 2016–20 +2.1% vs QQQ (t 1.4) → 2021–26 +5.9% (t 2.3, after costs), median +5.2%, best +62% (Rivian 2023), worst −46% (Lucid 2023), 2023 negative. Annual-reconstitution names only: +3.5% OOS (t 1.45). 63-day hold unstable (−1.1% → +7.0%). Removed stocks no longer sell off between announcement and rebalance. Correlation with the ORB+rotation combo 0.10",
+   "data": "Wikipedia change history of the Nasdaq-100 (citing Nasdaq press releases); Alpaca daily incl. delisted",
+   "script": "sd28_ndx.py",
+   "source": "Trading Studio (Nasdaq-100 reconstitution study)",
+   "date": "2026-12-28",
+   "diagram": null,
+   "clip": null,
+   "gallery": [
+    {
+     "kind": "win",
+     "src": "media/tests/SD5/win.webp",
+     "thumb": "media/tests/SD5/win_t.webp",
+     "label": "Winning trade · Thu 15 May 2025 · +7.48% (MDB)"
+    },
+    {
+     "kind": "loss",
+     "src": "media/tests/SD5/loss.webp",
+     "thumb": "media/tests/SD5/loss_t.webp",
+     "label": "Losing trade · Tue 4 Nov 2025 · −2.48% (SOLS)"
+    },
+    {
+     "kind": "clip",
+     "src": "media/tests/SD5/win.mp4",
+     "poster": "media/tests/SD5/win.webp",
+     "label": "Clip · winning trade, Thu 15 May 2025"
+    },
+    {
+     "kind": "schematic",
+     "src": "media/tests/SD5/schematic.webp",
+     "thumb": "media/tests/SD5/schematic_t.webp",
+     "label": "Rules card"
+    }
+   ],
+   "method": {
+    "universe": "Stocks removed from the Nasdaq-100, 2016–2026 (annual/quarterly reconstitution and ad hoc low-weight removals).",
+    "period": "Choose on 2016–2020 events; blind OOS 2021–2026-10.",
+    "entry": "Buy at the close of the stock's last day in the index (when index funds sell), always after Nasdaq's announcement.",
+    "exit": "Close 21 sessions later (63 tested).",
+    "stop": "Time stop only in the pick; a −15% stop was tested and lowered the average.",
+    "sizing": "Event study per trade; sleeve version 20% of the sleeve per name, cash otherwise.",
+    "costs": "1bp/side + ~1bp fees (stress 3bp).",
+    "baseline": "QQQ over the same 21 sessions."
+   }
+  },
+  {
+   "id": "SD6",
+   "name": "Late filers (NT 10-K / 10-Q) as an exclusion filter for ORB and the stock pullback",
+   "area": "r20",
+   "verdict": "FAIL",
+   "stats": {
+    "tr_yr": "415 of 16,599 ORB trades flagged",
+    "win": "33.5% flagged vs 31.8%",
+    "avg": "+0.14R flagged vs +0.08R others (ORB, OOS)",
+    "cagr": "ORB 14.3% → 13.5% without them; stock pullback 11.2% → 10.6%",
+    "max_dd": "unchanged (−10%)"
+   },
+   "result": "27,306 late-filing notices 2016–2026 from EDGAR, mapped to tickers point-in-time. Dropping stocks with a notice in the prior 90/180/365 days does not help: their ORB trades did slightly better, and ORB's out-of-sample return falls (14.3% → 14.4% / 14.1% / 13.5%). Same for the ConnorsRSI pullback (SD2). The drift is real but slow: liquid late filers trailed SPY by 8% over the next 63 days in 2021–26 (t 4.2), and not at all in 2016–20, so it doesn't reach 1-day or 5-day trades",
+   "data": "EDGAR full index (NT 10-K/10-Q filing dates), Form 3/4/5 data sets for CIK → ticker; Alpaca 1-min/daily",
+   "script": "sd28_orb_nt.py; sd28_nt_event.py",
+   "source": "QuantLabs late-filing study; Bartov & Konchitchki (2017)",
+   "date": "2026-12-28",
+   "diagram": null,
+   "clip": null,
+   "gallery": [
+    {
+     "kind": "schematic",
+     "src": "media/tests/SD6/schematic.webp",
+     "thumb": "media/tests/SD6/schematic_t.webp",
+     "label": "Rules card"
+    }
+   ],
+   "method": {
+    "universe": "The live ORB sleeve's stocks-in-play trades (0.2 ATR stop, 3R target, skip Tuesdays and OpEx Fridays, 8 slots) and SD2's trades.",
+    "period": "2016–2020 / 2021–2026-10.",
+    "entry": "Unchanged; a stock is skipped if it filed an NT 10-K or NT 10-Q in the prior 90, 180 or 365 days (filing date before the trade date). The next candidate takes its slot.",
+    "exit": "Unchanged.",
+    "costs": "Same as each strategy (1bp/side + fees).",
+    "baseline": "The same strategy without the filter; event study of 21/63/126-day returns after a notice vs SPY."
+   }
+  },
+  {
    "id": "KC1",
    "name": "Keltner mean reversion: buy close ≤ EMA(N) − k·ATR(M), exit middle/upper (96 variants)",
    "area": "r21",
@@ -11373,6 +11466,233 @@
     "sizing": "One contract or 100% in one ETF; never adds to a loser.",
     "costs": "Futures 1 tick + $2.50 per side per micro (stress 2 ticks); ETFs 1 bp per side + IBKR fees (stress 3 bp).",
     "baseline": "Buy-and-hold one micro / the ETF over the same period."
+   }
+  },
+  {
+   "id": "SD1",
+   "name": "VIX one-day spike dip buy on SPY/QQQ, judged on what it adds to the RSI2 sleeve",
+   "area": "r31",
+   "verdict": "FAIL",
+   "verdict_note": "About 80% of these trades are days our RSI2 dip-buy already takes; the rest made nothing.",
+   "stats": {
+    "tr_yr": "1.7 extra trades (11.7 all, QQQ)",
+    "win": "60% SPY / 67% QQQ (extra trades)",
+    "avg": "−0.20% SPY / −0.01% QQQ (extra trades)",
+    "cagr": "RSI2 sleeve + VIX trades 7.9% vs 8.3% alone (SPY); 10.7% vs 11.8% (QQQ)",
+    "max_dd": "−5% / −7% (extra trades)"
+   },
+   "result": "Rule: index above its 200-day and VIX closes ≥10% above its 10-day average → buy; exit when RSI(2) > 65; 2–3 × ATR10 stop, 5–10 day time stop (16 variants per ETF). 79–81% of trades fall on RSI2-sleeve days. Trades the sleeve doesn't take, OOS 2021–26: SPY 10 trades −0.20% (t −0.37), QQQ 9 trades −0.01%; 2000–2015 check SPY −0.17%, QQQ −1.13% (t −2.0). Adding them to the sleeve lowers its return. Standalone (all trades) the QQQ pick made +0.62% a trade, 7.0%/yr in the market 16% of the time, but lost in 2016–20: a smaller RSI2. 0 of 64 variants pass the multiple-testing check",
+   "data": "SPY/QQQ daily (Alpaca, split-adjusted, price only); VIX (CBOE); 2000–2015 check on Yahoo daily",
+   "script": "sd28_spyqqq.py",
+   "source": "Larry Connors & Cesar Alvarez (VIX stretch); ripbacktest 1-day version",
+   "date": "2026-12-28",
+   "diagram": null,
+   "clip": null,
+   "gallery": [
+    {
+     "kind": "win",
+     "src": "media/tests/SD1/win.webp",
+     "thumb": "media/tests/SD1/win_t.webp",
+     "label": "Winning trade · Fri 5 Jun 2026 · +1.78% (QQQ)"
+    },
+    {
+     "kind": "loss",
+     "src": "media/tests/SD1/loss.webp",
+     "thumb": "media/tests/SD1/loss_t.webp",
+     "label": "Losing trade · Tue 17 Dec 2024 · −2.20% (QQQ)"
+    },
+    {
+     "kind": "clip",
+     "src": "media/tests/SD1/win.mp4",
+     "poster": "media/tests/SD1/win.webp",
+     "label": "Clip · winning trade, Fri 5 Jun 2026"
+    },
+    {
+     "kind": "schematic",
+     "src": "media/tests/SD1/schematic.webp",
+     "thumb": "media/tests/SD1/schematic_t.webp",
+     "label": "Rules card"
+    }
+   ],
+   "method": {
+    "universe": "SPY and QQQ, IBKR cash account (long only, 1x).",
+    "period": "Choose on 2016-10 to 2020; blind OOS 2021 to 2026-10; extra check 2000–2015.",
+    "entry": "Close above the 200-day average and VIX close ≥ 1.10 × its 10-day average: buy at that close or the next open (picked in-sample).",
+    "exit": "RSI(2) closes above 65: sell at that close or the next open.",
+    "stop": "Hard stop 2 or 3 × ATR10 below the entry; time stop 5 or 10 sessions.",
+    "sizing": "100% of the sleeve, one position.",
+    "costs": "1bp/side + IBKR fees, whole shares, $10k (stress 3bp).",
+    "baseline": "Our RSI2 sleeve (RSI2 < 20 above the 200-day, out after RSI2 > 70); random uptrend entry days with the same exit."
+   }
+  },
+  {
+   "id": "SD2",
+   "name": "Alvarez-style stock pullback: ConnorsRSI dip, limit buy half an ATR under the close",
+   "area": "r31",
+   "verdict": "PASS",
+   "verdict_note": "On risk, not return: it made less than holding SPY (11.2% vs 13.5% a year) with less than half the drawdown. The only result of this batch that survives the multiple-testing check (q 0.03). Many trades (113–184 a year). A paper test is the next step, not money.",
+   "stats": {
+    "tr_yr": "184 ($50k, 10 slots) / 113 ($10k, 5 slots)",
+    "win": "64.5%",
+    "avg": "+0.61% a trade (avg R +0.03, stop is wide)",
+    "cagr": "OOS 11.2% (3bp 10.4%); $10k 5 slots 11.4%",
+    "max_dd": "−11.4% ($50k) / −15.6% ($10k); SPY −25.4%"
+   },
+   "result": "In-sample pick of 24 (setup × entry × exit): 2016–20 9.6%/yr, Sharpe 1.12 → 2021–26 11.2%/yr, DD −11.4%, Sharpe 0.91 (SPY 13.5%, −25.4%, 0.85), +0.61% a trade (t 3.6), in the market 25% of the time. The limit order matters: same setup bought at the open 9.4%/yr with a −19% drawdown. The RSI(2) < 5 version fails (≤ 3%/yr). Signal trades beat 300 of 300 random-entry draws with the same limit, stop and exit. Losing years 2018 (−4.6%) and 2022 (−8.8% vs SPY −19.5%); trails SPY in strong years (2019, 2023, 2024). Correlation with the ORB+rotation combo 0.35",
+   "data": "US stocks daily incl. delisted (Alpaca SIP, split-adjusted, price only); note some delisted names are missing from our file",
+   "script": "sd28_stocks.py",
+   "source": "Cesar Alvarez (Alvarez Quant Trading); Larry Connors (ConnorsRSI)",
+   "date": "2026-12-28",
+   "highlight": true,
+   "diagram": null,
+   "clip": null,
+   "gallery": [
+    {
+     "kind": "win",
+     "src": "media/tests/SD2/win.webp",
+     "thumb": "media/tests/SD2/win_t.webp",
+     "label": "Winning trade · Wed 15 Apr 2026 · +2.24% (MRK)"
+    },
+    {
+     "kind": "loss",
+     "src": "media/tests/SD2/loss.webp",
+     "thumb": "media/tests/SD2/loss_t.webp",
+     "label": "Losing trade · Wed 4 Sep 2024 · −2.77% (DKS)"
+    },
+    {
+     "kind": "clip",
+     "src": "media/tests/SD2/win.mp4",
+     "poster": "media/tests/SD2/win.webp",
+     "label": "Clip · winning trade, Wed 15 Apr 2026"
+    },
+    {
+     "kind": "schematic",
+     "src": "media/tests/SD2/schematic.webp",
+     "thumb": "media/tests/SD2/schematic_t.webp",
+     "label": "Rules card"
+    }
+   ],
+   "method": {
+    "universe": "US common stocks, price > $5, top 500 by 20-day dollar volume that day, stock above its 200-day average and SPY above its 200-day.",
+    "period": "Choose on 2016-10 to 2020 at $50k / 10 slots; blind OOS 2021 to 2026-10; also run at $10k with 5 and 10 slots.",
+    "entry": "ConnorsRSI(3,2,100) closes below 10. Next day place a limit buy at close − 0.5 × ATR10 (filled at the open if it opens below, at the limit if the low reaches it, else no trade). Lowest ConnorsRSI first, one order per free slot.",
+    "exit": "Sell at the close when RSI(2) closes above 50.",
+    "stop": "Hard stop 3 × ATR10 under the fill (a low through it on the fill day counts as stopped); time stop 10 sessions.",
+    "sizing": "10 equal slots (equity/10), whole shares, settled cash only (T+1). No adding.",
+    "costs": "1bp/side + IBKR Pro Tiered fees (stress 3bp).",
+    "baseline": "SPY buy-and-hold; same setup with a market entry at the open; random eligible stock-days with the same limit, stop and exit."
+   }
+  },
+  {
+   "id": "SD3",
+   "name": "Connors ETF dip rules on 20 ETFs, one unit only (%b, TPS, Double 7s)",
+   "area": "r31",
+   "verdict": "FAIL",
+   "stats": {
+    "tr_yr": "96",
+    "win": "65%",
+    "avg": "+0.02% a trade",
+    "cagr": "OOS −0.2% (best of 24: 2.2%)",
+    "max_dd": "−23%"
+   },
+   "result": "24 variants (three setups × close/next-open entry × stop/no stop × 5/10 slots) on the 20 Connors ETFs, all requiring the 200-day uptrend and no scale-ins. In-sample pick (RSI(2) < 25 two days, buy the next open, RSI(2) > 70 exit): 2016–20 2.4%/yr → 2021–26 −0.2%. Equal-weight 20-ETF buy-and-hold 9.2%, SPY 13.5%. Adding it as a third sleeve to ORB+rotation lowers return and Sharpe",
+   "data": "20 ETFs daily (Alpaca, split-adjusted, price only)",
+   "script": "sd28_etf.py",
+   "source": "Larry Connors & Cesar Alvarez (High Probability ETF Trading); paperswithbacktest / EdgeLab replications",
+   "date": "2026-12-28",
+   "diagram": null,
+   "clip": null,
+   "gallery": [
+    {
+     "kind": "win",
+     "src": "media/tests/SD3/win.webp",
+     "thumb": "media/tests/SD3/win_t.webp",
+     "label": "Winning trade · Thu 22 May 2025 · +1.35% (EEM)"
+    },
+    {
+     "kind": "loss",
+     "src": "media/tests/SD3/loss.webp",
+     "thumb": "media/tests/SD3/loss_t.webp",
+     "label": "Losing trade · Tue 22 Oct 2024 · −1.77% (XLV)"
+    },
+    {
+     "kind": "clip",
+     "src": "media/tests/SD3/win.mp4",
+     "poster": "media/tests/SD3/win.webp",
+     "label": "Clip · winning trade, Thu 22 May 2025"
+    },
+    {
+     "kind": "schematic",
+     "src": "media/tests/SD3/schematic.webp",
+     "thumb": "media/tests/SD3/schematic_t.webp",
+     "label": "Rules card"
+    }
+   ],
+   "method": {
+    "universe": "DIA, EEM, EFA, EWH, EWJ, EWT, EWZ, FXI, GLD, ILF, IWM, IYR, QQQ, SPY, XHB, XLB, XLE, XLF, XLI, XLV.",
+    "period": "Choose on 2016-10 to 2020; blind OOS 2021 to 2026-10.",
+    "entry": "ETF above its 200-day and (A) %b(5,1) < 0.2 three closes, (B) RSI(2) < 25 two closes, or (C) a 7-day closing low. Buy at that close or the next open; lowest RSI(2) first.",
+    "exit": "(A) %b > 0.8, (B) RSI(2) > 70, (C) a 7-day closing high, at the close.",
+    "stop": "None or 3 × ATR10; time stop 10 sessions on every trade.",
+    "sizing": "5 or 10 equal slots, $10k, whole shares. One unit per ETF (TPS adds and the %b second unit are averaging down, not allowed).",
+    "costs": "1bp/side + IBKR fees (stress 3bp).",
+    "baseline": "Equal-weight buy-and-hold of the 20 ETFs; SPY; the ORB+rotation combo."
+   }
+  },
+  {
+   "id": "SD4",
+   "name": "Williams %R exit for the RSI2 dip-buy sleeve",
+   "area": "r31",
+   "verdict": "FAIL",
+   "stats": {
+    "tr_yr": "15–18",
+    "win": "76–80%",
+    "avg": "+0.37% to +0.69% a trade",
+    "cagr": "SPY 5.7–7.4% vs 8.3% (RSI2 > 70 exit); QQQ 8.1–10.1% vs 11.3%",
+    "max_dd": "−7% to −12%"
+   },
+   "result": "Same RSI2 sleeve entries (RSI2 < 20 above the 200-day, buy next open). Exits tested: first close above the prior day's high (at that close or the next open) and %R(5) > −20, with and without a 3 × ATR10 stop; 10-day time stop on all. SPY's in-sample pick was the sleeve's own RSI2 > 70 exit. QQQ's pick (%R(5) > −20) made 10.1% vs 11.3% out-of-sample. Faster exits cut the winners more than the risk. 0 of 16 pass",
+   "data": "SPY/QQQ daily (Alpaca, split-adjusted, price only)",
+   "script": "sd28_spyqqq.py",
+   "source": "Larry Williams (%R); EdgeLab replication",
+   "date": "2026-12-28",
+   "diagram": null,
+   "clip": null,
+   "gallery": [
+    {
+     "kind": "win",
+     "src": "media/tests/SD4/win.webp",
+     "thumb": "media/tests/SD4/win_t.webp",
+     "label": "Winning trade · Mon 30 Dec 2024 · +1.48% (QQQ)"
+    },
+    {
+     "kind": "loss",
+     "src": "media/tests/SD4/loss.webp",
+     "thumb": "media/tests/SD4/loss_t.webp",
+     "label": "Losing trade · Tue 19 Sep 2023 · −2.61% (QQQ)"
+    },
+    {
+     "kind": "clip",
+     "src": "media/tests/SD4/win.mp4",
+     "poster": "media/tests/SD4/win.webp",
+     "label": "Clip · winning trade, Mon 30 Dec 2024"
+    },
+    {
+     "kind": "schematic",
+     "src": "media/tests/SD4/schematic.webp",
+     "thumb": "media/tests/SD4/schematic_t.webp",
+     "label": "Rules card"
+    }
+   ],
+   "method": {
+    "universe": "SPY and QQQ, cash account.",
+    "period": "Choose on 2016-10 to 2020; blind OOS 2021 to 2026-10.",
+    "entry": "RSI(2) < 20 and close above the 200-day: buy at the next open (the existing sleeve).",
+    "exit": "RSI(2) > 70 next open (current), first close above the prior day's high (that close / next open), or %R(5) > −20 at the close.",
+    "stop": "None or 3 × ATR10; time stop 10 sessions.",
+    "sizing": "100% of the sleeve, one position.",
+    "costs": "1bp/side + IBKR fees, $10k (stress 3bp).",
+    "baseline": "The sleeve's RSI2 > 70 exit."
    }
   }
  ],
