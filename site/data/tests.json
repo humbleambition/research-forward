@@ -10732,6 +10732,250 @@
    }
   },
   {
+   "id": "FAB1A",
+   "name": "Fabio Valentini model A: NQ opening-range breakout long above yesterday's high, 1R target (NQ 2016–26)",
+   "area": "r26",
+   "verdict": "WEAK",
+   "verdict_note": "Fabio Valentini's model A, as rebuilt in the video, reproduces closely: it made money over 2021–26 (2024 was a losing year) and lost in 2016–20, when NQ's ranges were small and costs ate a big share of each trade. The breakout direction carries real information (reversed trades lose), but no version survives multiple testing at micro costs and more than half the profit comes from ten trades.",
+   "stats": {
+    "tr_yr": "109",
+    "win": "58%",
+    "avg": "+0.07R per MNQ (+0.10R before costs)",
+    "cagr": "OOS +$1,726/yr per MNQ (2016–20 −$555)",
+    "max_dd": "−$3,956 per MNQ"
+   },
+   "result": "Rules as described. 2016–20: 114 trades/yr, 49% win, −0.10R, −$555/yr per MNQ. Blind 2021–Oct 2026: 109/yr, 58% win, +0.07R (+0.10R before costs), +$1,726/yr per MNQ (2-tick stress +$1,617), t 2.03, q 0.13, worst run −$3,956. Across all 216 switch combinations (long/short/both × volume rule on/off × prior-day level on/off × small/large/any range × six targets), 31 made money per MNQ in 2016–20 and 209 in 2021–26, but none passes Benjamini-Hochberg (lowest q 0.13). At the video's $500k / 2% risk, 2024–26: +$154k uncapped (video +$173k), +$81k with contracts capped at 4× the account; 2016–20 −$56k. The ten best trades made 64% of the 2024–26 profit. Same entries reversed: −$3,038/yr. Moved to a random nearby day: beats 100% of runs over 2021–26, 92% over 2024–26. After our data (Nov 20–Dec 31 2026): 11 trades, +$8.6k at $500k (the video reports 11 trades, +$9k). QQQ twin: +0.05R, t 1.7, negative at 3bp; long-only in a $25k cash account +4.7%/yr vs QQQ 15.8%/yr. Lucid 50K Flex Monte Carlo: passes 44% trading 1 NQ, 36% at 5 MNQ.",
+   "data": "Real NQ 1-min (Databento) 2016–Oct 2026 + yfinance Nov–Dec 2026; QQQ 1-min (Alpaca).",
+   "script": "fab1_orb.py",
+   "source": "Algovibes",
+   "video": [
+    "da0QI0C0eIk"
+   ],
+   "date": "2027-01-02",
+   "diagram": null,
+   "clip": null,
+   "gallery": [
+    {
+     "kind": "win",
+     "src": "media/tests/FAB1A/win.webp",
+     "thumb": "media/tests/FAB1A/win_t.webp",
+     "label": "Winning day · Thu 5 Aug 2021 · +$84 per MNQ"
+    },
+    {
+     "kind": "loss",
+     "src": "media/tests/FAB1A/loss.webp",
+     "thumb": "media/tests/FAB1A/loss_t.webp",
+     "label": "Losing day · Fri 22 Sep 2023 · −$282 per MNQ"
+    },
+    {
+     "kind": "clip",
+     "src": "media/tests/FAB1A/win.mp4",
+     "poster": "media/tests/FAB1A/win.webp",
+     "label": "Clip · winning day, Thu 5 Aug 2021"
+    },
+    {
+     "kind": "schematic",
+     "src": "media/tests/FAB1A/schematic.webp",
+     "thumb": "media/tests/FAB1A/schematic_t.webp",
+     "label": "Rules card"
+    }
+   ],
+   "method": {
+    "universe": "NQ futures per micro (MNQ), and at the video's $500k account risking 2% per trade in full NQ contracts; QQQ as a twin.",
+    "period": "Our split: choose on 2016–2020, blind 2021–Oct 2026. Also the video's split (2021–23 / 2024–26) for comparison.",
+    "stop": "The other side of the 09:30–09:45 range.",
+    "costs": "MNQ 1 tick + $2.50/side (stress 2 ticks); NQ $5 + 1 tick in + 1 tick out; QQQ 1bp + $0.0035/sh (stress 3bp).",
+    "sizing": "1 micro per trade; also $10k risk on $500k in NQ (uncapped, and capped at 4× notional).",
+    "baseline": "The same entries moved to a random nearby day (same minute, stop distance and target, 1,000 runs); the same entries reversed; all 216 switch combinations with Benjamini-Hochberg correction.",
+    "entry": "Mark the 09:30–09:45 ET high and low. Long only: the first 5-minute candle that closes above the range high and above yesterday's regular-session high → buy at that close. One long a day.",
+    "exit": "Target 1R (same distance as the stop); otherwise out at the stop or the 16:00 close.",
+    "notes": "Models by Fabio Valentini (Fabervaale), rebuilt and reviewed by Algovibes. Stop/target checked on 1-min bars after entry. Not a recommendation."
+   }
+  },
+  {
+   "id": "FAB1B",
+   "name": "Fabio Valentini model B: volume breakout beyond yesterday's high/low on a narrow-range day, NQ opening range (NQ 2016–26)",
+   "area": "r26",
+   "verdict": "WEAK",
+   "verdict_note": "Model B is the one the video's luck test liked, and ours agrees it is borderline (about 1 in 20 by chance over 2024–26). It made money since 2021 with every target we tried, but lost in 2016–20 per micro and its 2024–26 profit comes entirely from its ten best trades. Promising-looking, not proven.",
+   "stats": {
+    "tr_yr": "56",
+    "win": "52%",
+    "avg": "+0.11R per MNQ (+0.15R before costs)",
+    "cagr": "OOS +$1,306/yr per MNQ (2016–20 −$342)",
+    "max_dd": "−$1,998 per MNQ"
+   },
+   "result": "The video gives no target for B; held to the close here (1R and 2R also shown). 2016–20: 59 trades/yr, 42% win, −0.08R, −$342/yr per MNQ. Blind 2021–Oct 2026: 56/yr, 52% win, +0.11R, +$1,306/yr per MNQ, t 1.89, q 0.13, worst run −$1,998; 1R +$1,399/yr (t 2.25), 2R +$1,274. Across all 216 switch combinations (long/short/both × volume rule on/off × prior-day level on/off × small/large/any range × six targets), 31 made money per MNQ in 2016–20 and 209 in 2021–26, but none passes Benjamini-Hochberg (lowest q 0.13). At $500k / 2% risk, 2024–26: +$221k held to the close, +$129k at 1R, +$189k at 2R (video +$145k); the ten best trades made more than all of it (109%). Moved to a random nearby day: beats 96% of runs over 2021–26, 95% over 2024–26. Reversed: −$1,802/yr. The short side made +$554/yr per MNQ since 2021. Nov 20–Dec 31 2026: 7 trades, +$28.6k at $500k (video: 6 trades, +$4k). QQQ twin +0.06R, t 1.3. Lucid 50K Flex: passes 36% at 1 NQ, 46% at 2 MNQ.",
+   "data": "Real NQ 1-min (Databento) 2016–Oct 2026 + yfinance Nov–Dec 2026; QQQ 1-min (Alpaca).",
+   "script": "fab1_orb.py",
+   "source": "Algovibes",
+   "video": [
+    "da0QI0C0eIk"
+   ],
+   "date": "2027-01-02",
+   "diagram": null,
+   "clip": null,
+   "gallery": [
+    {
+     "kind": "win",
+     "src": "media/tests/FAB1B/win.webp",
+     "thumb": "media/tests/FAB1B/win_t.webp",
+     "label": "Winning day · Tue 2 May 2023 · +$104 per MNQ"
+    },
+    {
+     "kind": "loss",
+     "src": "media/tests/FAB1B/loss.webp",
+     "thumb": "media/tests/FAB1B/loss_t.webp",
+     "label": "Losing day · Wed 21 Aug 2024 · −$242 per MNQ"
+    },
+    {
+     "kind": "clip",
+     "src": "media/tests/FAB1B/win.mp4",
+     "poster": "media/tests/FAB1B/win.webp",
+     "label": "Clip · winning day, Tue 2 May 2023"
+    },
+    {
+     "kind": "schematic",
+     "src": "media/tests/FAB1B/schematic.webp",
+     "thumb": "media/tests/FAB1B/schematic_t.webp",
+     "label": "Rules card"
+    }
+   ],
+   "method": {
+    "universe": "NQ futures per micro (MNQ), and at the video's $500k account risking 2% per trade in full NQ contracts; QQQ as a twin.",
+    "period": "Our split: choose on 2016–2020, blind 2021–Oct 2026. Also the video's split (2021–23 / 2024–26) for comparison.",
+    "stop": "The other side of the 09:30–09:45 range.",
+    "costs": "MNQ 1 tick + $2.50/side (stress 2 ticks); NQ $5 + 1 tick in + 1 tick out; QQQ 1bp + $0.0035/sh (stress 3bp).",
+    "sizing": "1 micro per trade; also $10k risk on $500k in NQ (uncapped, and capped at 4× notional).",
+    "baseline": "The same entries moved to a random nearby day (same minute, stop distance and target, 1,000 runs); the same entries reversed; all 216 switch combinations with Benjamini-Hochberg correction.",
+    "entry": "Mark the 09:30–09:45 ET range; trade only when it is narrower than the average of the last 10 days' ranges. The first 5-minute candle that closes beyond the range, with more volume than every 5-minute candle since 09:45 and beyond yesterday's high (long) or low (short) → enter at that close. One trade per direction a day.",
+    "exit": "No target in the video: held to the 16:00 close (1R and 2R tested); out earlier only at the stop.",
+    "notes": "Models by Fabio Valentini (Fabervaale), rebuilt and reviewed by Algovibes. The first candle after 09:45 has no earlier candle to beat and passes the volume rule. Not a recommendation."
+   }
+  },
+  {
+   "id": "FAB1C",
+   "name": "Fabio Valentini model C: volume breakout on a wide-range day, NQ opening range (NQ 2016–26)",
+   "area": "r26",
+   "verdict": "WEAK",
+   "verdict_note": "Model C made the most per micro since 2021 and, like in the video, lost money in 2024. But the ten best trades made about twice its whole 2024–26 profit: without them it loses. Not significant after multiple testing.",
+   "stats": {
+    "tr_yr": "84",
+    "win": "51%",
+    "avg": "+0.09R per MNQ (+0.11R before costs)",
+    "cagr": "OOS +$2,270/yr per MNQ (2016–20 −$162)",
+    "max_dd": "−$2,400 per MNQ"
+   },
+   "result": "Assumed both directions and no prior-day filter (the video names only the volume rule and the wide range); held to the close. 2016–20: 86 trades/yr, 43% win, 0.00R, −$162/yr per MNQ. Blind 2021–Oct 2026: 84/yr, 51% win, +0.09R, +$2,270/yr per MNQ, t 1.86, q 0.13, worst run −$2,400; 2024 −$428 (the video also shows a 2024 loss); 1R +$2,128/yr (t 2.14). Across all 216 switch combinations (long/short/both × volume rule on/off × prior-day level on/off × small/large/any range × six targets), 31 made money per MNQ in 2016–20 and 209 in 2021–26, but none passes Benjamini-Hochberg (lowest q 0.13). At $500k / 2% risk, 2024–26: +$140k held, +$180k at 1R (video +$163k); top 10 trades = 198% of the profit. Random nearby day: beats 98.5% of runs over 2021–26, 94.5% over 2024–26. Reversed: −$3,039/yr. Nov 20–Dec 31 2026: 3 trades, −$6k at $500k (video: 2 trades, +$3.6k). QQQ twin +0.08R, t 1.9.",
+   "data": "Real NQ 1-min (Databento) 2016–Oct 2026 + yfinance Nov–Dec 2026; QQQ 1-min (Alpaca).",
+   "script": "fab1_orb.py",
+   "source": "Algovibes",
+   "video": [
+    "da0QI0C0eIk"
+   ],
+   "date": "2027-01-02",
+   "diagram": null,
+   "clip": null,
+   "gallery": [
+    {
+     "kind": "win",
+     "src": "media/tests/FAB1C/win.webp",
+     "thumb": "media/tests/FAB1C/win_t.webp",
+     "label": "Winning day · Mon 22 Nov 2021 · +$266 per MNQ"
+    },
+    {
+     "kind": "loss",
+     "src": "media/tests/FAB1C/loss.webp",
+     "thumb": "media/tests/FAB1C/loss_t.webp",
+     "label": "Losing day · Fri 17 Jun 2022 · −$349 per MNQ"
+    },
+    {
+     "kind": "clip",
+     "src": "media/tests/FAB1C/win.mp4",
+     "poster": "media/tests/FAB1C/win.webp",
+     "label": "Clip · winning day, Mon 22 Nov 2021"
+    },
+    {
+     "kind": "schematic",
+     "src": "media/tests/FAB1C/schematic.webp",
+     "thumb": "media/tests/FAB1C/schematic_t.webp",
+     "label": "Rules card"
+    }
+   ],
+   "method": {
+    "universe": "NQ futures per micro (MNQ), and at the video's $500k account risking 2% per trade in full NQ contracts; QQQ as a twin.",
+    "period": "Our split: choose on 2016–2020, blind 2021–Oct 2026. Also the video's split (2021–23 / 2024–26) for comparison.",
+    "stop": "The other side of the 09:30–09:45 range.",
+    "costs": "MNQ 1 tick + $2.50/side (stress 2 ticks); NQ $5 + 1 tick in + 1 tick out; QQQ 1bp + $0.0035/sh (stress 3bp).",
+    "sizing": "1 micro per trade; also $10k risk on $500k in NQ (uncapped, and capped at 4× notional).",
+    "baseline": "The same entries moved to a random nearby day (same minute, stop distance and target, 1,000 runs); the same entries reversed; all 216 switch combinations with Benjamini-Hochberg correction.",
+    "entry": "Mark the 09:30–09:45 ET range; trade only when it is wider than the 10-day average range. The first 5-minute candle that closes beyond the range with more volume than every 5-minute candle since 09:45 → enter at that close, long or short. One trade per direction a day.",
+    "exit": "No target in the video: held to the 16:00 close (1R and 2R tested); out earlier only at the stop.",
+    "notes": "Models by Fabio Valentini (Fabervaale), rebuilt and reviewed by Algovibes. Not a recommendation."
+   }
+  },
+  {
+   "id": "FAB1BL",
+   "name": "Fabio Valentini model B, long side only (the video's survivor), 1R target (NQ 2016–26)",
+   "area": "r26",
+   "verdict": "WEAK",
+   "verdict_note": "The best of the folder and the reviewer's pick: steady since 2021 and slightly positive in 2016–20 at full-size NQ costs, but slightly negative at micro costs, about 32 trades a year at +0.13R, not significant after multiple testing, and its 2024–26 profit rests on ten trades. It is nearly uncorrelated with our Harry Sharp breakout. Not worth a paper test yet.",
+   "stats": {
+    "tr_yr": "32",
+    "win": "60%",
+    "avg": "+0.13R per MNQ (+0.17R before costs)",
+    "cagr": "OOS +$764/yr per MNQ (2016–20 −$25)",
+    "max_dd": "−$1,147 per MNQ"
+   },
+   "result": "B's rules, long only, 1R target (held to the close also shown). 2016–20: 37 trades/yr, 52% win, −0.05R, −$25/yr per MNQ; at full NQ costs +0.05R and 8 of 11 years positive (video: +0.07R, 13 of 17 years since 2010). Micro costs take 0.12R a trade in 2016–20 (median stop 28 points) vs 0.04R since 2021 (88 points). Blind 2021–Oct 2026: 32/yr, 60% win, +0.13R, +$764/yr per MNQ (stress +$732), t 2.03, q 0.13, worst run −$1,147; held to the close +$751/yr. Random nearby day: beats 97% of 1,000 runs over 2021–26, 85% over 2024–26, 72% over 2016–20 (the video: none of 100 beat it). Reversed: −$1,151/yr. Top 10 trades = 95% of 2024–26 profit at $500k. Daily P&L correlation with our Harry Sharp NY-open breakout +0.02. Lucid 50K Flex Monte Carlo: passes 45% at 5 MNQ, 55% at 3 MNQ (about 25% with the edge removed; Harry Sharp 79–91%). QQQ twin held to close +0.08R, t 1.3; long-only $25k cash account +2.3%/yr.",
+   "data": "Real NQ 1-min (Databento) 2016–Oct 2026 + yfinance Nov–Dec 2026; QQQ 1-min (Alpaca).",
+   "script": "fab1_orb.py",
+   "source": "Algovibes",
+   "video": [
+    "da0QI0C0eIk"
+   ],
+   "date": "2027-01-02",
+   "diagram": null,
+   "clip": null,
+   "gallery": [
+    {
+     "kind": "win",
+     "src": "media/tests/FAB1BL/win.webp",
+     "thumb": "media/tests/FAB1BL/win_t.webp",
+     "label": "Winning day · Wed 13 Dec 2023 · +$118 per MNQ"
+    },
+    {
+     "kind": "loss",
+     "src": "media/tests/FAB1BL/loss.webp",
+     "thumb": "media/tests/FAB1BL/loss_t.webp",
+     "label": "Losing day · Mon 6 Jun 2022 · −$199 per MNQ"
+    },
+    {
+     "kind": "clip",
+     "src": "media/tests/FAB1BL/win.mp4",
+     "poster": "media/tests/FAB1BL/win.webp",
+     "label": "Clip · winning day, Wed 13 Dec 2023"
+    },
+    {
+     "kind": "schematic",
+     "src": "media/tests/FAB1BL/schematic.webp",
+     "thumb": "media/tests/FAB1BL/schematic_t.webp",
+     "label": "Rules card"
+    }
+   ],
+   "method": {
+    "universe": "NQ futures per micro (MNQ), and at the video's $500k account risking 2% per trade in full NQ contracts; QQQ as a twin.",
+    "period": "Our split: choose on 2016–2020, blind 2021–Oct 2026. Also the video's split (2021–23 / 2024–26) for comparison.",
+    "stop": "The other side of the 09:30–09:45 range.",
+    "costs": "MNQ 1 tick + $2.50/side (stress 2 ticks); NQ $5 + 1 tick in + 1 tick out; QQQ 1bp + $0.0035/sh (stress 3bp).",
+    "sizing": "1 micro per trade; also $10k risk on $500k in NQ (uncapped, and capped at 4× notional).",
+    "baseline": "The same entries moved to a random nearby day (same minute, stop distance and target, 1,000 runs); the same entries reversed; all 216 switch combinations with Benjamini-Hochberg correction.",
+    "entry": "Mark the 09:30–09:45 ET range; trade only when it is narrower than the 10-day average range. Long only: the first 5-minute candle that closes above the range high, above yesterday's high and with more volume than every 5-minute candle since 09:45 → buy at that close. One trade a day.",
+    "exit": "Target 1R; otherwise out at the stop or the 16:00 close (hold-to-close and 2R also tested).",
+    "notes": "Models by Fabio Valentini (Fabervaale), rebuilt and reviewed by Algovibes. Chosen by the reviewer after seeing all results, so partly hindsight. Not a recommendation."
+   }
+  },
+  {
    "id": "EC1",
    "name": "Crash-bottom confirmation entries: buy at crash close, staged thirds, staged + breadth gate, DCA after the crash (240 variants)",
    "area": "r27",
