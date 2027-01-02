@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "Dec 28 2026",
+ "updated": "Jan 2 2027",
  "since": "2026-10-24",
  "media_placeholder": false,
  "about": "Backtest results shown in the Results section. Edit with site_update.py; build with build_site.py.",
@@ -10668,6 +10668,67 @@
     "costs": "1 tick + $2.50 per side per micro (stress 2 ticks). QQQ 1bp + $0.0035/share per side (stress 3bp).",
     "baseline": "No-key-level control (sweep only); the chosen variant's trades moved to random 1-min times 10:00–15:00 on the same days, random side, same stop distance and target R (100 runs); buy-and-hold.",
     "notes": "A one-minute Short with no numbers: which sweep counts, the swing and FVG definitions, how near the key level must be, what 'closes below two up candles' means, the entry window and the stop were pinned down as listed in the write-up. Stop checked first when a bar touches both. Trades never cross a contract roll. Not a recommendation."
+   }
+  },
+  {
+   "id": "OTP1",
+   "name": "\"It runs up, comes back to the line and holds\": one pullback setup at the NQ open, max 2 trades, flat at 10:15 ET (NQ/QQQ 2016–26)",
+   "area": "r26",
+   "verdict": "FAIL",
+   "verdict_note": "The video is a story and an ad for a prop firm; its only rules are one contract at the 09:30 open, one pullback setup, two trades a day, done at 10:15 and never adding to a loser. Across 270 readings of the vague parts (which line, how big a run, stop, target, long or short), none had an edge before 2021 after micro costs and none passes multiple testing after. The best-looking one is break-even. The discipline rules are sound; the setup itself adds nothing.",
+   "stats": {
+    "tr_yr": "46 (NQ pick) / 69 (as described)",
+    "win": "44% (as described 35%)",
+    "avg": "−0.02R per MNQ (+0.05R before costs)",
+    "cagr": "OOS −$69/yr per MNQ (as described −$509; hold 1 MNQ ≈ +$4,177/yr)",
+    "max_dd": "−$1,539 per MNQ (−$12,910 per NQ)"
+   },
+   "result": "Chosen on 2016–20 from 270 NQ variants (long / short / both × line = session VWAP, EMA9 or EMA20 on 1-min or 5-min × run-up from the open ≥ 0.1/0.2/0.3× the 14-day ATR × stop at the pullback low or 0.1 ATR beyond the line × 1R, 2R or no target, all flat at 10:15): long, 1-min EMA20, run ≥ 0.3 ATR, wide stop, 2R. 2016–20: 42 trades/yr, 35% win, −0.22R per MNQ. Blind 2021–Oct 2026: 46/yr, 44% win, −0.02R (+0.05R before costs), −$69/yr per MNQ (2-tick stress −$115), t 0.48, worst run −$1,539; per 1 NQ (the story's size) +$1,258/yr but a −$12,910 drawdown. 190 of 270 trades ended flat at 10:15. Entries at random minutes after the real signal on the same days: −0.05R. As described (long, VWAP, 0.2 ATR run, pullback-low stop, 2R): 69/yr, 35% win, −0.20R, −$509/yr. 0/270 positive in 2016–20, 19/270 after; none pass Benjamini-Hochberg (min q 1.00). QQQ twin: same rules −0.02R (t −0.4); as described −0.21R (t −3.2). Lucid 50K Flex check (rules read Jan 2 2027 on Lucid's help centre: +$3,000 target, $2,000 end-of-day trailing loss locking at $50,100, best day ≤ 40% of profit, $1,200 daily limit), Monte Carlo on the 2021–26 trades: pass 23% trading 1 NQ (the same trades with the edge removed pass 19%), 20% at 3 MNQ, 13% as described; our Harry Sharp NY-open breakout passes 74% / 91% in the same simulation.",
+   "data": "Real NQ futures 1-min (Databento) 2016–2026-10; QQQ 1-min (Alpaca) to 2026-10-21.",
+   "script": "otp_pullback.py",
+   "source": "Trading Animated",
+   "video": [
+    "sj_uUeQNWf4"
+   ],
+   "date": "2027-01-02",
+   "diagram": null,
+   "clip": null,
+   "gallery": [
+    {
+     "kind": "win",
+     "src": "media/tests/OTP1/win.webp",
+     "thumb": "media/tests/OTP1/win_t.webp",
+     "label": "Winning day · Thu 5 Sep 2024 · +$80 per MNQ"
+    },
+    {
+     "kind": "loss",
+     "src": "media/tests/OTP1/loss.webp",
+     "thumb": "media/tests/OTP1/loss_t.webp",
+     "label": "Losing day · Wed 8 Jul 2026 · −$120 per MNQ"
+    },
+    {
+     "kind": "clip",
+     "src": "media/tests/OTP1/win.mp4",
+     "poster": "media/tests/OTP1/win.webp",
+     "label": "Clip · winning day, Thu 5 Sep 2024"
+    },
+    {
+     "kind": "schematic",
+     "src": "media/tests/OTP1/schematic.webp",
+     "thumb": "media/tests/OTP1/schematic_t.webp",
+     "label": "Rules card"
+    }
+   ],
+   "method": {
+    "universe": "NQ futures per micro (and per 1 NQ, the story's size); QQQ as a twin ($100 risk per trade).",
+    "period": "Choose on 2016–2020; blind OOS 2021–2026-10.",
+    "entry": "From the 09:30 ET open the session high must be ≥ k × ATR14 above the open (k 0.1/0.2/0.3) and a whole bar must trade above the line (VWAP from 09:30, or EMA9/EMA20 on 1-min or 5-min). A bar then touches the line; within 10 bars a candle closes above the line and up → buy that close. A close 0.1 ATR through the line, or 10 bars without a hold, cancels it until a new session high. Shorts mirrored. Entries 09:31–10:14.",
+    "exit": "Target 1R, 2R or none; everything flat at the 10:15 open (the same rules held to 11:00 as a reference only).",
+    "stop": "1 tick below the pullback low, or 0.1 ATR below the lower of the pullback low and the line; at least 0.02 ATR.",
+    "sizing": "One contract, one position at a time, max 2 trades a day (stop after 2 losses), never add to a loser.",
+    "costs": "1 tick + $2.50 per side per micro (stress 2 ticks); per NQ 1 tick + $4 per side. QQQ 1bp + $0.0035/share per side (stress 3bp).",
+    "baseline": "The chosen variant's trades re-entered at random minutes between the real entry and 10:14 on the same days (200 runs); buy-and-hold; Lucid 50K Flex Monte Carlo with the edge removed.",
+    "notes": "An animated story with no chart or numbers for the setup: the run-up size, which line, what 'holds' means, the stop, the target and the direction were all pinned down as listed in the write-up. Stop checked first when a bar touches both. Not a recommendation."
    }
   },
   {
