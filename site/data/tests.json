@@ -9285,6 +9285,125 @@
    }
   },
   {
+   "id": "DIL1",
+   "name": "Dilution short: small caps that file to sell new shares while low on cash (client \"Jason\" idea; US stocks 2016–26)",
+   "area": "r20",
+   "verdict": "WEAK",
+   "verdict_note": "The idea is right: small companies that file to sell shares, especially with little cash, keep falling and usually sell shares soon. But it only pays as a short, and Jen's IBKR cash account can't short; Capital.com CFDs rarely list these tiny names. Real borrowing for them is often impossible or costs 50–300% a year, one squeeze can wipe out the account, and most of the profit came after 2020. Useful as a warning sign, not a strategy for us. The video's Bitcoin rule was skipped (no crypto).",
+   "stats": {
+    "tr_yr": "116 (2016–20: 43)",
+    "win": "75% (2016–20: 67%)",
+    "avg": "+15.0% per short after costs and 20% borrow (+9.4% at 50%)",
+    "cagr": "10 slots: wiped out Nov 2024; 20 slots +53%/yr",
+    "max_dd": "−100% (10 slots) / −64% (20 slots)"
+   },
+   "result": "47,848 shelf/registration filings (S-3, S-3ASR, F-3, S-1, F-1); 6,395 by listed companies worth $5M–$1B. The effect is real: against random stocks of the same size, filers lag by −0.6% the first day, −4.3% after 20 days and −9.0% after 60 days (2021–26, t 10.9; 2016–20 −4.1%, t 4.0). Less cash, bigger drop: under 2 quarters of cash runway −17.7% in 60 days, S-1 filers −21.4%. An actual share sale (424B) follows within 60 days 27% of the time vs 5% for the random stocks. Short rule chosen on 2016–20 from 108 versions: S-1/F-1 filer under $300M, short at the next open, cover 5 sessions after the share sale or after 60 sessions. 2016–20: 43 trades/yr, +7.8% per trade after costs and 20%/yr borrow (t 2.4). Blind 2021–26: 116/yr, 75% winners, +15.0% per trade (+16.9% at 10% borrow, +9.4% at 50%), t 7.3. But the worst trade lost 498% (a stock that went up ten times), a $50k book split 10 ways was wiped out in Nov 2024, and a hard stop cuts the 2016–20 edge to zero. Split 20 ways: 2021–26 +53%/yr with a −64% drawdown.",
+   "data": "SEC EDGAR filings + financial statements 2016–26; Alpaca daily incl. delisted names (to 2026-10-20)",
+   "script": "dil_study.py",
+   "source": "Unbiased Trading",
+   "video": [
+    "-in9mN9rXdk"
+   ],
+   "date": "2027-01-02",
+   "diagram": null,
+   "clip": null,
+   "gallery": [
+    {
+     "kind": "win",
+     "src": "media/tests/DIL1/win.webp",
+     "thumb": "media/tests/DIL1/win_t.webp",
+     "label": "Winning trade · Tue 30 Jun 2026 · +35.8% short (AMSS)"
+    },
+    {
+     "kind": "loss",
+     "src": "media/tests/DIL1/loss.webp",
+     "thumb": "media/tests/DIL1/loss_t.webp",
+     "label": "Losing trade · Wed 3 Sep 2025 · −24.2% short (RNTX)"
+    },
+    {
+     "kind": "clip",
+     "src": "media/tests/DIL1/win.mp4",
+     "poster": "media/tests/DIL1/win.webp",
+     "label": "Clip · winning trade, Tue 30 Jun 2026"
+    },
+    {
+     "kind": "schematic",
+     "src": "media/tests/DIL1/schematic.webp",
+     "thumb": "media/tests/DIL1/schematic_t.webp",
+     "label": "Rules card"
+    }
+   ],
+   "method": {
+    "universe": "US-listed companies (incl. ones that later delisted) worth $5M–$1B on the filing day, price ≥ $1, 20-day dollar volume ≥ $100k, with a 10-K/10-Q filed in the prior 200 days.",
+    "period": "Choose on filings 2016–2020; blind OOS 2021–2026-07 (prices to 2026-10-20).",
+    "entry": "The company files an original S-3, S-3ASR, F-3, F-3ASR (shelf) or S-1, F-1 (registration). Short at the next open. Cash runway = cash ÷ average quarterly operating cash burn from the latest report (tested <2, <4 quarters or any).",
+    "exit": "Close 5, 20 or 60 sessions later, or 5 sessions after the first 424B1/2/4/5 prospectus (the actual share sale) if earlier. Pick: 60 sessions or 424B + 5.",
+    "stop": "None in the pick. A stop at +50% / +100% against the short was tested: it cut the 2016–20 edge to about zero (blind +8.7% / +9.8% per trade).",
+    "sizing": "Event study per trade; portfolio = $50k margin account, equity ÷ 10 or ÷ 20 per short.",
+    "costs": "1bp + 20bp small-cap short slippage + IBKR fees per side (stress 3bp); borrow 10%, 20% or 50% a year.",
+    "baseline": "5 random stocks of the same market cap (±30%) with no filing within 90 days, and IWM, over the same days.",
+    "notes": "Survivorship: 17% of filings by reporting companies still have no price data (mostly tiny names that went to OTC), which likely understates the effect. Foreign filers without quarterly reports drop out. Not a recommendation."
+   }
+  },
+  {
+   "id": "DIL2",
+   "name": "Avoid recent share-sale filers in our long setups (SD2 pullback and the ORB sleeve, 2016–26)",
+   "area": "r20",
+   "verdict": "FAIL",
+   "verdict_note": "In the big, liquid stocks our long setups trade, filing a shelf is routine (large companies file them automatically) and doesn't mark a loser. Keep both strategies unfiltered.",
+   "stats": {
+    "tr_yr": "ORB −2,471 trades removed over 10 yrs",
+    "win": "—",
+    "avg": "flagged ORB trades +0.12R vs +0.08R (OOS)",
+    "cagr": "ORB OOS 10.4% vs 14.3% unfiltered",
+    "max_dd": "−8.6% vs −10.3%"
+   },
+   "result": "Skip a stock if it filed an S-3/S-1/F-3/F-1 in the prior 30, 90 or 180 days (any filer, or only those with under 4 or under 2 quarters of cash). ORB, chosen on 2016–20 (best Sharpe: any filer, 180 days): 2016–20 12.3% → 13.2%/yr, but blind 2021–26 14.3% → 10.4%/yr (Sharpe 1.46 → 1.22). The low-cash versions remove few trades and change nothing beyond noise (13.4–14.8%). SD2 ($50k, 10 slots): no version beat the unfiltered Sharpe in 2016–20; the 'any filer' versions lower blind returns (11.2% → 8.0–11.4%) because the flagged SD2 trades actually did better (+1.6% vs +0.8% per trade).",
+   "data": "SEC EDGAR filings + financial statements; ORB and SD2 trades (Alpaca)",
+   "script": "dil_filter.py",
+   "source": "Unbiased Trading",
+   "video": [
+    "-in9mN9rXdk"
+   ],
+   "date": "2027-01-02",
+   "diagram": null,
+   "clip": null,
+   "gallery": [
+    {
+     "kind": "win",
+     "src": "media/tests/DIL2/win.webp",
+     "thumb": "media/tests/DIL2/win_t.webp",
+     "label": "Winning blind year · Thu 2 Jan 2025 · +0.76 pts vs unfiltered ORB"
+    },
+    {
+     "kind": "loss",
+     "src": "media/tests/DIL2/loss.webp",
+     "thumb": "media/tests/DIL2/loss_t.webp",
+     "label": "Losing blind year · Tue 3 Jan 2023 · −4.28 pts vs unfiltered ORB"
+    },
+    {
+     "kind": "clip",
+     "src": "media/tests/DIL2/win.mp4",
+     "poster": "media/tests/DIL2/win.webp",
+     "label": "Clip · winning blind year, Thu 2 Jan 2025"
+    },
+    {
+     "kind": "schematic",
+     "src": "media/tests/DIL2/schematic.webp",
+     "thumb": "media/tests/DIL2/schematic_t.webp",
+     "label": "Rules card"
+    }
+   ],
+   "method": {
+    "universe": "The live ORB sleeve's stocks-in-play trades (0.2 ATR stop, 3R target, skip Tuesdays and OpEx Fridays, 8 slots) and SD2's trades (ConnorsRSI limit pullback, top 500 stocks).",
+    "period": "Choose the window and rule on 2016–2020; blind 2021–2026-10.",
+    "entry": "Unchanged; a stock is skipped if it filed an S-3, S-3ASR, F-3, F-3ASR, S-1 or F-1 in the prior 30/90/180 days (filing date before the trade date), optionally only when its cash runway is under 4 or 2 quarters. The next candidate takes its slot.",
+    "exit": "Unchanged.",
+    "costs": "Same as each strategy (1bp/side + fees; 3bp stress).",
+    "baseline": "The same strategy without the filter."
+   }
+  },
+  {
    "id": "KC1",
    "name": "Keltner mean reversion: buy close ≤ EMA(N) − k·ATR(M), exit middle/upper (96 variants)",
    "area": "r21",
